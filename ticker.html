@@ -405,29 +405,48 @@ body.theme-dark{
     return '<div class="prow"><span class="nm">'+fitName(b.name)+'</span>'
       + '<span class="rb">'+figs+'<small>('+(b.overs!=null?b.overs:0)+')</small></span></div>';
   }
-  function ballsHtml(recent){
-    if (!recent) return "";
-    var segs = String(recent).split("|");
-    // last segment = current over; keep every delivery (wides/no-balls make it >6)
-    var over = segs[segs.length-1].trim().split(/\s+/).filter(Boolean);
-    return '<div class="balls">' + over.map(function(t){
-      var u = t.toUpperCase(), cls="ball";
-      if (u.indexOf("W")>=0 && u.indexOf("WD")<0) cls+=" wkt";
-      else if (u==="4") cls+=" four";
-      else if (u==="6") cls+=" six";
-      else if (u==="0") cls+=" dot";
-      return '<span class="'+cls+'">'+esc(t)+'</span>';
-    }).join("") + '</div>';
+  
+var lastBallSnapshot = null;
+
+function ballsHtml(recent){
+  if (!recent) return "";
+
+  var snapshot = String(recent);
+  var segs = snapshot.split("|");
+
+  var over = segs[segs.length-1].trim()
+    .split(/\s+/).filter(Boolean);
+
+  var isNew = lastBallSnapshot !== null &&
+              snapshot !== lastBallSnapshot;
+
+  lastBallSnapshot = snapshot;
+
+  var latest = over.length
+    ? over[over.length-1].toUpperCase() : "";
+
+  var animate = "";
+
+  if (isNew) {
+    if (latest === "4") animate = " animate-four";
+    else if (latest === "6") animate = " animate-six";
+    else if (latest.indexOf("W") >= 0 && latest.indexOf("WD") < 0)
+      animate = " animate-wkt";
   }
 
-  // "Toss: Apex Blues opt to field" -> "Apex Blues won the toss and selected bowling"
-  function tossLine(d){
-    var t=String(d.toss_details||"").replace(/^toss:\s*/i,"").trim();
-    if (!t) return "";
-    var m=t.match(/^(.*?)\s+opt(?:ed)?\s+to\s+(field|bowl|bat)/i);
-    if (m) return m[1]+" won the toss and selected "+(/bat/i.test(m[2])?"batting":"bowling");
-    return t;
-  }
+  return '<div class="balls">' + over.map(function(t,i){
+    var u = t.toUpperCase(), cls="ball";
+
+    if (u.indexOf("W")>=0 && u.indexOf("WD")<0) cls+=" wkt";
+    else if (u==="4") cls+=" four";
+    else if (u==="6") cls+=" six";
+    else if (u==="0") cls+=" dot";
+
+    if (i === over.length-1) cls += animate;
+
+    return '<span class="'+cls+'">'+esc(t)+'</span>';
+  }).join("") + '</div>';
+}
 
   // Bowler names, ignoring case/punctuation and roster suffixes like "(c)"/"(wk)"
   function normPlayer(s){
