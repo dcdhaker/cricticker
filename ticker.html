@@ -443,6 +443,7 @@ function ballsHtml(recent){
     else if (u==="0") cls+=" dot";
 
     if (i === over.length-1) cls += animate;
+    cls += " animate-six";
 
     return '<span class="'+cls+'">'+esc(t)+'</span>';
   }).join("") + '</div>';
