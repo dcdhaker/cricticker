@@ -260,6 +260,56 @@
   </div>
   <div id="scorecard"></div>
 
+/* MULTI COLOR TV SCOREBOARD */
+#bar {
+  background: linear-gradient(90deg,#061b49,#102d68);
+  border: 2px solid #168cff;
+  box-shadow: 0 0 18px #087cff88;
+}
+#bat {
+  background: linear-gradient(135deg,#ffffff,#cbd8ed);
+  border-right: 3px solid #168cff;
+}
+#bat .prow .nm,
+#bat .prow .rb { color:#071d48; }
+#bat .prow .rb small { color:#53657d; }
+
+#bar .center {
+  background: linear-gradient(135deg,#063a9c,#071b54);
+}
+#bar .pill .ab.a {
+  background: linear-gradient(135deg,#087cff,#073c9c);
+}
+#bar .pill .ab.b {
+  background: linear-gradient(135deg,#e4a525,#9b5b08);
+}
+#bar .pill .sc {
+  background: linear-gradient(135deg,#061b49,#092c70);
+}
+#bowl {
+  background: linear-gradient(135deg,#a81428,#3b0715);
+  border-left: 3px solid #ff4357;
+}
+#bowl .prow .nm,
+#bowl .prow .rb { color:white; }
+#bowl .prow .rb small { color:#ffd3d9; }
+
+#bar .ctop {
+  background:linear-gradient(90deg,#673ab7,#35166c);
+  color:white;
+}
+#bar .csub {
+  background:linear-gradient(90deg,#16834a,#07512e);
+  color:white;
+}
+#bar .csub.chase {
+  background:linear-gradient(90deg,#e9ad25,#9b5b08);
+  color:white;
+}
+#bar .ball.four { background:#087cff;color:white; }
+#bar .ball.six { background:#16a66a;color:white; }
+#bar .ball.wkt { background:#e51e35;color:white; }
+
 <script>
 (function(){
   // ---- one-time config: your deployed Cloudflare Worker proxy ----------
