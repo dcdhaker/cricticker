@@ -259,17 +259,26 @@
     <div class="logo" id="logoR"></div>
   </div>
   <div id="scorecard"></div>
-  
-/* MAIN SCORE HIGHLIGHT */
-  
+
+/* GOLD PREMIUM MAIN SCORE */
 #bar .pill .sc {
-  background: linear-gradient(135deg,#ffd54f,#ff9800);
-  color: #071b49;
-  font-weight: 900;
-  text-shadow: 0 1px 1px rgba(255,255,255,.35);
-  border: 2px solid #ffe082;
-  box-shadow: 0 0 14px rgba(255,174,0,.55);
+  background: linear-gradient(135deg,#fff3a0,#ffbd25,#e87500) !important;
+  border: 2px solid #ffe58a;
+  box-shadow: 0 0 16px rgba(255,185,30,.8);
 }
+
+#bar .pill .sc .score {
+  color: #071b49 !important;
+  font-size: 30px;
+  font-weight: 900;
+  text-shadow: 0 1px 1px #fff;
+}
+
+#bar .pill .sc .ov {
+  color: #ffffff !important;
+  font-weight: 800;
+}
+
 <script>
 (function(){
   // ---- one-time config: your deployed Cloudflare Worker proxy ----------
