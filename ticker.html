@@ -55,18 +55,48 @@
     --logo-bd:#e6e8ec;
     --pill-a:#d63b6e; --pill-b:#16b3a6; --scorebg:#11161d;
   }
-  /* DARK theme — the original translucent bar (opt-in via ?theme=dark) */
-  body.theme-dark{
-    --bar-bg:linear-gradient(180deg,rgba(12,16,22,.82),rgba(12,16,22,.94));
-    --bar-shadow:0 8px 28px rgba(0,0,0,.5);
-    --name:#fff; --sub:#b9c6d4; --strike:#1e9e54;
-    --sc-bg:var(--scorebg); --sc-text:#fff; --sc-ov:#b9c6d4;
-    --ab-a-bg:var(--scorebg); --ab-a-text:#ff7aa3; --ab-a-inset:inset 4px 0 0 var(--pill-a);
-    --ab-b-bg:var(--scorebg); --ab-b-text:#3fd9cb; --ab-b-inset:inset -4px 0 0 var(--pill-b);
-    --strip-bg:transparent; --strip-text:#fff;
-    --strip-chase-bg:transparent; --strip-chase-text:#ffe08a;
-    --ball-bg:rgba(255,255,255,.16); --ball-text:#fff; --ball-dot:#b9c6d4;
-    --logo-bd:rgba(255,255,255,.85);
+  
+/* INDIA TV BROADCAST THEME */
+body.theme-dark{
+  --bar-bg:linear-gradient(180deg,#123f83 0%,#09295d 55%,#061a40 100%);
+  --bar-shadow:0 8px 28px rgba(0,0,0,.65);
+
+  --name:#ffffff;
+  --sub:#c5d8f5;
+  --strike:#ffb52e;
+
+  --sc-bg:#041a3b;
+  --sc-text:#ffffff;
+  --sc-ov:#d6e5ff;
+
+  --ab-a-bg:#174f9c;
+  --ab-a-text:#ffffff;
+  --ab-a-inset:inset 0 3px 0 #ff9933;
+
+  --ab-b-bg:#174f9c;
+  --ab-b-text:#ffffff;
+  --ab-b-inset:inset 0 -3px 0 #ff9933;
+
+  --strip-bg:rgba(3,17,43,.65);
+  --strip-text:#ffffff;
+
+  --strip-chase-bg:#ffad32;
+  --strip-chase-text:#09244b;
+
+  --ball-bg:#dce9fa;
+  --ball-text:#09244b;
+  --ball-four:#1686dc;
+  --ball-six:#ffad32;
+
+  --ball-wkt:#e33b42;
+  --ball-dot:#9eb5d5;
+
+  --logo-bd:#ffbd55;
+  --pill-a:#1765b5;
+  --pill-b:#1765b5;
+  --scorebg:#041a3b;
+}
+
   }
   /* Streamlabs/PRISM render the overlay narrow — compact type + logos */
   body.prov-streamlabs, body.prov-prism{
