@@ -25,10 +25,9 @@
   }
   /* DARK theme — the original translucent bar (opt-in via ?theme=dark) */
   body.theme-dark{
-    --bar-bg:linear-gradient(90deg,#151515,#292929,#151515);
-    --scorebg:#292929;
+    --bar-bg:linear-gradient(180deg,rgba(12,16,22,.82),rgba(12,16,22,.94));
     --bar-shadow:0 8px 28px rgba(0,0,0,.5);
-    --name:#FFFFFF; --sub:#BDBDBD; --strike:#E32636;
+    --name:#fff; --sub:#b9c6d4; --strike:#1e9e54;
     --sc-bg:var(--scorebg); --sc-text:#fff; --sc-ov:#b9c6d4;
     --ab-a-bg:var(--scorebg); --ab-a-text:#ff7aa3; --ab-a-inset:inset 4px 0 0 var(--pill-a);
     --ab-b-bg:var(--scorebg); --ab-b-text:#3fd9cb; --ab-b-inset:inset -4px 0 0 var(--pill-b);
@@ -54,7 +53,7 @@
   #bar{
     position:fixed; left:18px; right:18px; bottom:16px; height:var(--barH);
     display:flex; align-items:stretch; color:var(--name);
-    background:linear-gradient(90deg, #071B33, #123B60, #071B33); border-radius:20px; overflow:hidden;
+    background:var(--bar-bg); border-radius:20px; overflow:hidden;
     -webkit-backdrop-filter:blur(5px); backdrop-filter:blur(5px);
     box-shadow:var(--bar-shadow);
     transform:translateY(160%); transition:transform .45s ease;
@@ -69,36 +68,10 @@
               color:#fff; border:2px solid var(--logo-bd); }
   .logo .ini.a{ background:var(--pill-a); } .logo .ini.b{ background:var(--pill-b); }
 
-.players{
-  flex:1;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  gap:9px;
-  padding:0 18px;
-  min-width:0;
-  background:rgba(7, 27, 51, 0.85);
-}
-
-.players.right{ align-items:flex-end; text-align:right; }
-
-.prow{
-  display:flex;
-  align-items:baseline;
-  gap:9px;
-  white-space:nowrap;
-  max-width:100%;
-  min-width:0;
-}
-
-.prow .nm{
-  font-weight:700;
-  font-size:var(--nm);
-  color:var(--name);
-  min-width:0;
-  overflow:hidden;
-  text-overflow:ellipsis;
-}
+  .players{ flex:1; display:flex; flex-direction:column; justify-content:center;
+            gap:9px; padding:0 18px; min-width:0; }
+  .players.right{ align-items:flex-end; text-align:right; }
+  .prow{ display:flex; align-items:baseline; gap:9px; white-space:nowrap; max-width:100%; min-width:0; }
   .prow .nm{ font-weight:700; font-size:var(--nm); color:var(--name); min-width:0;
              overflow:hidden; text-overflow:ellipsis; }
   .prow .rb{ font-weight:800; font-size:var(--rb); color:var(--name);
@@ -209,68 +182,6 @@
                      letter-spacing:.5px; text-transform:uppercase; color:#16181d; }
   .sc-worm .lg i{ width:12px; height:12px; border-radius:50%; display:inline-block; }
   .sc-worm svg{ width:100%; height:auto; display:block; }
-/* PREMIUM MULTI-COLOR CRICKET BROADCAST */
-
-#bar {
-  background: linear-gradient(90deg, #061b49, #10152f);
-  border: 1px solid #168cff;
-  border-radius: 14px;
-  box-shadow: 0 0 18px rgba(0,140,255,.55);
-}
-
-/* Batsmen - Silver */
-#bat {
-  background: linear-gradient(135deg,#ffffff,#dce8f5);
-  border-right: 3px solid #168cff;
-}
-#bat .prow .nm,
-#bat .prow .rb { color: #071d48; }
-#bat .prow .rb small { color: #53657d; }
-
-/* Score panel - Blue */
-#bar .center {
-  background: linear-gradient(135deg,#063a9c,#071b54);
-  padding-left: 14px;
-  padding-right: 14px;
-}
-#bar .pill .ab.a {
-  background: linear-gradient(135deg,#087cff,#073c9c);
-  color: white;
-}
-#bar .pill .ab.b {
-  background: linear-gradient(135deg,#c71932,#690b25);
-  color: white;
-}
-#bar .pill .sc {
-  background: linear-gradient(135deg,#061b49,#092c70);
-}
-#bar .pill {
-  border: 1px solid #42baff;
-}
-
-/* Bowler - Red */
-#bowl {
-  background: linear-gradient(135deg,#a81428,#3b0715);
-  border-left: 3px solid #ff4357;
-}
-#bowl .prow .nm,
-#bowl .prow .rb { color: white; }
-#bowl .prow .rb small { color: #ffd3d9; }
-#bowl .balls .oyts { color: white; }
-
-/* Live information - Gold */
-#bar .ctop,
-#bar .csub {
-  background: linear-gradient(90deg,#e9ad25,#9b5b08);
-  color: #fff;
-  border: 1px solid #ffdb76;
-}
-
-/* Ball indicators */
-#bar .ball.four { background: #087cff; color: white; }
-#bar .ball.six { background: #16a66a; color: white; }
-#bar .ball.wkt { background: #e51e35; color: white; }
-#bar .ball.dot { background: #6b7280; color: white; }
 </style>
 </head>
 <body>
@@ -286,10 +197,11 @@
     <div class="logo" id="logoR"></div>
   </div>
   <div id="scorecard"></div>
+
 <script>
 (function(){
   // ---- one-time config: your deployed Cloudflare Worker proxy ----------
-  var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
+  var DEFAULT_API = "https://cricticker.tclnc.workers.dev/";
 
   var q       = new URLSearchParams(location.search);
   var matchId = q.get("id") || "25801383";
