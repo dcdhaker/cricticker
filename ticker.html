@@ -2461,8 +2461,9 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
 
   // ---- full-innings card: every batter on top, that innings' bowling below ----
   function innEntry(team, inn){
-    var s=(team.scorecard||[]).filter(function(x){ return x.inning===inn; })[0];
-    var i=(team.innings||[]).filter(function(x){ return x.inning===inn; })[0];
+    var sameInn=function(x){ return Number(x.inning)===Number(inn); };
+    var s=(team.scorecard||[]).filter(sameInn)[0];
+    var i=(team.innings||[]).filter(sameInn)[0];
     return s ? {sc:s, inn:i||{}} : null;
   }
   // team batting in innings `inn` (its scorecard entry holds the opposition's bowling)
@@ -2780,7 +2781,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
   function showWicketProfile(full,d,banner,phase){
     var el=$("scorecard");
     if (wicketProfileHideTimer){ clearTimeout(wicketProfileHideTimer); wicketProfileHideTimer=null; }
-    renderWicketProfiles(full,d,banner,phase);
+    renderWicketProfiles(full,d,banner,phase,arguments.length>4?arguments[4]:null);
     el.classList.remove("hide");
     el.classList.add("show","splash");
     var profileMs = theme==="broadcast" ? 4000 : 5000;
@@ -2826,40 +2827,31 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       scorecardHideTimer=null;
     },430);
   }
-  function renderWicketProfiles(full, d, banner, phase){
-    var bt=battingTeamOf(full, pick(d).cur);
-    if (!bt) return;
-    var sc=bt.e.sc||{}, batting=(sc.batting||[]);
+  function renderWicketProfiles(full, d, banner, phase, selectedPlayer){
+    var p=pick(d), bt=battingTeamOf(full, p.cur);
+    // Use the live innings as a fallback if the scorecard endpoint has not
+    // published its innings row yet.
+    var sc=bt?(bt.e.sc||{}):(p.batInn||{}), inn=bt?bt.e.inn:(p.batInn||{}), team=bt?bt.team:p.batT;
+    var batting=sc.batting||sc.batsmen||[];
     var dismissed=batting.slice().reverse().find(function(pl){
       var how=String(pl.how_to_out_short_name||pl.how_to_out||"");
       return how && !/not out/i.test(how);
     });
-    var next=(sc.batting||[]).slice().reverse().find(function(x){
+    var next=selectedPlayer||batting.slice().reverse().find(function(x){
       var h=String(x.how_to_out_short_name||x.how_to_out||"");
       return x.name && !h && (!dismissed || normPlayer(x.name)!==normPlayer(dismissed.name));
     })||null;
-    var isOut=phase==="out";
-    var pl=isOut?dismissed:next;
-    var name=pl&&pl.name ? pl.name : (isOut?"Dismissed batter":"Next batter");
+    var isOut=phase==="out", pl=isOut?dismissed:next;
+    var name=pl&&pl.name ? pl.name : (isOut?"Wicket":"New batter");
     var stats=isOut
-      ? '<div class="profile-stats"><span><b>'+(pl.runs||0)+'</b> RUNS</span><span><b>'+(pl.balls||0)+'</b> BALLS</span><span><b>'+(pl.SR||"0.00")+'</b> SR</span><span><b>'+(pl["4s"]||0)+' / '+(pl["6s"]||0)+'</b> 4s / 6s</span></div>'
+      ? '<div class="profile-stats"><span><b>'+(pl&&pl.runs||0)+'</b> RUNS</span><span><b>'+(pl&&pl.balls||0)+'</b> BALLS</span><span><b>'+(pl&&pl.SR||"0.00")+'</b> SR</span><span><b>'+(pl&&pl["4s"]||0)+' / '+(pl&&pl["6s"]||0)+'</b> 4s / 6s</span></div>'
       : '<div class="profile-stats"><span><b>COMING IN</b></span><span>'+(pl&&pl.batting_style?esc(pl.batting_style):'NEW BATTER')+'</span><span>'+(pl&&pl.role?esc(pl.role):'')+'</span></div>';
     var sub=isOut?(pl&&(pl.how_to_out_short_name||pl.how_to_out)||"WICKET"):"READY TO BAT";
     var el=$("scorecard");
     el.classList.add("splash");
-    el.innerHTML='<div class="player-feature '+(isOut?'out':'incoming')+'"><div class="pf-kicker">'+(isOut?'WICKET • PLAYER DISMISSED':'NEXT BATTER')+'</div><div class="pf-name">'+esc(name)+'</div><div class="pf-team">'+esc(bt.team.name||"")+'</div><div class="pf-detail">'+esc(sub)+'</div>'+stats+'<div class="pf-score">'+(bt.e.inn.total_run||0)+'/'+(bt.e.inn.total_wicket||0)+' <small>('+esc(bt.e.inn.overs_played||0)+' ov)</small></div></div>';
+    el.innerHTML='<div class="player-feature '+(isOut?'out':'incoming')+'"><div class="pf-kicker">'+(isOut?'WICKET • PLAYER DISMISSED':'NEXT BATTER')+'</div><div class="pf-name">'+esc(name)+'</div><div class="pf-team">'+esc(team&&team.name||"")+'</div><div class="pf-detail">'+esc(sub)+'</div>'+stats+'<div class="pf-score">'+(inn.total_run||0)+'/'+(inn.total_wicket||0)+' <small>('+esc(inn.overs_played||0)+' ov)</small></div></div>';
     replayCardEntrance(el);
     fitCard();
-  }
-  function selectedIncoming(full, dismissedName, suggestedName){
-    var bt=battingTeamOf(full, pickFromFullInning(full));
-    if (!bt) return null;
-    var rows=bt.e.sc.batting||[];
-    var want=normPlayer(suggestedName||"");
-    return rows.find(function(x){
-      var nm=normPlayer(x.name||""), how=String(x.how_to_out_short_name||x.how_to_out||"");
-      return nm && nm!==normPlayer(dismissedName||"") && existingNames.indexOf(nm)<0 && (!want || nm===want) && !how;
-    })||null;
   }
   function pickFromFullInning(full){
     var cur=full.current_inning||1;
@@ -2867,25 +2859,27 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
   }
   function waitForSelectedBatter(dismissedName, suggestedName, existingNames, done, started){
     var elapsed=Date.now()-started;
-    if (elapsed>120000) { wicketSequenceActive=false; return; } // stop waiting after two minutes
-    getJson("sc/"+encodeURIComponent(matchId)).then(function(latest){
+    if (elapsed>120000) { wicketSequenceActive=false; return; }
+    // Poll the live match feed: the scorer's selected batter appears here
+    // before the scorecard batting table is necessarily refreshed.
+    getJson(encodeURIComponent(matchId)).then(function(latest){
       if (!latest) { phaseTimers.push(setTimeout(function(){waitForSelectedBatter(dismissedName,suggestedName,existingNames,done,started);},700)); return; }
-      var bt=battingTeamOf(latest, latest.current_inning||1), rows=bt&&bt.e.sc.batting||[];
+      var live=latest.batsmen||{}, pair=[live.sb,live.nsb].filter(function(x){return x&&x.name;});
       var want=normPlayer(suggestedName||"");
-      var chosen=rows.find(function(x){
-        var nm=normPlayer(x.name||""), how=String(x.how_to_out_short_name||x.how_to_out||"");
-        // The scorer may select a batter who was already listed in the scorecard.
-        // Prefer the announced next batter by name; don't reject it just because
-        // that name existed in the pre-wicket batting list.
-        return nm && nm!==normPlayer(dismissedName||"") && (!want || nm===want || existingNames.indexOf(nm)<0) && !how;
+      var chosen=pair.find(function(x){
+        var nm=normPlayer(x.name||"");
+        return nm && nm!==normPlayer(dismissedName||"") &&
+          (want ? nm===want : existingNames.indexOf(nm)<0);
       });
-      if(!chosen && !want){
-        chosen=rows.slice().reverse().find(function(x){
+      if(!chosen){
+        var bt=battingTeamOf(latest,latest.current_inning||1), rows=bt&&bt.e.sc.batting||[];
+        chosen=rows.find(function(x){
           var nm=normPlayer(x.name||""), how=String(x.how_to_out_short_name||x.how_to_out||"");
-          return nm && nm!==normPlayer(dismissedName||"") && !how;
+          return nm && nm!==normPlayer(dismissedName||"") && !how &&
+            (want ? nm===want : existingNames.indexOf(nm)<0);
         });
       }
-      if (chosen){ cardUntil=Date.now()+4000; done(latest,chosen); return; }
+      if (chosen){ done(latest,chosen); return; }
       phaseTimers.push(setTimeout(function(){waitForSelectedBatter(dismissedName,suggestedName,existingNames,done,started);},700));
     });
   }
@@ -2900,19 +2894,21 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       var at=function(ms,fn){phaseTimers.push(setTimeout(function(){if(Date.now()<cardUntil)fn();},Math.max(0,start+delayBase+ms-Date.now())));};
       if(isWicket){
         var bt=battingTeamOf(full,cur), rows=bt&&bt.e.sc.batting||[];
-        var existingNames=rows.map(function(x){return normPlayer(x.name||"");});
+        var livePair=[d.batsmen&&d.batsmen.sb,d.batsmen&&d.batsmen.nsb].filter(function(x){return x&&x.name;});
+        var existingNames=livePair.map(function(x){return normPlayer(x.name||"");});
         var dismissed=rows.slice().reverse().find(function(pl){var h=String(pl.how_to_out_short_name||pl.how_to_out||"");return h&&!/not out/i.test(h);});
+        if(!dismissed && livePair.length) dismissed=livePair[0];
         var waiting=bt&&bt.e.sc.to_be_bat||[], suggested=waiting[0];
         if(typeof suggested==='object') suggested=suggested.name;
         at(0,function(){
           showWicketProfile(full,d,reason,"out");
           cardUntil=Date.now()+(theme==="broadcast"?4000:5000);
-          // Hold the dismissed batter profile for five seconds in Classic/Dark,
-          // then animate it out while waiting for the operator selection.
+          // Keep the dismissed profile visible for five seconds, then wait
+          // for the scorer's newly selected batter in the live match feed.
           phaseTimers.push(setTimeout(function(){
             hideWicketProfile();
-            waitForSelectedBatter(dismissed&&dismissed.name,suggested,existingNames,function(latest){
-              showWicketProfile(latest,d,reason,"incoming");
+            waitForSelectedBatter(dismissed&&dismissed.name,suggested,existingNames,function(latest,chosen){
+              showWicketProfile(latest,d,reason,"incoming",chosen);
               cardUntil=Date.now()+(theme==="broadcast"?4000:5000);
             },Date.now());
           },theme==="broadcast"?4000:5000));
