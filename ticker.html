@@ -113,6 +113,12 @@
          color:var(--strip-text); background:var(--strip-bg); border-radius:8px; padding:3px 12px;
          text-align:center; max-width:380px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .csub.chase{ color:var(--strip-chase-text); background:var(--strip-chase-bg); }
+  .csub.projection{
+  font-size:11px;
+  margin-top:5px;
+  text-transform:none;
+  letter-spacing:.3px;
+}
   .liveDot{ display:inline-block; width:8px; height:8px; border-radius:50%;
             background:var(--ball-wkt); margin-right:6px; vertical-align:1px; }
 
@@ -358,7 +364,34 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     if (bInn.inning===cur) return {cur:cur, batT:b, bowT:a, batInn:bInn};
     return {cur:cur, batT:a, bowT:b, batInn:aInn};
   }
+function getProjection(d, bi){
+  var runs = Number(bi.total_run || 0);
 
+  // Overs played ko balls mein convert karo.
+  var ov = String(bi.overs_played || "0");
+  var parts = ov.split(".");
+  var completedOvers = parseInt(parts[0], 10) || 0;
+  var balls = parseInt(parts[1], 10) || 0;
+  var totalBalls = completedOvers * 6 + balls;
+
+  if (!totalBalls) return null;
+
+  // Match ke total overs
+  var totalOvers = Number(
+    d.total_overs || d.overs || d.match_overs ||
+    (d.match_details && d.match_details.overs) || 0
+  );
+
+  if (!totalOvers) return null;
+
+  var rr = runs * 6 / totalBalls;
+  var projected = Math.round(rr * totalOvers);
+
+  return {
+    rr: rr.toFixed(2),
+    projected: projected
+  };
+}
   function render(d){
     var p = pick(d);
     setLogo("logoL", p.batT, "a");
@@ -401,7 +434,18 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       var eq = ms.ticker_summary || ("Need "+ms.required_run+" in "+ms.required_ball);
       sub.innerHTML = esc(eq) + (ms.rrr?'  •  RRR '+ms.rrr:'');
     } else if (p.cur===1){
-      sub.innerHTML='<span class="liveDot"></span>First Innings';
+  var projection = getProjection(d, p.batInn);
+
+  if (projection){
+    sub.className = "csub projection";
+    sub.innerHTML =
+      '<span class="liveDot"></span>First Innings'
+      + ' &nbsp;•&nbsp; Current RR: ' + projection.rr
+      + ' &nbsp;•&nbsp; Projected Score: ' + projection.projected;
+  } else {
+    sub.innerHTML='<span class="liveDot"></span>First Innings';
+  }
+} else {
     } else {
       sub.innerHTML='<span class="liveDot"></span>Live';
     }
