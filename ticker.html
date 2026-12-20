@@ -869,12 +869,20 @@
   #bar .ticker-balls .ball{min-width:18px;height:18px;padding:0 4px;display:inline-flex;
     align-items:center;justify-content:center;border-radius:4px;font-size:11px;font-weight:900}
   #bar .no-balls{font-size:10px;color:#aeb8c7;font-style:normal}
-  #scorecard.show{animation:tvCardIn .55s cubic-bezier(.2,.8,.2,1) both}
-  #scorecard.hide{animation:tvCardOut .35s ease-in both}
-  @keyframes tvCardIn{0%{opacity:0;transform:translateY(24px) scale(.97);filter:blur(5px)}
-    65%{opacity:1;transform:translateY(-3px) scale(1.005);filter:blur(0)}
-    100%{opacity:1;transform:translateY(0) scale(1)}}
-  @keyframes tvCardOut{to{opacity:0;transform:translateY(-16px);filter:blur(4px)}}
+  /* Consistent entrance/exit motion for every scorecard and rotating table. */
+  #scorecard.show{animation:tvCardIn .58s cubic-bezier(.18,.78,.22,1) both;will-change:opacity,transform,filter}
+  #scorecard.hide{animation:tvCardOut .42s cubic-bezier(.4,0,.8,.2) both;pointer-events:none;will-change:opacity,transform,filter}
+  #scorecard .sc-card{transform-origin:50% 55%}
+  @keyframes tvCardIn{
+    0%{opacity:0;transform:translate3d(0,34px,0) scale(.965);filter:blur(7px)}
+    72%{opacity:1;transform:translate3d(0,-3px,0) scale(1.008);filter:blur(0)}
+    100%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
+  }
+  @keyframes tvCardOut{
+    0%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
+    100%{opacity:0;transform:translate3d(0,-22px,0) scale(.985);filter:blur(5px)}
+  }
+  @media(prefers-reduced-motion:reduce){#scorecard.show,#scorecard.hide{animation:none!important}}
   .player-feature{width:min(850px,90vw);margin:auto;padding:30px 42px;border-radius:20px;
     color:#fff;text-align:center;background:linear-gradient(125deg,#07182b,#172b4c 55%,#07121f);
     border:2px solid #e8b92d;box-shadow:0 18px 55px #0005;position:relative;overflow:hidden}
@@ -2250,6 +2258,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       .catch(function(){ return null; });
   }
   var phaseTimers=[];
+  var scorecardHideTimer=null, scorecardSwapTimer=null;
   var pendingOverCardTimer=null;
   // Dedicated profile timer: independent of general scorecard/over timers.
   var wicketProfileHideTimer=null;
@@ -2257,11 +2266,10 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     var el=$("scorecard");
     if (wicketProfileHideTimer){ clearTimeout(wicketProfileHideTimer); wicketProfileHideTimer=null; }
     if (!el) return;
-    el.classList.add("hide");
-    el.classList.remove("show","splash");
+    hideScorecardAnimated();
     setTimeout(function(){
-      if (!el.classList.contains("show")) { el.classList.remove("hide"); el.innerHTML=""; }
-    },380);
+      if (!el.classList.contains("show")) el.innerHTML="";
+    },450);
   }
   function showWicketProfile(full,d,banner,phase){
     var el=$("scorecard");
@@ -2277,19 +2285,37 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
   // (cardsecs=15 -> no time left, worm skipped).
 
   function replayCardEntrance(el){
-    el.classList.remove("hide","show");
-    void el.offsetWidth;
-    el.classList.add("show");
+    if(!el) return;
+    if(scorecardHideTimer){clearTimeout(scorecardHideTimer);scorecardHideTimer=null;}
+    if(scorecardSwapTimer){clearTimeout(scorecardSwapTimer);scorecardSwapTimer=null;}
+    el.classList.remove("hide");
+    if(el.classList.contains("show")){
+      // Animate the outgoing table, then reliably restart the incoming animation.
+      el.classList.add("hide");
+      scorecardSwapTimer=setTimeout(function(){
+        el.classList.remove("show","hide");
+        void el.offsetWidth;
+        el.classList.add("show");
+        scorecardSwapTimer=null;
+      },420);
+    }else{
+      el.classList.remove("show");
+      void el.offsetWidth;
+      el.classList.add("show");
+    }
   }
   function hideScorecardAnimated(){
     var el=$("scorecard");
-    if(!el || !el.classList.contains("show")) return;
+    if(!el || !el.classList.contains("show") || el.classList.contains("hide")) return;
+    if(scorecardSwapTimer){clearTimeout(scorecardSwapTimer);scorecardSwapTimer=null;}
+    if(scorecardHideTimer){clearTimeout(scorecardHideTimer);scorecardHideTimer=null;}
     el.classList.remove("hide");
     void el.offsetWidth;
     el.classList.add("hide");
-    setTimeout(function(){
+    scorecardHideTimer=setTimeout(function(){
       if(el.classList.contains("hide")) el.classList.remove("show","splash","hide");
-    },380);
+      scorecardHideTimer=null;
+    },430);
   }
   function renderWicketProfiles(full, d, banner, phase){
     var bt=battingTeamOf(full, pick(d).cur);
@@ -2374,10 +2400,10 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
         });
         return;
       }
-      // All end-of-over tables use the same 5-second display window.
+      // All end-of-over tables use the same 7-second display window.
       // On every third over in innings 2, each of the three panels
-      // stays visible for 5 seconds, with the existing entrance/exit effects.
-      var overTableMs=5000;
+      // stays visible for 7 seconds, with consistent entrance/exit effects.
+      var overTableMs=7000;
       cardUntil=start+overTableMs;
       at(0,function(){renderFullCard(full,reason,cur);});
       if(cur>=2&&cm){var co=Math.floor(parseFloat((pick(d).batInn||{}).overs_played||0)||0);if(co>=3&&co%3===0){at(overTableMs,function(){renderScorecard(full,reason,true,true);});at(overTableMs*2,function(){renderWorm(full,cm,reason);});cardUntil=start+overTableMs*3;}}
