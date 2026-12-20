@@ -1652,6 +1652,63 @@
     body.theme-broadcast #bar,body.theme-broadcast #scorecard.show{transition:none!important;animation:none!important;}
   }
 
+
+  /* OPTION 4 — apply the cyan/black identity to EVERY Broadcast surface,
+     including result cards, innings-break panels, tables and FX. */
+  body.theme-broadcast #scorecard,
+  body.theme-broadcast #scorecard .sc-card,
+  body.theme-broadcast #scorecard .sc-inn,
+  body.theme-broadcast #scorecard .sc-sec,
+  body.theme-broadcast #scorecard .sc-worm,
+  body.theme-broadcast #scorecard .break-chase-grid{
+    background:#06111d!important;color:#f2fbff!important;border-color:rgba(35,218,255,.42)!important;
+  }
+  body.theme-broadcast #scorecard .sc-card{
+    border:1px solid rgba(35,218,255,.58)!important;border-top:4px solid #20dcff!important;
+    border-radius:10px!important;box-shadow:0 0 34px rgba(0,190,255,.16),0 22px 70px #000b!important;
+  }
+  body.theme-broadcast #scorecard .sc-head,
+  body.theme-broadcast #scorecard .break-chase-main{
+    background:linear-gradient(105deg,#061522,#0a3048 58%,#071522)!important;
+    color:#f4fbff!important;border-bottom:1px solid #20dcff!important;
+  }
+  body.theme-broadcast #scorecard .sc-note,
+  body.theme-broadcast #scorecard .sc-result,
+  body.theme-broadcast #scorecard .break-footer{
+    background:linear-gradient(90deg,#07334a,#0a1d2c)!important;color:#62eaff!important;
+    border-color:#20dcff!important;
+  }
+  body.theme-broadcast #scorecard .sc-th{
+    background:#0b2a40!important;color:#63eaff!important;border-color:rgba(35,218,255,.35)!important;
+  }
+  body.theme-broadcast #scorecard .sc-tr,
+  body.theme-broadcast #scorecard .sc-tr:nth-of-type(even),
+  body.theme-broadcast #scorecard .sc-xtr{
+    background:#081725!important;color:#eaf8ff!important;border-color:rgba(99,190,220,.18)!important;
+  }
+  body.theme-broadcast #scorecard .sc-tm .nm,
+  body.theme-broadcast #scorecard .sc-tm .tot,
+  body.theme-broadcast #scorecard .break-chase-grid b,
+  body.theme-broadcast #scorecard .break-target,
+  body.theme-broadcast #scorecard .sc-xtr .lbl{
+    color:#55e5ff!important;
+  }
+  body.theme-broadcast #scorecard .sc-tr .pn small,
+  body.theme-broadcast #scorecard .sc-ytb{color:#91afc1!important;}
+  body.theme-broadcast #scorecard .player-feature,
+  body.theme-broadcast #broadcastFX .fx-panel{
+    background:linear-gradient(145deg,#071b2a,#0a3046)!important;
+    border:1px solid #22dfff!important;box-shadow:0 0 24px rgba(34,220,255,.18)!important;
+  }
+  body.theme-broadcast #scorecard .pf-kicker,
+  body.theme-broadcast #scorecard .pf-score{color:#54e7ff!important;}
+  body.theme-broadcast #scorecard .pf-name{color:#f4fbff!important;}
+  body.theme-broadcast #scorecard .sc-worm .lg span{color:#eaf8ff!important;}
+  body.theme-broadcast #bar .ticker-balls .ball.four{background:#087fe8!important;color:#fff!important;}
+  body.theme-broadcast #bar .ticker-balls .ball.six{background:#573bd6!important;color:#fff!important;}
+  body.theme-broadcast #bar .ticker-balls .ball.wkt{background:#d92348!important;color:#fff!important;}
+  body.theme-broadcast #bar .ticker-balls .ball{border-color:rgba(83,226,255,.55)!important;}
+
 </style>
 </head>
 <body>
