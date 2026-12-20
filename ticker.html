@@ -1711,6 +1711,57 @@
   body.theme-broadcast #bar .ticker-balls .ball{border-color:rgba(83,226,255,.55)!important;}
 
 
+
+  /* Broadcast strip alignment pass: keep every panel readable while letting
+     the supplied stadium image remain visible through the full lower-third. */
+  body.theme-broadcast #bar{
+    grid-template-columns:72px 142px minmax(0,1.38fr) minmax(0,1fr) 72px!important;
+    grid-template-rows:60px 34px!important;
+  }
+  body.theme-broadcast #bar>.logo{
+    background:rgba(3,13,24,.58)!important;
+    backdrop-filter:blur(3px)!important;-webkit-backdrop-filter:blur(3px)!important;
+  }
+  body.theme-broadcast #bar>.center{
+    background:rgba(4,17,30,.64)!important;
+    backdrop-filter:blur(3px)!important;-webkit-backdrop-filter:blur(3px)!important;
+  }
+  body.theme-broadcast #bar>.players{
+    background:rgba(3,14,25,.58)!important;
+    padding-left:10px!important;padding-right:10px!important;
+    backdrop-filter:blur(3px)!important;-webkit-backdrop-filter:blur(3px)!important;
+  }
+  body.theme-broadcast #bar>.players.right{align-items:stretch!important;text-align:left!important;}
+  body.theme-broadcast #bar .ticker-side-stats{
+    justify-content:flex-start!important;gap:10px!important;
+    overflow:hidden!important;text-overflow:ellipsis!important;
+  }
+  body.theme-broadcast #bar>.csub{
+    background:rgba(2,10,19,.78)!important;
+    grid-template-columns:minmax(100px,.8fr) minmax(170px,1fr) minmax(0,1.7fr)!important;
+    gap:8px!important;
+    backdrop-filter:blur(4px)!important;-webkit-backdrop-filter:blur(4px)!important;
+  }
+  @media(max-width:760px){
+    body.theme-broadcast #bar{
+      grid-template-columns:38px 82px minmax(0,1.12fr) minmax(0,.98fr) 38px!important;
+      grid-template-rows:50px 30px!important;
+    }
+    body.theme-broadcast #bar>.players{padding-left:4px!important;padding-right:4px!important;}
+    body.theme-broadcast #bar>.players.right{padding-left:5px!important;}
+    body.theme-broadcast #bar .ticker-side-stats{
+      gap:5px!important;font-size:7px!important;letter-spacing:0!important;
+      margin-top:1px!important;padding-top:1px!important;
+    }
+    body.theme-broadcast #bar .ticker-side-stats b{font-size:8px!important;}
+    body.theme-broadcast #bar>.csub{
+      grid-template-columns:minmax(0,.85fr) minmax(0,1fr) minmax(0,1.25fr)!important;
+      gap:3px!important;padding:0 4px!important;
+    }
+    body.theme-broadcast #bar .ticker-timeline{gap:2px!important;}
+    body.theme-broadcast #bar .ticker-timeline>b{font-size:6px!important;letter-spacing:.3px!important;}
+  }
+
   /* Broadcast lower-third: distinct score / batting / bowling hierarchy. */
   body.theme-broadcast #bar{
     grid-template-columns:68px 164px minmax(210px,1.18fr) minmax(190px,1fr) 68px!important;
