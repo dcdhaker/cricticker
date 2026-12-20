@@ -256,7 +256,7 @@
     #bar .pill .sc{gap:6px;padding:0 5px;}
     #bar .pill .sc .score{font-size:19px;}
     #bar .pill .sc .ov{font-size:11px;}
-    #bar .csub{font-size:9px;gap:8px;padding:0 4px;}
+    #bar .csub{font-size:10px;gap:7px;padding:0 5px;}
   }
 
 
@@ -407,11 +407,11 @@
   #bar .players .prow .strike{color:#f4c431;font-size:10px;margin:0;}
   #bar .players .balls{display:none;}
   #bar .csub{
-    position:absolute;left:calc(78px + 132px);right:78px;bottom:0;height:25px;
-    margin:0;padding:0 10px;border-radius:0;max-width:none;
-    display:flex;align-items:center;justify-content:center;gap:16px;
-    background:#03070c;border-top:1px solid #40516a;color:#fff;
-    font-size:10px;letter-spacing:.45px;
+    position:absolute;left:calc(78px + 132px);right:78px;bottom:0;height:29px;
+    margin:0;padding:0 14px;border-radius:0;max-width:none;
+    display:flex;align-items:center;justify-content:space-evenly;gap:clamp(10px,1.5vw,24px);
+    background:linear-gradient(90deg,#071426,#101e31 50%,#071426);border-top:1px solid #62758e;color:#fff;
+    font-size:clamp(11px,.95vw,14px);font-weight:800;letter-spacing:.55px;
   }
   #bar .csub.chase{background:#03070c;color:#fff;}
   #bar .logo:last-child{border-left:1px solid rgba(255,255,255,.15);}
@@ -1342,7 +1342,9 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       var fullMs=Math.min(10000, cardSecs);
       var sumMs=Math.min(5000, cardSecs-fullMs);
       var wormMs=cardSecs-fullMs-sumMs;
-      if (wormMs<5000 || !cm) wormMs=0;   // too short (or no data) -> summary runs out the clock
+      var completedOver=Math.floor(parseFloat((pick(d).batInn||{}).overs_played||0)||0);
+      // The chase/worm screen is an occasional broadcast insert, not an every-over graphic.
+      if (completedOver % 3 !== 0 || wormMs<5000 || !cm) wormMs=0;
       renderFullCard(full, reason, cur);
       var at=function(ms,fn){ phaseTimers.push(setTimeout(fn, Math.max(0, start+ms-Date.now()))); };
       if (sumMs>0) at(fullMs, function(){ renderScorecard(full, reason, true, true); });
@@ -1380,7 +1382,14 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
         updateInningsBreak(d);
         if (!breakMode) detectBoundary(d);
         var reason = autoCard ? detectTriggers(d) : null;
-        if (reason) triggerCard(reason, d);
+        if (reason) {
+          if (/^End of over/.test(reason)) {
+            // Let the live score/over settle before the broadcast scorecard rotation.
+            setTimeout(function(){ triggerCard(reason, d); }, 7000);
+          } else {
+            triggerCard(reason, d);
+          }
+        }
         render(d);                              // live bar stays visible throughout
         if (Date.now() >= cardUntil){ clearPhases(); $("scorecard").classList.remove("show", "splash"); }
       })
