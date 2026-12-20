@@ -1112,6 +1112,55 @@
     #bar > #bowl .prow.bowler-stack .rb{font-size:11px !important;}
   }
 
+
+  /* V13: enlarge batting-player panel so full names and scores stay readable */
+  #bar > #bat{
+    flex:0 0 27% !important; width:27% !important; min-width:250px !important;
+    max-width:31% !important; padding:0 16px !important;
+    justify-content:center !important;
+  }
+  #bar > #bat .prow{
+    width:100% !important; min-width:0 !important; max-width:100% !important;
+    gap:10px !important; justify-content:flex-start !important;
+  }
+  #bar > #bat .prow .nm{
+    flex:1 1 auto !important; min-width:0 !important;
+    font-size:clamp(14px,1.18vw,19px) !important;
+    white-space:nowrap !important; overflow:visible !important;
+    text-overflow:clip !important; letter-spacing:0 !important;
+  }
+  #bar > #bat .prow .rb{
+    flex:0 0 auto !important; font-size:clamp(14px,1.12vw,18px) !important;
+    white-space:nowrap !important; margin-left:auto !important;
+  }
+  #bar > #bat .prow .rb small{font-size:clamp(10px,.8vw,12px) !important;}
+  @media(max-width:1100px){
+    #bar > #bat{flex-basis:25% !important;width:25% !important;min-width:205px !important;padding:0 9px !important;}
+    #bar > #bat .prow .nm{font-size:clamp(12px,1.35vw,16px) !important;}
+    #bar > #bat .prow .rb{font-size:14px !important;}
+  }
+  @media(max-width:760px){
+    #bar > #bat{flex:0 0 27% !important;width:27% !important;min-width:110px !important;max-width:30% !important;padding:0 5px !important;}
+    #bar > #bat .prow{gap:4px !important;}
+    #bar > #bat .prow .nm{font-size:clamp(9px,1.65vw,12px) !important;white-space:normal !important;line-height:1.05 !important;}
+    #bar > #bat .prow .rb{font-size:10px !important;}
+    #bar > #bat .prow .rb small{font-size:8px !important;}
+  }
+
+
+  /* V14: shift the bowler panel toward the right logo to remove excess dead space. */
+  #bar > #bowl{
+    margin-left:auto !important;
+    margin-right:0 !important;
+    flex:0 0 21% !important;
+    width:21% !important;
+    max-width:21% !important;
+    min-width:175px !important;
+    box-sizing:border-box !important;
+  }
+  @media(max-width:760px){
+    #bar > #bowl{flex-basis:19% !important;width:19% !important;max-width:19% !important;min-width:112px !important;padding:0 5px !important;}
+  }
 </style>
 </head>
 <body>
@@ -1385,15 +1434,29 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       tickerRotationIndex=(tickerRotationIndex+steps)%4;
       tickerRotationAt+=steps*10000;
     }
+    // Build meaningful, non-duplicated live metrics. The last-over figure is
+    // taken from the most recent completed segment of recent_over (when present).
     var stats=['CURRENT RUN RATE '+rr,'PARTNERSHIP '+partnership+' ('+balls+' balls)'];
     if (completedOvers>=6 && completedOvers%2===0){
       var maxOvers=parseFloat(d.overs_per_innings||d.total_overs||d.max_overs||20);
       if(!isFinite(maxOvers)||maxOvers<=0)maxOvers=20;
       stats.push('PROJECTED SCORE '+Math.round((parseFloat(rr)||0)*maxOvers));
-    } else { stats.push('LAST OVER / CRR '+rr); }
-    stats.push('BOUNDARIES '+(batList.reduce(function(n,x){return n+(parseInt(x['4s']||0,10)||0)+(parseInt(x['6s']||0,10)||0);},0)));
+    } else {
+      var overParts=String(d.recent_over||'').split('|').map(function(x){return x.trim();}).filter(Boolean);
+      var lastOverTokens=overParts.length>1?overParts[overParts.length-2].split(/\s+/):overParts.length?overParts[overParts.length-1].split(/\s+/):[];
+      var lastOverRuns=lastOverTokens.reduce(function(sum,t){
+        var u=t.toUpperCase(), m=u.match(/^(\d+)/);
+        if(m) return sum+(parseInt(m[1],10)||0);
+        if(u==='WD'||u==='NB'||u==='WIDE'||u==='NOBALL') return sum+1;
+        return sum;
+      },0);
+      stats.push('LAST OVER '+(lastOverTokens.length?lastOverRuns+' RUNS':'DATA PENDING'));
+    }
+    var boundaries=batList.reduce(function(n,x){return n+(parseInt(x['4s']||0,10)||0)+(parseInt(x['6s']||0,10)||0);},0);
+    stats.push('BOUNDARIES '+boundaries);
     target=stats[tickerRotationIndex%stats.length];
-    sub.innerHTML = '<span class="ticker-stat">'+target+'</span><span class="ticker-stat">'+(p.cur>=2 && ms.rrr?'REQUIRED RR '+esc(ms.rrr):'RUN-RATE '+rr)+'</span>' +
+    var secondary=p.cur>=2 && ms.rrr ? 'REQUIRED RR '+esc(ms.rrr) : 'OVERS '+esc(ov);
+    sub.innerHTML = '<span class="ticker-stat">'+target+'</span><span class="ticker-stat">'+secondary+'</span>' +
       '<span class="ticker-timeline"><b>TIMELINE</b><span class="ticker-balls">'+(timeline || '<i class="no-balls">Waiting for ball data</i>')+'</span></span>';
     bar.classList.add("show");
   }
@@ -1841,7 +1904,8 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     cardUntil=start+(isWicket?6000:5500);
     Promise.all([getJson("sc/"+encodeURIComponent(matchId)),cur>=2&&!isWicket?getJson("cm/"+encodeURIComponent(matchId)):Promise.resolve(null)]).then(function(res){
       var full=res[0],cm=res[1]; if(!full)return;
-      var at=function(ms,fn){phaseTimers.push(setTimeout(function(){if(Date.now()<cardUntil)fn();},Math.max(0,start+2000+ms-Date.now())));};
+      var delayBase=isWicket?2000:0;
+      var at=function(ms,fn){phaseTimers.push(setTimeout(function(){if(Date.now()<cardUntil)fn();},Math.max(0,start+delayBase+ms-Date.now())));};
       if(isWicket){
         var bt=battingTeamOf(full,cur), rows=bt&&bt.e.sc.batting||[];
         var existingNames=rows.map(function(x){return normPlayer(x.name||"");});
@@ -1863,6 +1927,9 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
         });
         return;
       }
+      // End-of-over scorecard: show both batting and bowling tables immediately
+      // for a full 5.5 seconds (not 3.5s after an unnecessary entrance delay).
+      cardUntil=Date.now()+5500;
       at(0,function(){renderFullCard(full,reason,cur);});
       if(cur>=2&&cm){var co=Math.floor(parseFloat((pick(d).batInn||{}).overs_played||0)||0);if(co>=3&&co%3===0){at(3500,function(){renderScorecard(full,reason,true,true);});at(7000,function(){renderWorm(full,cm,reason);});cardUntil=start+12500;}}
     });
