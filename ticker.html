@@ -1498,9 +1498,49 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       }).join('');
     }
     var completedOvers=Math.floor(parseFloat(ov)||0), target='';
-    var batList=(p.batInn.batsmen||p.batInn.batting||[]), pair=batList.slice(-2);
-    var partnership=pair.reduce(function(n,x){return n+(parseInt(x.runs||0,10)||0);},0);
-    var balls=pair.reduce(function(n,x){return n+(parseInt(x.balls||0,10)||0);},0);
+    // Live CricHeroes feed keeps the two currently active batters separately;
+    // innings batting arrays also contain dismissed batters, so never use slice(-2).
+    var liveBat=d.batsmen||{}, activePair=[liveBat.sb,liveBat.nsb].filter(function(x){return x&&x.name;});
+    var batList=(p.batInn.batsmen||p.batInn.batting||[]);
+    if(!batList.length && p.batT && Array.isArray(p.batT.scorecard)){
+      var liveSc=p.batT.scorecard.filter(function(x){return x.inning===p.cur;})[0];
+      if(liveSc) batList=liveSc.batting||[];
+    }
+    function numVal(obj, keys){
+      for(var z=0;z<keys.length;z++) if(obj && obj[keys[z]]!=null && obj[keys[z]]!==''){
+        var v=parseInt(obj[keys[z]],10); if(isFinite(v)) return v;
+      }
+      return null;
+    }
+    function readPairValue(keys){
+      var sources=[d.match_summary||{},p.batInn||{},liveBat];
+      for(var q=0;q<sources.length;q++){
+        var value=numVal(sources[q],keys); if(value!==null) return value;
+      }
+      return null;
+    }
+    // Prefer the feed's actual stand figures. If unavailable, derive from the
+    // two active batters and subtract the score/balls at the previous wicket.
+    var partnership=readPairValue(['partnership_runs','current_partnership_runs','partnership','current_partnership']);
+    var balls=readPairValue(['partnership_balls','current_partnership_balls','partnership_ball']);
+    if(partnership===null && activePair.length){
+      partnership=activePair.reduce(function(n,x){return n+(numVal(x,['runs','run'])||0);},0);
+      var fow=p.batInn.fall_of_wickets||p.batInn.fow||p.batInn.fallOfWickets||[];
+      if(Array.isArray(fow)&&fow.length){
+        var lastFow=fow[fow.length-1], at=numVal(lastFow,['score','total_run','runs']);
+        if(at!==null) partnership=Math.max(0,partnership-at);
+      }
+    }
+    if(balls===null && activePair.length){
+      balls=activePair.reduce(function(n,x){return n+(numVal(x,['balls','ball'])||0);},0);
+      var fowB=p.batInn.fall_of_wickets||p.batInn.fow||p.batInn.fallOfWickets||[];
+      if(Array.isArray(fowB)&&fowB.length){
+        var lastFowB=fowB[fowB.length-1], atB=numVal(lastFowB,['balls','ball']);
+        if(atB!==null) balls=Math.max(0,balls-atB);
+      }
+    }
+    if(partnership===null) partnership=0;
+    if(balls===null) balls=0;
     if (Date.now()-tickerRotationAt >= 10000){
       var steps=Math.floor((Date.now()-tickerRotationAt)/10000);
       tickerRotationIndex=(tickerRotationIndex+steps)%4;
@@ -1524,7 +1564,12 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       },0);
       stats.push('LAST OVER '+(lastOverTokens.length?lastOverRuns+' RUNS':'DATA PENDING'));
     }
-    var boundaries=batList.reduce(function(n,x){return n+(parseInt(x['4s']||0,10)||0)+(parseInt(x['6s']||0,10)||0);},0);
+    // Count team boundaries from the complete current-innings batting card;
+    // if that is not present yet, use the live batter objects (4s + 6s).
+    var boundaryRows=batList.length?batList:activePair;
+    var boundaries=boundaryRows.reduce(function(n,x){
+      return n+(numVal(x,['4s','fours','four'])||0)+(numVal(x,['6s','sixes','six'])||0);
+    },0);
     stats.push('BOUNDARIES '+boundaries);
     target=stats[tickerRotationIndex%stats.length];
     var secondary=p.cur>=2 && ms.rrr ? 'REQUIRED RR '+esc(ms.rrr) : 'OVERS '+esc(ov);
