@@ -2854,6 +2854,35 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     var b=innEntry(full.team_b, inn);
     return b ? {team:full.team_b, e:b} : null;
   }
+  // Compact end-of-over recap shown after every completed over.
+  function renderOverSummary(d, banner, curInn){
+    var p=pick(d), inn=p.batInn||{}, overValue=parseFloat(inn.overs_played||0)||0;
+    var completed=Math.floor(overValue), recent=String(d.recent_over||"").split("|").pop().trim();
+    var balls=recent?recent.split(/\\s+/).filter(Boolean):[];
+    var runs=0, wickets=0;
+    balls.forEach(function(token){
+      var u=String(token).toUpperCase();
+      if(u.indexOf("W")>=0 && u.indexOf("WD")<0) wickets++;
+      var m=u.match(/^(\\d+)/);
+      if(m) runs+=parseInt(m[1],10)||0;
+    });
+    var total=(inn.total_run!=null?inn.total_run:0)+'/'+(inn.total_wicket!=null?inn.total_wicket:0);
+    var logo=logoSrc(p.batT), logoTag=logo?'<img src="'+esc(logo)+'" alt="">':'<div class="ini">'+abbr(p.batT&&p.batT.name,p.batT&&p.batT.short_name)+'</div>';
+    var ballHtml=balls.map(function(t){
+      var u=String(t).toUpperCase(), cls=u.indexOf("W")>=0&&u.indexOf("WD")<0?"wkt":(u==="4"?"four":(u==="6"?"six":(u==="0"?"dot":"")));
+      return '<span class="ball '+cls+'">'+esc(t)+'</span>';
+    }).join("");
+    var el=$("scorecard");
+    el.classList.add("splash");
+    el.innerHTML='<div class="sc-card over-summary-card"><div class="sc-head"><span class="t">'+esc(d.tournament_name||"")+'</span><span class="r">OVER '+completed+'</span></div>'
+      +'<div class="sc-note">'+esc(banner||"END OF OVER")+'</div>'
+      +'<div class="sc-tm">'+logoTag+'<span class="nm">'+esc(p.batT&&p.batT.name||"")+'</span><span class="tot">'+total+'</span></div>'
+      +'<div class="over-summary-stats"><span><b>OVER RUNS</b><strong>'+runs+'</strong></span><span><b>WICKETS</b><strong>'+wickets+'</strong></span><span><b>OVERS</b><strong>'+esc(inn.overs_played||completed)+'</strong></span></div>'
+      +'<div class="over-summary-balls">'+(ballHtml||'<span>Ball details unavailable</span>')+'</div></div>';
+    replayCardEntrance(el);
+    fitCard();
+  }
+
   function renderFullCard(full, banner, curInn){
     var bt=battingTeamOf(full, curInn);
     if (!bt){ renderScorecard(full, banner, true, true); return; }
@@ -3298,18 +3327,23 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
         });
         return;
       }
-      // Classic/Dark: each end-of-over table gets its own full 7-second slot.
-      // Broadcast retains its existing timing behavior.
-      var overTableMs=7000;
+      // Classic/Dark rotation: short over recap every over, full batting +
+      // bowling card every 3 overs, and worm graph every 5 overs.
+      // Milestone cards run sequentially after the five-second over recap.
+      var overSummaryMs=5000, milestoneCardMs=7000;
       var co=Math.floor(parseFloat((pick(d).batInn||{}).overs_played||0)||0);
-      var extraOverTables=cur>=2&&cm&&co>=3&&co%3===0;
-      var tableCount=extraOverTables?3:1;
-      cardUntil=start+overTableMs*(theme==="broadcast"?1:tableCount);
-      at(0,function(){renderFullCard(full,reason,cur);});
-      if(extraOverTables){
-        at(overTableMs,function(){renderScorecard(full,reason,true,true);});
-        at(overTableMs*2,function(){renderWorm(full,cm,reason);});
-        if(theme!=="broadcast") cardUntil=start+overTableMs*3;
+      var showBatBowl=(co>0 && co%3===0);
+      var showWorm=(co>0 && co%5===0 && !!cm);
+      var nextAt=overSummaryMs;
+      var totalMs=overSummaryMs+(showBatBowl?milestoneCardMs:0)+(showWorm?milestoneCardMs:0);
+      cardUntil=start+totalMs;
+      at(0,function(){renderOverSummary(d,reason,cur);});
+      if(showBatBowl){
+        at(nextAt,function(){renderFullCard(full,reason,cur);});
+        nextAt+=milestoneCardMs;
+      }
+      if(showWorm){
+        at(nextAt,function(){renderWorm(full,cm,reason);});
       }
     });
   }
