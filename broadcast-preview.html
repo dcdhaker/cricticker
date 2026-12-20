@@ -1852,156 +1852,6 @@
   }
 
 
-  /* User-requested Classic refinements: background, score, batter rows, timeline and bowler. */
-  #bar{
-    background-image:linear-gradient(180deg,rgba(4,13,25,.48),rgba(2,8,17,.66)),
-      url("https://i.ibb.co/Jjpd7RcB/1797697400604.png") !important;
-    background-size:cover !important;
-    background-position:center 54% !important;
-    background-repeat:no-repeat !important;
-  }
-  #bar > .center .pill .sc .score{
-    font-size:clamp(30px,2.15vw,39px) !important;
-    line-height:1 !important;
-  }
-  #bar > #bat{
-    align-items:stretch !important;
-    justify-content:center !important;
-    gap:7px !important;
-    padding-left:16px !important;
-    padding-right:16px !important;
-  }
-  #bar > #bat .prow{
-    display:flex !important;
-    align-items:center !important;
-    justify-content:flex-start !important;
-    gap:8px !important;
-    width:100% !important;
-    min-width:0 !important;
-  }
-  #bar > #bat .prow.dim:before{
-    content:"";
-    width:14px;
-    flex:0 0 14px;
-  }
-  #bar > #bat .prow .strike{
-    width:14px !important;
-    flex:0 0 14px !important;
-    margin:0 !important;
-    text-align:center !important;
-    font-size:12px !important;
-  }
-  #bar > #bat .prow .nm{
-    flex:1 1 auto !important;
-    min-width:0 !important;
-    overflow:visible !important;
-    text-overflow:clip !important;
-    font-size:clamp(15px,1.12vw,19px) !important;
-    line-height:1.15 !important;
-    text-align:left !important;
-  }
-  #bar > #bat .prow .rb{
-    flex:0 0 auto !important;
-    font-size:clamp(16px,1.18vw,20px) !important;
-    line-height:1.1 !important;
-    text-align:right !important;
-  }
-  #bar > #bat .prow .rb small{font-size:clamp(11px,.78vw,13px) !important;}
-  #bar > #bowl{
-    align-items:center !important;
-    justify-content:center !important;
-    text-align:center !important;
-    padding-left:12px !important;
-    padding-right:12px !important;
-  }
-  #bar > #bowl .prow.bowler-stack{
-    width:100% !important;
-    display:flex !important;
-    flex-direction:column !important;
-    align-items:center !important;
-    justify-content:center !important;
-    gap:4px !important;
-    text-align:center !important;
-  }
-  #bar > #bowl .prow .nm{
-    width:100% !important;
-    max-width:100% !important;
-    font-size:clamp(15px,1.12vw,19px) !important;
-    line-height:1.15 !important;
-    text-align:center !important;
-  }
-  #bar > #bowl .prow .rb{
-    font-size:clamp(16px,1.18vw,20px) !important;
-    text-align:center !important;
-  }
-  #bar > #bowl .prow .rb small{font-size:clamp(11px,.78vw,13px) !important;}
-  #bar > .csub .ticker-timeline{
-    align-items:center !important;
-    justify-content:center !important;
-    gap:8px !important;
-    padding-top:0 !important;
-    transform:translateY(-2px);
-  }
-  #bar > .csub .ticker-timeline>b{
-    font-size:clamp(13px,.95vw,16px) !important;
-    line-height:1 !important;
-    letter-spacing:1.2px !important;
-    transform:translateY(-2px);
-  }
-  #bar > .csub .ticker-balls{gap:6px !important;}
-  #bar > .csub .ticker-balls .ball{
-    min-width:27px !important;
-    height:27px !important;
-    font-size:14px !important;
-  }
-  @media(max-width:700px){
-    #bar > .center .pill .sc .score{font-size:22px !important;}
-    #bar > #bat{padding-left:5px !important;padding-right:5px !important;gap:4px !important;}
-    #bar > #bat .prow{gap:3px !important;}
-    #bar > #bat .prow.dim:before{width:8px;flex-basis:8px;}
-    #bar > #bat .prow .strike{width:8px !important;flex-basis:8px !important;font-size:8px !important;}
-    #bar > #bat .prow .nm{font-size:10px !important;}
-    #bar > #bat .prow .rb{font-size:11px !important;}
-    #bar > #bat .prow .rb small{font-size:8px !important;}
-    #bar > #bowl{padding-left:3px !important;padding-right:3px !important;}
-    #bar > #bowl .prow .nm{font-size:10px !important;}
-    #bar > #bowl .prow .rb{font-size:11px !important;}
-    #bar > #bowl .prow .rb small{font-size:8px !important;}
-    #bar > .csub .ticker-timeline{gap:3px !important;transform:translateY(-1px);}
-    #bar > .csub .ticker-timeline>b{font-size:9px !important;letter-spacing:.5px !important;}
-    #bar > .csub .ticker-balls{gap:2px !important;}
-    #bar > .csub .ticker-balls .ball{min-width:16px !important;height:18px !important;font-size:9px !important;padding:0 2px !important;}
-  }
-
-
-  /* Bowler panel: keep only bowling figures, shift the block right,
-     and center the figures directly beneath the bowler's name. */
-  #bar > #bowl{
-    position:relative !important;
-    left:14px !important;
-    display:flex !important;
-    align-items:center !important;
-    justify-content:center !important;
-    text-align:center !important;
-  }
-  #bar > #bowl .prow.bowler-stack{
-    width:100% !important;
-    align-items:center !important;
-    text-align:center !important;
-    gap:4px !important;
-  }
-  #bar > #bowl .prow.bowler-stack .nm{
-    width:100% !important;
-    text-align:center !important;
-  }
-  #bar > #bowl .prow.bowler-stack .rb{
-    width:100% !important;
-    text-align:center !important;
-  }
-  @media(max-width:760px){
-    #bar > #bowl{left:5px !important;}
-  }
-
 
   /* Final bowler-only layout override */
   #bar > #bowl{
@@ -2031,6 +1881,7 @@
   @media(max-width:760px){
     #bar > #bowl{transform:translateX(5px) !important;}
   }
+
 
 </style>
 </head>
@@ -2397,6 +2248,8 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     } else {
       chaseRefreshBucket=-1; chaseSnapshot=null;
     }
+    var maxOversForSide=parseFloat(d.overs_per_innings||d.total_overs||d.max_overs||20);
+    if(!isFinite(maxOversForSide)||maxOversForSide<=0)maxOversForSide=20;
     $("bowl").innerHTML = bowlRow(bw);
     sub.innerHTML = '<span class="ticker-stat">'+target+'</span><span class="ticker-stat">'+secondary+'</span>' +
       '<span class="ticker-timeline"><b>TIMELINE</b><span class="ticker-balls">'+(timeline || '<i class="no-balls">Waiting for ball data</i>')+'</span></span>';
