@@ -1233,6 +1233,38 @@
   body.innings-break #scorecard .break-performer{background:#28131d !important;}
   body.innings-break #scorecard .break-footer{background:#7d1631 !important;color:#fff !important;}
 
+
+
+  /* V20: balanced timeline and bowler allocation; bowler stays beside right team logo. */
+  #bar{display:flex!important;flex-wrap:nowrap!important;gap:0!important;overflow:hidden!important;}
+  #bar>#logoL,#bar>#logoR{flex:0 0 6%!important;width:6%!important;min-width:0!important;max-width:6%!important;}
+  #bar>.center{order:1!important;flex:0 1 17%!important;width:17%!important;min-width:0!important;max-width:17%!important;}
+  #bar>#bat{order:2!important;flex:0 1 22%!important;width:22%!important;min-width:0!important;max-width:22%!important;padding-left:7px!important;padding-right:7px!important;}
+  #bar>.csub{order:3!important;flex:1 1 36%!important;width:36%!important;min-width:0!important;max-width:36%!important;padding-left:5px!important;padding-right:5px!important;grid-template-columns:minmax(0,.85fr) minmax(0,.85fr) minmax(0,1.6fr)!important;}
+  #bar>#bowl{order:4!important;position:static!important;left:auto!important;right:auto!important;margin:0!important;flex:0 1 19%!important;width:19%!important;min-width:0!important;max-width:19%!important;padding-left:7px!important;padding-right:7px!important;}
+  #bar>#logoR{order:5!important;}
+  #bar>.csub>span{min-width:0!important;padding-left:3px!important;padding-right:3px!important;}
+  #bar .ticker-timeline{min-width:0!important;width:100%!important;overflow:hidden!important;}
+  #bar .ticker-balls{max-width:100%!important;min-width:0!important;gap:clamp(2px,.32vw,6px)!important;overflow:hidden!important;}
+  #bar .ticker-balls .ball{min-width:clamp(15px,1.25vw,24px)!important;height:clamp(17px,1.3vw,24px)!important;padding:0 2px!important;font-size:clamp(8px,.68vw,13px)!important;}
+  #bar>#bat .prow .nm,#bar>#bowl .prow .nm{min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;}
+  @media(max-width:1100px){
+    #bar>#logoL,#bar>#logoR{flex-basis:5%!important;width:5%!important;max-width:5%!important;}
+    #bar>.center{flex-basis:15%!important;width:15%!important;max-width:15%!important;}
+    #bar>#bat{flex-basis:22%!important;width:22%!important;max-width:22%!important;}
+    #bar>.csub{flex-basis:38%!important;width:38%!important;max-width:38%!important;}
+    #bar>#bowl{flex-basis:20%!important;width:20%!important;max-width:20%!important;}
+  }
+  @media(max-width:760px){
+    #bar>#logoL,#bar>#logoR{flex-basis:7%!important;width:7%!important;max-width:7%!important;}
+    #bar>.center{flex-basis:16%!important;width:16%!important;max-width:16%!important;}
+    #bar>#bat{flex-basis:22%!important;width:22%!important;max-width:22%!important;padding:0 3px!important;}
+    #bar>.csub{flex-basis:34%!important;width:34%!important;max-width:34%!important;grid-template-columns:minmax(0,.75fr) minmax(0,.75fr) minmax(0,1.5fr)!important;}
+    #bar>#bowl{flex-basis:14%!important;width:14%!important;max-width:14%!important;padding:0 3px!important;}
+    #bar>#bowl .prow.bowler-stack .nm{font-size:clamp(8px,1.5vw,11px)!important;}
+    #bar>#bowl .prow.bowler-stack .rb{font-size:clamp(8px,1.35vw,10px)!important;}
+    #bar .ticker-balls .ball{min-width:13px!important;height:16px!important;font-size:8px!important;}
+  }
 </style>
 </head>
 <body>
@@ -2049,7 +2081,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
   function triggerCard(reason, d){
     var start=Date.now(); clearPhases();
     var cur=pick(d).cur, isWicket=/^Wicket/i.test(reason);
-    cardUntil=start+(isWicket?6000:5500);
+    cardUntil=start+(isWicket?6000:8000);
     Promise.all([getJson("sc/"+encodeURIComponent(matchId)),cur>=2&&!isWicket?getJson("cm/"+encodeURIComponent(matchId)):Promise.resolve(null)]).then(function(res){
       var full=res[0],cm=res[1]; if(!full)return;
       var delayBase=isWicket?2000:0;
@@ -2075,11 +2107,12 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
         });
         return;
       }
-      // End-of-over scorecard: show both batting and bowling tables immediately
-      // for a full 5.5 seconds (not 3.5s after an unnecessary entrance delay).
-      cardUntil=Date.now()+5500;
+      // End-of-over tables get a longer, stable display window.
+      // Standard over: 8 seconds. Every third over in innings 2: each
+      // broadcast panel gets 5 seconds, followed by a 5-second worm panel.
+      cardUntil=Date.now()+8000;
       at(0,function(){renderFullCard(full,reason,cur);});
-      if(cur>=2&&cm){var co=Math.floor(parseFloat((pick(d).batInn||{}).overs_played||0)||0);if(co>=3&&co%3===0){at(3500,function(){renderScorecard(full,reason,true,true);});at(7000,function(){renderWorm(full,cm,reason);});cardUntil=start+12500;}}
+      if(cur>=2&&cm){var co=Math.floor(parseFloat((pick(d).batInn||{}).overs_played||0)||0);if(co>=3&&co%3===0){at(5000,function(){renderScorecard(full,reason,true,true);});at(10000,function(){renderWorm(full,cm,reason);});cardUntil=start+15000;}}
     });
   }
 
