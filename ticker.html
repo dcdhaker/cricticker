@@ -3327,6 +3327,12 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
         });
         return;
       }
+      // Preserve Broadcast's existing end-of-over card behavior.
+      if(theme==="broadcast"){
+        cardUntil=start+7000;
+        at(0,function(){renderFullCard(full,reason,cur);});
+        return;
+      }
       // Classic/Dark rotation: short over recap every over, full batting +
       // bowling card every 3 overs, and worm graph every 5 overs.
       // Milestone cards run sequentially after the five-second over recap.
