@@ -116,6 +116,16 @@
   .liveDot{ display:inline-block; width:8px; height:8px; border-radius:50%;
             background:var(--ball-wkt); margin-right:6px; vertical-align:1px; }
 
+  .break-chase-main{display:flex;align-items:center;gap:22px;padding:24px 30px;background:linear-gradient(110deg,#17233b,#304c70);color:#fff}
+  .break-chase-main img,.break-chase-main .ini{width:76px;height:76px;border-radius:50%;object-fit:cover;display:flex;align-items:center;justify-content:center;background:#d8a928;color:#17233b;font-weight:900;font-size:20px}
+  .break-chase-team{font-size:25px;font-weight:900;flex:1}.break-chase-team small{display:block;font-size:11px;letter-spacing:1.4px;opacity:.75;margin-top:5px}
+  .break-target{font-size:68px;font-weight:1000;color:#ffd34d;text-shadow:0 3px 12px #0008}
+  .break-chase-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:#fff;padding:18px 8px}
+  .break-chase-grid>div{padding:8px 16px;border-right:1px solid #d9dce2}.break-chase-grid>div:last-child{border:0}
+  .break-chase-grid small{display:block;color:#777;font-size:10px;font-weight:900;letter-spacing:.8px;margin-bottom:7px}
+  .break-chase-grid b{font-size:18px;color:#202638}.break-footer{text-align:center;background:#14b4a4;color:#06231f;padding:10px;font-weight:900;letter-spacing:1px}
+  @media(max-width:700px){.break-chase-main{padding:16px;gap:12px}.break-chase-main img,.break-chase-main .ini{width:52px;height:52px}.break-chase-team{font-size:17px}.break-target{font-size:44px}.break-chase-grid{grid-template-columns:repeat(2,1fr)}}
+
   /* ---- end-of-match full scorecard (always Classic palette) ---- */
   #scorecard{ position:fixed; inset:0; display:none; align-items:center; justify-content:center;
               padding:3vh 3vw; box-sizing:border-box; }
@@ -1388,7 +1398,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
 
 
   // Transparent FOUR / SIX / W graphics and repeating innings-break sequence.
-  var fxTimer=null, fxHideTimer=null, breakMode=false, breakTimer=null, breakPhase=0;
+  var fxTimer=null, fxHideTimer=null, breakMode=false, breakTimer=null, breakPhase=0, breakFull=null, breakData=null;
   var lastEventRuns=null, lastEventWickets=null, lastEventInn=null;
   function fxShow(kind, html, duration){
     var el=$("broadcastFX");
@@ -1414,32 +1424,65 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     var event=String(d.match_event_type||"")+" "+String(ms.ticker_summary||ms.summary||"");
     return p.cur===1 && (ov>=max || wk>=10 || /innings break|first innings complete|innings completed/i.test(event));
   }
+  function breakTeamCard(full, d){
+    var p=pick(d), bt=battingTeamOf(full, 1);
+    if (!bt){ showMsg("First innings details are not available yet"); return; }
+    renderFullCard(full, "FIRST INNINGS • TEAM DETAILS", 1);
+    var el=$("scorecard"); el.classList.add("show","splash");
+    fitCard();
+  }
+  function breakChaseCard(full, d){
+    var p=pick(d), ms=d.match_summary||{}, first=battingTeamOf(full,1);
+    var firstTeam=first?first.team:null;
+    var chaseTeam=firstTeam ? (full.team_a===firstTeam?full.team_b:full.team_a) : null;
+    var firstInn=first?first.e.inn:{};
+    var target=ms.target!=null?ms.target:((parseInt(firstInn.total_run||0,10)||0)+1);
+    var score=(firstInn.total_run||0)+"/"+(firstInn.total_wicket||0);
+    var teamName=chaseTeam&&chaseTeam.name?chaseTeam.name:"Chasing team";
+    var defName=firstTeam&&firstTeam.name?firstTeam.name:"Defending team";
+    var logo=chaseTeam?logoSrc(chaseTeam):"";
+    var logoTag=logo?'<img src="'+esc(logo)+'" alt="">':'<div class="ini">'+abbr(teamName,chaseTeam&&chaseTeam.short_name)+'</div>';
+    var need=Math.max(0,(parseInt(target,10)||0));
+    var max=parseInt(d.overs_per_innings||d.total_overs||d.max_overs||20,10)||20;
+    var rr=(need/max).toFixed(2);
+    var html='<div class="sc-card break-chase-card">'
+      +'<div class="sc-head"><span class="t">'+esc(full.tournament_name||"")+'</span><span class="r">INNINGS BREAK • CHASE PREVIEW</span></div>'
+      +'<div class="sc-note">CHASE TARGET</div>'
+      +'<div class="break-chase-main">'+logoTag+'<div class="break-chase-team">'+esc(teamName)+'<small>NEEDS TO CHASE</small></div><div class="break-target">'+esc(target)+'</div></div>'
+      +'<div class="break-chase-grid"><div><small>DEFENDING TEAM</small><b>'+esc(defName)+'</b></div>'
+      +'<div><small>FIRST INNINGS SCORE</small><b>'+esc(score)+' ('+esc(firstInn.overs_played||0)+' ov)</b></div>'
+      +'<div><small>OVERS AVAILABLE</small><b>'+max+'</b></div><div><small>REQUIRED RUN RATE</small><b>'+rr+'</b></div></div>'
+      +'<div class="break-footer">'+esc(teamName)+' • THE CHASE STARTS NEXT</div></div>';
+    var el=$("scorecard"); el.classList.add("show","splash"); el.innerHTML=html;
+    replayCardEntrance(el); fitCard();
+  }
   function showBreakPhase(d){
-    var p=pick(d), bi=p.batInn||{}, ms=d.match_summary||{};
-    var score=(bi.total_run||0)+"-"+(bi.total_wicket||0);
-    var team=(p.batT&&p.batT.name)||"Batting team";
-    var target=ms.target!=null?ms.target:((parseInt(bi.total_run||0,10)||0)+1);
-    var el=$("broadcastFX");
-    if (breakPhase===0){
-      fxShow("break",'<div class="fx-panel"><h1>INNINGS BREAK</h1><div class="fx-detail">'+esc(team)+' &nbsp; '+esc(score)+' &nbsp; ('+esc(bi.overs_played||0)+' OV)</div></div>',0);
-    } else {
-      fxShow("chase",'<div class="fx-panel"><h1>THE CHASE BEGINS</h1><div class="fx-detail">TARGET &nbsp; '+esc(target)+'</div></div>',0);
-    }
+    if (!breakFull) return;
+    if (breakPhase===0) breakTeamCard(breakFull, breakData||d);
+    else breakChaseCard(breakFull, breakData||d);
     breakPhase=1-breakPhase;
   }
   function updateInningsBreak(d){
     var cur=parseInt(d.current_inning||1,10)||1;
     if (cur>=2){
-      breakMode=false;
+      breakMode=false; breakFull=null; breakData=null;
       if (breakTimer){clearInterval(breakTimer);breakTimer=null;}
       if (fxTimer){clearTimeout(fxTimer);fxTimer=null;}
       $("broadcastFX").classList.remove("show");
+      $("scorecard").classList.remove("show","splash");
       return;
     }
     if (inningsFinished(d) && !breakMode){
-      breakMode=true; breakPhase=0; showBreakPhase(d);
-      breakTimer=setInterval(function(){showBreakPhase(d);},5000);
+      breakMode=true; breakPhase=0; breakData=d;
+      // Replace the old "THE CHASE BEGINS" splash with two useful broadcast cards.
+      $("broadcastFX").classList.remove("show");
+      getJson("sc/"+encodeURIComponent(matchId)).then(function(full){
+        if (!breakMode || !full) return;
+        breakFull=full; showBreakPhase(d);
+        breakTimer=setInterval(function(){showBreakPhase(breakData||d);},7000);
+      });
     }
+    if (breakMode) breakData=d;
   }
   function detectBoundary(d){
     var p=pick(d), bi=p.batInn||{};
