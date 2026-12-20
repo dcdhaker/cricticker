@@ -15,7 +15,7 @@ broadcast lower-third:
   **second innings** → live chase equation, e.g. "Need 106 runs in 98 balls • RRR 6.49"
 - Special states (FREE HIT, INNINGS BREAK) shown when active
 - **Themes** via `?theme=` — `classic` (white broadcast bar, the default) or
-  `dark` (translucent, colour-customisable)
+  `dark` (translucent, colour-customisable), or `broadcast` (stadium blue/gold)
 - **`?provider=streamlabs`/`prism`** compacts the layout for those apps and
   shrinks/abbreviates long names so they never clip
   (`Laxman Guru Meenakshi Sundaram Kalaivani` → `Laxman G. M. S. K.`)
@@ -109,7 +109,7 @@ https://YOURNAME.github.io/cricticker/ticker.html?id=<MATCH_ID>&provider=prism
 https://YOURNAME.github.io/cricticker/ticker.html?id=<MATCH_ID>
 ```
 
-For the **dark** translucent theme with a custom colour, add `&theme=dark&bg=<HEX>`
+For the **broadcast** stadium-blue/gold theme, add `&theme=broadcast`. For the **dark** translucent theme with a custom colour, add `&theme=dark&bg=<HEX>`
 (e.g. `&theme=dark&bg=078BDC`). Open `index.html` (the setup page) to build any of
 these with dropdowns and a colour picker.
 
@@ -121,7 +121,7 @@ these with dropdowns and a colour picker.
 | Param      | Default       | Notes                                                          |
 |------------|---------------|----------------------------------------------------------------|
 | `id`       | `25801383`    | Match ID from the scorecard URL                                |
-| `theme`    | `classic`     | `classic` (white bar) or `dark` (translucent)                  |
+| `theme`    | `classic`     | `classic` (white bar), `dark` (dark red/black), or `broadcast` (stadium blue/gold) |
 | `bg`       | —             | DARK theme only: 6/8-digit hex (no `#`) for the translucent bar; score box auto-tinted |
 | `provider` | off (large)   | `streamlabs` or `prism` — compacts layout + fits long names    |
 | `refresh`  | `8`           | Seconds between updates (min 5)                                |
