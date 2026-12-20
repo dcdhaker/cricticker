@@ -1199,9 +1199,6 @@
     #bar > #bowl{left:4px !important;flex-basis:19% !important;width:19% !important;max-width:19% !important;min-width:112px !important;}
   }
 
-  /* Classic innings-break: soften the bright white first-innings details card. */
-  body:not(.theme-dark):not(.theme-broadcast) #scorecard .sc-card.break-team-details{background:rgba(218,225,235,.96);}
-  body:not(.theme-dark):not(.theme-broadcast) #scorecard .sc-card.break-team-details .sc-sec{background:rgba(218,225,235,.96);}
   .break-extra-title{text-align:center;padding:20px 12px 6px;color:#a20e2b;font-size:clamp(20px,3vw,34px);font-weight:1000;letter-spacing:1.5px}
   .break-extra-score{text-align:center;padding:12px 18px 24px;color:#202638;font-size:clamp(19px,2.5vw,28px);font-weight:800}
   .break-extra-score strong{display:block;font-size:clamp(46px,7vw,76px);line-height:1.1;color:#a20e2b}
@@ -2598,9 +2595,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     var p=pick(d), bt=battingTeamOf(full, 1);
     if (!bt){ showMsg("First innings details are not available yet"); return; }
     renderFullCard(full, "FIRST INNINGS • TEAM DETAILS", 1);
-    var el=$("scorecard");
-    if (el.firstElementChild) el.firstElementChild.classList.add("break-team-details");
-    el.classList.add("show","splash");
+    var el=$("scorecard"); el.classList.add("show","splash");
     fitCard();
   }
   function breakChaseCard(full, d){
@@ -2655,15 +2650,13 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       +'<div class="break-footer">'+esc(team&&team.name?team.name:"FIRST INNINGS")+' • KEY PERFORMANCES</div></div>';
     var el=$("scorecard"); el.classList.add("show","splash"); el.innerHTML=html; replayCardEntrance(el); fitCard();
   }
-  var breakStartTimer=null;
   function showBreakPhase(d){
     if (!breakFull) return;
-    var classicMode=!document.body.classList.contains("theme-dark")&&!document.body.classList.contains("theme-broadcast");
-    var duration=classicMode?20000:10000; // Classic tables hold twice as long
+    var duration=10000; // each table remains visible for a full ten seconds
     if (breakPhase===0 || breakPhase===2 || breakPhase===4) breakTeamCard(breakFull, breakData||d);
     else if (breakPhase===1 || breakPhase===3 || breakPhase===5) breakChaseCard(breakFull, breakData||d);
-    else if (breakPhase===6){ breakInfoCard(breakFull, breakData||d); duration=classicMode?16000:8000; }
-    else { breakPerformersCard(breakFull); duration=classicMode?16000:8000; }
+    else if (breakPhase===6){ breakInfoCard(breakFull, breakData||d); duration=8000; }
+    else { breakPerformersCard(breakFull); duration=8000; }
     breakPhase=(breakPhase+1)%8;
     if (breakTimer) clearTimeout(breakTimer);
     breakTimer=setTimeout(function(){ if (breakMode) showBreakPhase(breakData||d); },duration);
@@ -2673,7 +2666,6 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     if (cur>=2){
       breakMode=false; document.body.classList.remove("innings-break"); breakFull=null; breakData=null;
       if (breakTimer){clearTimeout(breakTimer);breakTimer=null;}
-      if (breakStartTimer){clearTimeout(breakStartTimer);breakStartTimer=null;}
       if (fxTimer){clearTimeout(fxTimer);fxTimer=null;}
       $("broadcastFX").classList.remove("show");
       document.body.classList.remove("fx-active");
@@ -2687,15 +2679,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       document.body.classList.remove("fx-active");
       getJson("sc/"+encodeURIComponent(matchId)).then(function(full){
         if (!breakMode || !full) return;
-        breakFull=full;
-        var classicMode=!document.body.classList.contains("theme-dark")&&!document.body.classList.contains("theme-broadcast");
-        if (classicMode){
-          if (breakStartTimer) clearTimeout(breakStartTimer);
-          breakStartTimer=setTimeout(function(){
-            breakStartTimer=null;
-            if (breakMode && breakFull) showBreakPhase(breakData||d);
-          },60000);
-        }else showBreakPhase(d);
+        breakFull=full; showBreakPhase(d);
       });
     }
     if (breakMode) breakData=d;
