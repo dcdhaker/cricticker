@@ -1,3 +1,4 @@
+```
 <!doctype html>
 <html lang="en">
 <head>
@@ -182,6 +183,82 @@
                      letter-spacing:.5px; text-transform:uppercase; color:#16181d; }
   .sc-worm .lg i{ width:12px; height:12px; border-radius:50%; display:inline-block; }
   .sc-worm svg{ width:100%; height:auto; display:block; }
+
+  /* IPL broadcast reference ticker */
+  #bar{
+    left:0; right:0; bottom:0; height:76px; border-radius:0;
+    background:linear-gradient(180deg,#19202b 0%,#05080d 100%);
+    border:1px solid rgba(255,255,255,.35); border-bottom:0;
+    box-shadow:0 -5px 18px rgba(0,0,0,.48); backdrop-filter:none;
+    color:#fff; align-items:stretch; gap:0;
+  }
+  #bar .logo{
+    width:116px; position:relative; background:linear-gradient(145deg,#0d1828,#02060c);
+    border-top:4px solid #e4b72c; flex:none;
+  }
+  #bar .logo:first-child{clip-path:polygon(0 0,100% 12%,88% 100%,0 100%);}
+  #bar .logo:last-child{clip-path:polygon(12% 0,100% 0,100% 100%,0 100%);}
+  #bar .logo img,#bar .logo .ini{
+    width:54px;height:54px;border:2px solid #e9bd35;border-radius:50%;
+    box-shadow:0 1px 8px #000;background:#fff;
+  }
+  #bar .players{display:none;}
+  #bar .center{
+    flex:1; min-width:0; padding:0; display:grid;
+    grid-template-columns:minmax(210px,1.1fr) minmax(110px,.7fr) minmax(250px,1.4fr);
+    grid-template-rows:43px 29px; align-items:stretch; gap:0;
+  }
+  #bar .ctop{
+    grid-column:1 / -1; grid-row:1; display:none;
+  }
+  #bar .pill{
+    grid-column:1 / -1; grid-row:1; display:grid;
+    grid-template-columns:62px 1fr 48px 1fr 62px;
+    border-radius:0; box-shadow:none; overflow:visible; align-items:stretch;
+  }
+  #bar .pill .ab{
+    padding:0 7px; max-width:none; white-space:nowrap; word-break:normal;
+    justify-content:center; font-size:18px; letter-spacing:.4px;
+    background:#102b53; color:#fff; border-top:4px solid #e6b72e;
+  }
+  #bar .pill .ab.a{grid-column:1; background:#102b53;box-shadow:none;}
+  #bar .pill .sc{
+    grid-column:2 / 4; grid-row:1; padding:0 12px; gap:12px;
+    justify-content:center; background:#f1bd2e; color:#07101c;
+    border-top:4px solid #e6b72e;
+  }
+  #bar .pill .sc .score{font-size:25px;color:#07101c;font-weight:900;}
+  #bar .pill .sc .ov{font-size:14px;color:#102b53;font-weight:900;}
+  #bar .pill .ab.b{grid-column:4 / 6; background:#102b53;box-shadow:none;}
+  #bar .csub{
+    grid-column:1 / -1; grid-row:2; margin:0; padding:0 12px;
+    max-width:none; border-radius:0; display:flex; align-items:center;
+    justify-content:center; gap:18px; background:#05080d;color:#fff;
+    font-size:11px; letter-spacing:.55px; border-top:1px solid #526174;
+  }
+  #bar .csub.chase{background:#05080d;color:#fff;}
+  #bar .liveDot{display:none;}
+  #bar .ticker-balls{display:inline-flex;gap:3px;align-items:center;}
+  #bar .ticker-balls .ball{min-width:17px;height:17px;padding:0 4px;font-size:10px;border-radius:2px;background:#18263a;color:#fff;border:1px solid #738196;}
+  #bar .ticker-balls .ball.four{background:#164e9a;}
+  #bar .ticker-balls .ball.six{background:#9b6b16;}
+  #bar .ticker-balls .ball.wkt{background:#b51f31;}
+  #bar .logo:first-child:after,#bar .logo:last-child:after{
+    content:"";position:absolute;right:0;top:0;width:4px;height:100%;
+    background:#e6b72e;opacity:.9;
+  }
+  @media(max-width:700px){
+    #bar .logo{width:72px;}
+    #bar .logo img,#bar .logo .ini{width:42px;height:42px;}
+    #bar .center{grid-template-columns:1fr;grid-template-rows:43px 29px;}
+    #bar .pill{grid-template-columns:44px 1fr 40px 1fr 44px;}
+    #bar .pill .ab{font-size:12px;padding:0 3px;}
+    #bar .pill .sc{gap:6px;padding:0 5px;}
+    #bar .pill .sc .score{font-size:19px;}
+    #bar .pill .sc .ov{font-size:11px;}
+    #bar .csub{font-size:9px;gap:8px;padding:0 4px;}
+  }
+
 </style>
 </head>
 <body>
@@ -405,6 +482,11 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     } else {
       sub.innerHTML='<span class="liveDot"></span>Live';
     }
+    var rr = (parseFloat(ov)>0 ? ((parseFloat(bi.total_run||0)/parseFloat(ov)).toFixed(2)) : "0.00");
+    var timeline = ballsHtml(d.recent_over).replace(/<div class="balls">/,'').replace(/<\/div>$/,'');
+    var target = (ms.target!=null ? 'TARGET '+esc(ms.target) : (ms.required_run!=null ? 'NEED '+esc(ms.required_run) : 'LIVE'));
+    sub.innerHTML = '<span>'+target+'</span><span>RUN-RATE '+rr+'</span><span>TIMELINE</span>' +
+      (timeline ? '<span class="ticker-balls">'+timeline+'</span>' : '');
     bar.classList.add("show");
   }
 
@@ -729,3 +811,4 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
 </script>
 </body>
 </html>
+```
