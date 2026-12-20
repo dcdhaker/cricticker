@@ -2723,6 +2723,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
   var pendingOverCardTimer=null;
   // Dedicated profile timer: independent of general scorecard/over timers.
   var wicketProfileHideTimer=null;
+  var wicketSequenceActive=false;
   function hideWicketProfile(){
     var el=$("scorecard");
     if (wicketProfileHideTimer){ clearTimeout(wicketProfileHideTimer); wicketProfileHideTimer=null; }
@@ -2738,7 +2739,10 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     renderWicketProfiles(full,d,banner,phase);
     el.classList.remove("hide");
     el.classList.add("show","splash");
-    wicketProfileHideTimer=setTimeout(hideWicketProfile,4000);
+    var profileMs = theme==="broadcast" ? 4000 : 5000;
+    cardUntil=Date.now()+profileMs;
+    if (phase==="incoming") wicketSequenceActive=false;
+    wicketProfileHideTimer=setTimeout(hideWicketProfile,profileMs);
   }
   function clearPhases(){ phaseTimers.forEach(clearTimeout); phaseTimers=[]; }
   // Splash phases — 1st innings: full card the whole time.  2nd innings:
@@ -2819,7 +2823,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
   }
   function waitForSelectedBatter(dismissedName, suggestedName, existingNames, done, started){
     var elapsed=Date.now()-started;
-    if (elapsed>120000) return; // wait for operator selection; do not show an unselected profile
+    if (elapsed>120000) { wicketSequenceActive=false; return; } // stop waiting after two minutes
     getJson("sc/"+encodeURIComponent(matchId)).then(function(latest){
       if (!latest) { phaseTimers.push(setTimeout(function(){waitForSelectedBatter(dismissedName,suggestedName,existingNames,done,started);},700)); return; }
       var bt=battingTeamOf(latest, latest.current_inning||1), rows=bt&&bt.e.sc.batting||[];
@@ -2835,7 +2839,8 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
   function triggerCard(reason, d){
     var start=Date.now(); clearPhases();
     var cur=pick(d).cur, isWicket=/^Wicket/i.test(reason);
-    cardUntil=start+(isWicket?6000:5000);
+    if (theme!=="broadcast") wicketSequenceActive=isWicket;
+    cardUntil=start+(isWicket?(theme==="broadcast"?6000:12000):5000);
     Promise.all([getJson("sc/"+encodeURIComponent(matchId)),cur>=2&&!isWicket?getJson("cm/"+encodeURIComponent(matchId)):Promise.resolve(null)]).then(function(res){
       var full=res[0],cm=res[1]; if(!full)return;
       var delayBase=isWicket?2000:0;
@@ -2848,26 +2853,32 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
         if(typeof suggested==='object') suggested=suggested.name;
         at(0,function(){
           showWicketProfile(full,d,reason,"out");
-          cardUntil=Date.now()+4000;
-          // After exactly 4 seconds hide the dismissed batter card, then wait
-          // for the operator to select the incoming batter.
+          cardUntil=Date.now()+(theme==="broadcast"?4000:5000);
+          // Hold the dismissed batter profile for five seconds in Classic/Dark,
+          // then animate it out while waiting for the operator selection.
           phaseTimers.push(setTimeout(function(){
             hideWicketProfile();
             waitForSelectedBatter(dismissed&&dismissed.name,suggested,existingNames,function(latest){
               showWicketProfile(latest,d,reason,"incoming");
-              cardUntil=Date.now()+4000;
+              cardUntil=Date.now()+(theme==="broadcast"?4000:5000);
             },Date.now());
           },4000));
         });
         return;
       }
-      // All end-of-over tables use the same 7-second display window.
-      // On every third over in innings 2, each of the three panels
-      // stays visible for 7 seconds, with consistent entrance/exit effects.
+      // Classic/Dark: each end-of-over table gets its own full 7-second slot.
+      // Broadcast retains its existing timing behavior.
       var overTableMs=7000;
-      cardUntil=start+overTableMs;
+      var co=Math.floor(parseFloat((pick(d).batInn||{}).overs_played||0)||0);
+      var extraOverTables=cur>=2&&cm&&co>=3&&co%3===0;
+      var tableCount=extraOverTables?3:1;
+      cardUntil=start+overTableMs*(theme==="broadcast"?1:tableCount);
       at(0,function(){renderFullCard(full,reason,cur);});
-      if(cur>=2&&cm){var co=Math.floor(parseFloat((pick(d).batInn||{}).overs_played||0)||0);if(co>=3&&co%3===0){at(overTableMs,function(){renderScorecard(full,reason,true,true);});at(overTableMs*2,function(){renderWorm(full,cm,reason);});cardUntil=start+overTableMs*3;}}
+      if(extraOverTables){
+        at(overTableMs,function(){renderScorecard(full,reason,true,true);});
+        at(overTableMs*2,function(){renderWorm(full,cm,reason);});
+        if(theme!=="broadcast") cardUntil=start+overTableMs*3;
+      }
     });
   }
 
@@ -2916,7 +2927,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
         }
         if (!breakMode) {
           render(d);
-          if (Date.now() >= cardUntil){ clearPhases(); hideScorecardAnimated(); }
+          if (Date.now() >= cardUntil && !wicketSequenceActive){ clearPhases(); hideScorecardAnimated(); }
         }
       })
       .catch(function(e){ showMsg(String(e)); });
