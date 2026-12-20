@@ -1161,6 +1161,49 @@
   @media(max-width:760px){
     #bar > #bowl{flex-basis:19% !important;width:19% !important;max-width:19% !important;min-width:112px !important;padding:0 5px !important;}
   }
+
+  /* V16: restore a larger, clearer ball timeline and nudge bowler panel right. */
+  #bar > .csub{
+    grid-template-columns:1fr 1fr 1.65fr !important;
+    padding-left:8px !important; padding-right:8px !important;
+  }
+  #bar .ticker-timeline{gap:6px !important; min-width:0 !important; padding:0 4px !important;}
+  #bar .ticker-timeline b{font-size:clamp(10px,.82vw,13px) !important; letter-spacing:1.2px !important;}
+  #bar .ticker-balls{gap:6px !important; min-height:30px !important;}
+  #bar .ticker-balls .ball{
+    min-width:23px !important; height:23px !important; padding:0 5px !important;
+    font-size:13px !important; border-radius:5px !important;
+  }
+  #bar .no-balls{font-size:11px !important;}
+  #bar > #bowl{
+    position:relative !important; left:7px !important;
+    margin-left:auto !important; margin-right:0 !important;
+    flex-basis:20% !important; width:20% !important; max-width:20% !important;
+  }
+  @media(max-width:760px){
+    #bar > .csub{grid-template-columns:.9fr .9fr 1.5fr !important; padding:0 3px !important;}
+    #bar .ticker-balls{gap:3px !important;}
+    #bar .ticker-balls .ball{min-width:17px !important;height:19px !important;font-size:10px !important;padding:0 3px !important;}
+    #bar .ticker-timeline{gap:3px !important;padding:0 2px !important;}
+    #bar > #bowl{left:4px !important;flex-basis:19% !important;width:19% !important;max-width:19% !important;min-width:112px !important;}
+  }
+
+  .break-extra-title{text-align:center;padding:20px 12px 6px;color:#a20e2b;font-size:clamp(20px,3vw,34px);font-weight:1000;letter-spacing:1.5px}
+  .break-extra-score{text-align:center;padding:12px 18px 24px;color:#202638;font-size:clamp(19px,2.5vw,28px);font-weight:800}
+  .break-extra-score strong{display:block;font-size:clamp(46px,7vw,76px);line-height:1.1;color:#a20e2b}
+  .break-extra-grid{display:grid;grid-template-columns:repeat(4,1fr);background:#f4f1f2;padding:14px 8px}
+  .break-extra-grid>div{text-align:center;padding:8px;border-right:1px solid #d8cbd0}.break-extra-grid>div:last-child{border:0}
+  .break-extra-grid small,.break-performer>small{display:block;font-size:11px;font-weight:900;letter-spacing:1px;color:#8b6470;margin-bottom:7px}
+  .break-extra-grid b{font-size:clamp(17px,2vw,25px);color:#202638}
+  .break-performers-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;padding:30px 24px;background:#f4f1f2}
+  .break-performer{text-align:center;padding:22px 14px;background:#fff;border-radius:14px;box-shadow:0 4px 16px #0001;display:flex;flex-direction:column;gap:10px}
+  .break-performer>b{font-size:clamp(18px,2.4vw,28px);color:#202638}.break-performer>strong{font-size:clamp(25px,3vw,38px);color:#a20e2b}
+  .break-performer>strong small{font-size:14px;color:#687080}
+  body.theme-dark #scorecard .break-extra-title,body.theme-dark #scorecard .break-extra-score,body.theme-dark #scorecard .break-extra-grid b,body.theme-dark #scorecard .break-performer>b{color:#fff}
+  body.theme-dark #scorecard .break-extra-grid,body.theme-dark #scorecard .break-performers-grid{background:#100a0d}
+  body.theme-dark #scorecard .break-performer{background:#241018}
+  @media(max-width:700px){.break-extra-grid{grid-template-columns:repeat(2,1fr)}.break-performers-grid{gap:10px;padding:18px 12px}.break-performer{padding:16px 8px}}
+
 </style>
 </head>
 <body>
@@ -1750,17 +1793,49 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     var el=$("scorecard"); el.classList.add("show","splash"); el.innerHTML=html;
     replayCardEntrance(el); fitCard();
   }
+  function breakInfoCard(full, d){
+    var first=battingTeamOf(full,1), team=first?first.team:null, inn=first?first.e.inn:{};
+    var name=team&&team.name?team.name:"First innings";
+    var runs=parseInt(inn.total_run||0,10)||0, wk=parseInt(inn.total_wicket||0,10)||0;
+    var overs=inn.overs_played!=null?inn.overs_played:"0";
+    var balls=parseFloat(overs)||0, rr=balls>0?(runs/balls).toFixed(2):"0.00";
+    var max=parseInt(d.overs_per_innings||d.total_overs||d.max_overs||20,10)||20;
+    var html='<div class="sc-card break-extra-card"><div class="sc-head"><span class="t">'+esc(full.tournament_name||"")+'</span><span class="r">MATCH UPDATE</span></div>'
+      +'<div class="sc-note">INNINGS BREAK</div><div class="break-extra-title">FIRST INNINGS COMPLETE</div>'
+      +'<div class="break-extra-score">'+esc(name)+' <strong>'+runs+'/'+wk+'</strong></div>'
+      +'<div class="break-extra-grid"><div><small>OVERS</small><b>'+esc(overs)+' / '+max+'</b></div><div><small>RUN RATE</small><b>'+rr+'</b></div>'
+      +'<div><small>WICKETS</small><b>'+wk+'</b></div><div><small>TARGET</small><b>'+(runs+1)+'</b></div></div>'
+      +'<div class="break-footer">THE SECOND INNINGS WILL BEGIN SHORTLY</div></div>';
+    var el=$("scorecard"); el.classList.add("show","splash"); el.innerHTML=html; replayCardEntrance(el); fitCard();
+  }
+  function breakPerformersCard(full){
+    var first=battingTeamOf(full,1), team=first?first.team:null, sc=first?first.e.sc:{};
+    var bats=(sc.batting||[]).slice().sort(function(a,b){return (b.runs||0)-(a.runs||0);});
+    var bowls=(sc.bowling||[]).slice().sort(function(a,b){return (b.wickets||0)-(a.wickets||0)||(a.runs||0)-(b.runs||0);});
+    var topBat=bats[0], topBowl=bowls[0];
+    var batting=topBat?'<div class="break-performer"><small>TOP BATTER</small><b>'+esc(topBat.name)+'</b><strong>'+(topBat.runs||0)+' <small>('+(topBat.balls||0)+' balls)</small></strong></div>':'<div class="break-performer"><small>TOP BATTER</small><b>Stats unavailable</b></div>';
+    var bowling=topBowl?'<div class="break-performer"><small>BEST BOWLING</small><b>'+esc(topBowl.name)+'</b><strong>'+(topBowl.wickets||0)+'/'+(topBowl.runs||0)+' <small>('+esc(topBowl.overs||0)+' ov)</small></strong></div>':'<div class="break-performer"><small>BEST BOWLING</small><b>Stats unavailable</b></div>';
+    var html='<div class="sc-card break-extra-card"><div class="sc-head"><span class="t">'+esc(full.tournament_name||"")+'</span><span class="r">FIRST INNINGS HIGHLIGHTS</span></div>'
+      +'<div class="sc-note">TOP PERFORMERS</div><div class="break-performers-grid">'+batting+bowling+'</div>'
+      +'<div class="break-footer">'+esc(team&&team.name?team.name:"FIRST INNINGS")+' • KEY PERFORMANCES</div></div>';
+    var el=$("scorecard"); el.classList.add("show","splash"); el.innerHTML=html; replayCardEntrance(el); fitCard();
+  }
   function showBreakPhase(d){
     if (!breakFull) return;
-    if (breakPhase===0) breakTeamCard(breakFull, breakData||d);
-    else breakChaseCard(breakFull, breakData||d);
-    breakPhase=1-breakPhase;
+    var duration=10000;
+    if (breakPhase===0 || breakPhase===2 || breakPhase===4) breakTeamCard(breakFull, breakData||d);
+    else if (breakPhase===1 || breakPhase===3 || breakPhase===5) breakChaseCard(breakFull, breakData||d);
+    else if (breakPhase===6){ breakInfoCard(breakFull, breakData||d); duration=8000; }
+    else { breakPerformersCard(breakFull); duration=8000; }
+    breakPhase=(breakPhase+1)%8;
+    if (breakTimer) clearTimeout(breakTimer);
+    breakTimer=setTimeout(function(){ if (breakMode) showBreakPhase(breakData||d); },duration);
   }
   function updateInningsBreak(d){
     var cur=parseInt(d.current_inning||1,10)||1;
     if (cur>=2){
       breakMode=false; breakFull=null; breakData=null;
-      if (breakTimer){clearInterval(breakTimer);breakTimer=null;}
+      if (breakTimer){clearTimeout(breakTimer);breakTimer=null;}
       if (fxTimer){clearTimeout(fxTimer);fxTimer=null;}
       $("broadcastFX").classList.remove("show");
       $("scorecard").classList.remove("show","splash");
@@ -1773,7 +1848,6 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       getJson("sc/"+encodeURIComponent(matchId)).then(function(full){
         if (!breakMode || !full) return;
         breakFull=full; showBreakPhase(d);
-        breakTimer=setInterval(function(){showBreakPhase(breakData||d);},7000);
       });
     }
     if (breakMode) breakData=d;
