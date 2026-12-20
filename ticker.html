@@ -259,6 +259,48 @@
     #bar .csub{font-size:9px;gap:8px;padding:0 4px;}
   }
 
+
+  /* Alignment correction: keep both team names clear of the logo panels */
+  #bar .center{
+    flex:1 1 auto; min-width:0; padding:0;
+    display:grid; grid-template-columns:minmax(0,1fr);
+    grid-template-rows:43px 29px; gap:0;
+  }
+  #bar .pill{
+    width:100%; min-width:0;
+    display:grid; grid-template-columns:minmax(90px,1fr) auto minmax(90px,1fr);
+    grid-template-rows:43px; border-radius:0; overflow:hidden;
+  }
+  #bar .pill .ab{
+    min-width:0; width:auto; max-width:none; box-sizing:border-box;
+    padding:0 12px; overflow:hidden; text-overflow:ellipsis;
+    white-space:nowrap; word-break:normal; justify-content:center;
+    font-size:clamp(12px,1.15vw,18px);
+  }
+  #bar .pill .ab.a{grid-column:1;grid-row:1;}
+  #bar .pill .sc{
+    grid-column:2;grid-row:1; min-width:150px;
+    padding:0 18px; justify-content:center; gap:12px;
+  }
+  #bar .pill .sc .score{font-size:clamp(19px,1.65vw,26px);}
+  #bar .pill .sc .ov{font-size:clamp(11px,.9vw,14px);}
+  #bar .pill .ab.b{grid-column:3;grid-row:1;}
+  #bar .csub{
+    grid-column:1;grid-row:2; min-width:0; overflow:hidden;
+    display:flex; flex-wrap:nowrap; white-space:nowrap;
+    justify-content:center; gap:18px; padding:0 10px;
+  }
+  #bar .ticker-balls{display:inline-flex;align-items:center;gap:4px;}
+  #bar .ticker-balls .ball{min-width:20px;height:20px;border-radius:3px;font-size:11px;padding:0 4px;}
+  @media(max-width:700px){
+    #bar .logo{width:64px;}
+    #bar .logo img,#bar .logo .ini{width:40px;height:40px;}
+    #bar .pill{grid-template-columns:minmax(60px,1fr) auto minmax(60px,1fr);}
+    #bar .pill .sc{min-width:112px;padding:0 7px;gap:5px;}
+    #bar .pill .ab{padding:0 4px;}
+    #bar .csub{gap:7px;font-size:9px;}
+  }
+
 </style>
 </head>
 <body>
