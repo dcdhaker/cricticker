@@ -638,6 +638,93 @@
   @keyframes fxIn{from{transform:translateY(28px) scale(.88);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
   @media(prefers-reduced-motion:reduce){#broadcastFX .fx-title,#broadcastFX .fx-panel{animation:none;}}
 
+
+  /* Integrated match-info strip: same row as score, players and bowler. */
+  #bar{
+    height:78px !important;
+    min-height:78px !important;
+    align-items:stretch !important;
+    overflow:hidden !important;
+    border-radius:0 !important;
+  }
+  #bar > .logo{height:78px !important;flex:0 0 88px !important;width:88px !important;}
+  #bar > .center{
+    height:78px !important;flex:0 0 184px !important;width:184px !important;
+    min-width:184px !important;padding:0 7px !important;
+  }
+  #bar > .players{
+    height:78px !important;min-height:78px !important;max-height:78px !important;
+    padding:0 12px !important;justify-content:center !important;
+  }
+  #bar > .players.right{flex:0 1 20% !important;min-width:190px !important;}
+  #bar > .csub{
+    position:static !important;inset:auto !important;
+    display:flex !important;align-items:center !important;justify-content:center !important;
+    flex:0 1 360px !important;width:auto !important;min-width:300px !important;
+    max-width:420px !important;height:78px !important;min-height:78px !important;
+    margin:0 !important;padding:0 14px !important;box-sizing:border-box !important;
+    border:0 !important;border-left:1px solid rgba(255,210,75,.42) !important;
+    border-radius:0 !important;background:linear-gradient(180deg,#07172a,#030a13) !important;
+    color:#fff !important;font-size:clamp(13px,1.05vw,18px) !important;
+    line-height:1.25 !important;letter-spacing:.45px !important;
+    gap:clamp(9px,1vw,18px) !important;white-space:nowrap !important;
+    overflow:hidden !important;text-overflow:ellipsis !important;
+  }
+  #bar > .csub span{font-size:inherit !important;flex:none;}
+  #bar > .csub .ball{min-width:25px !important;height:25px !important;font-size:13px !important;}
+  #bar > .logo:last-child{flex:0 0 88px !important;width:88px !important;}
+  /* Bigger, broadcast-style 4 / 6 / W with metallic depth and animated slanted plate. */
+  #broadcastFX .fx-title{
+    gap:clamp(10px,2vw,28px) !important;
+    font-size:clamp(100px,21vw,290px) !important;
+    font-weight:1000 !important;font-style:italic !important;
+    letter-spacing:-.065em !important;
+    filter:drop-shadow(0 14px 15px rgba(0,0,0,.6));
+    animation:fxSportsIn .72s cubic-bezier(.13,.82,.2,1.18) both !important;
+  }
+  #broadcastFX .fx-title:before{
+    inset:12% -12% !important;
+    border-top-width:4px !important;border-bottom-width:4px !important;
+    background:linear-gradient(100deg,transparent,rgba(3,14,34,.90) 18%,rgba(3,14,34,.82) 82%,transparent) !important;
+    box-shadow:0 0 35px currentColor,0 12px 25px rgba(0,0,0,.45) !important;
+  }
+  #broadcastFX .fx-num{
+    font-size:1.48em !important;
+    color:#f8fbff !important;
+    -webkit-text-stroke:3px rgba(255,255,255,.95) !important;
+    text-shadow:0 3px 0 #68788e,0 7px 0 #17243a,0 12px 18px rgba(0,0,0,.75),0 0 32px currentColor !important;
+  }
+  #broadcastFX .fx-word{
+    font-size:.62em !important;font-weight:1000 !important;
+    letter-spacing:.015em !important;
+    -webkit-text-stroke:1px rgba(255,255,255,.55);
+    text-shadow:0 4px 0 rgba(0,0,0,.5),0 9px 20px rgba(0,0,0,.7) !important;
+  }
+  #broadcastFX.four .fx-title{color:#ffd34d !important;}
+  #broadcastFX.six .fx-title{color:#a77cff !important;}
+  #broadcastFX.wicket .fx-title{color:#ff4256 !important;}
+  @keyframes fxSportsIn{
+    0%{transform:translateX(-7vw) scale(.62) skewX(-9deg);opacity:0}
+    65%{transform:translateX(1vw) scale(1.06) skewX(2deg);opacity:1}
+    100%{transform:translateX(0) scale(1) skewX(0);opacity:1}
+  }
+  @media(max-width:1100px){
+    #bar > .logo,#bar > .logo:last-child{flex-basis:58px !important;width:58px !important;}
+    #bar > .center{flex-basis:130px !important;width:130px !important;min-width:130px !important;}
+    #bar > .players{padding:0 7px !important;}
+    #bar > .players.right{min-width:145px !important;}
+    #bar > .csub{flex-basis:270px !important;min-width:230px !important;padding:0 8px !important;gap:7px !important;font-size:12px !important;}
+  }
+  @media(max-width:760px){
+    #bar{height:68px !important;min-height:68px !important;}
+    #bar > .logo,#bar > .logo:last-child{height:68px !important;flex-basis:44px !important;width:44px !important;}
+    #bar > .center{height:68px !important;flex-basis:100px !important;width:100px !important;min-width:100px !important;}
+    #bar > .players{height:68px !important;min-height:68px !important;max-height:68px !important;}
+    #bar > .players.right{min-width:105px !important;}
+    #bar > .csub{height:68px !important;min-height:68px !important;flex-basis:190px !important;min-width:165px !important;font-size:9px !important;gap:4px !important;padding:0 5px !important;}
+    #bar > .csub .ball{min-width:17px !important;height:17px !important;font-size:9px !important;}
+  }
+
 </style>
 </head>
 <body>
@@ -666,7 +753,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
   var refresh = Math.max(5, parseInt(q.get("refresh")||"8",10))*1000;
   // Auto scorecard on wicket / end-of-over: shown for cardsecs seconds.
   var cardSecs = Math.max(5, parseInt(q.get("cardsecs")||"30",10))*1000;
-  var autoCard = q.get("autocard") === "1";
+  var autoCard = q.get("autocard") !== "0";
   var isLocal = /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname);
   var apiBase = q.get("api") || (isLocal ? "/api/" : DEFAULT_API);
   if (apiBase.slice(-1) !== "/") apiBase += "/";
