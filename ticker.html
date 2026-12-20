@@ -1,4 +1,3 @@
-```
 <!doctype html>
 <html lang="en">
 <head>
@@ -742,6 +741,101 @@
     #bar > .csub{flex-basis:185px !important;min-width:155px !important;}
   }
 
+
+  /* V5 final layout pass: balanced broadcast ticker, no oversized dead zones. */
+  #bar{
+    height:90px !important; min-height:90px !important;
+    display:flex !important; align-items:stretch !important;
+    gap:0 !important; overflow:hidden !important;
+    background:linear-gradient(180deg,#17263a 0%,#050a12 100%) !important;
+  }
+  #bar > #logoL, #bar > #logoR{
+    height:90px !important; width:78px !important; flex:0 0 78px !important;
+  }
+  #bar > #logoL img, #bar > #logoR img,
+  #bar > #logoL .ini, #bar > #logoR .ini{
+    width:48px !important; height:48px !important;
+  }
+  #bar > #bat, #bar > #bowl{
+    height:90px !important; min-height:90px !important; max-height:90px !important;
+    flex:1 1 0 !important; width:auto !important; min-width:145px !important;
+    max-width:none !important; padding:0 12px !important;
+    box-sizing:border-box !important; background:linear-gradient(180deg,#0b1c32,#050a12) !important;
+    border-left:1px solid rgba(238,190,49,.28) !important;
+    border-right:1px solid rgba(238,190,49,.28) !important;
+  }
+  #bar > #bat .prow, #bar > #bowl .prow{gap:7px !important;}
+  #bar > #bat .prow .nm, #bar > #bowl .prow .nm{
+    font-size:clamp(12px,1vw,16px) !important; font-weight:800 !important;
+  }
+  #bar > #bat .prow .rb, #bar > #bowl .prow .rb{
+    font-size:clamp(13px,1.08vw,17px) !important;
+  }
+  #bar > .center{
+    height:90px !important; flex:0 1 230px !important;
+    width:230px !important; min-width:190px !important; padding:0 !important;
+  }
+  #bar > .center .pill{height:90px !important; grid-template-rows:90px !important;}
+  #bar > .center .pill .ab{font-size:clamp(13px,1.05vw,17px) !important;padding:0 10px !important;}
+  #bar > .center .pill .sc{min-width:0 !important;padding:0 14px !important;gap:9px !important;}
+  #bar > .center .pill .sc .score{font-size:clamp(22px,1.8vw,30px) !important;}
+  #bar > .center .pill .sc .ov{font-size:clamp(12px,1vw,16px) !important;}
+  #bar > .csub{
+    position:static !important; inset:auto !important; align-self:stretch !important;
+    height:90px !important; min-height:90px !important; max-height:90px !important;
+    flex:2 1 390px !important; width:auto !important; min-width:300px !important;
+    max-width:none !important; margin:0 !important; padding:0 12px !important;
+    box-sizing:border-box !important; display:grid !important;
+    grid-template-columns:minmax(0,1fr) minmax(0,.85fr) minmax(0,1.25fr) !important;
+    align-items:center !important; justify-content:stretch !important; gap:0 !important;
+    white-space:normal !important; overflow:hidden !important;
+    background:linear-gradient(180deg,#07172a,#030a13) !important;
+    border:0 !important; border-left:2px solid #d6a92a !important;
+    color:#fff !important; font-size:clamp(14px,1.08vw,18px) !important;
+    line-height:1.2 !important; letter-spacing:.35px !important;
+    text-align:center !important; text-transform:uppercase !important;
+  }
+  #bar > .csub > span{
+    min-width:0 !important; height:100% !important; padding:0 8px !important;
+    display:flex !important; align-items:center !important; justify-content:center !important;
+    box-sizing:border-box !important; white-space:normal !important;
+    border-right:1px solid rgba(255,210,75,.25) !important;
+    font-size:inherit !important; flex:auto !important;
+  }
+  #bar > .csub > span:last-child{border-right:0 !important;}
+  #bar > .csub .ticker-balls{display:inline-flex !important;gap:5px !important;flex-wrap:nowrap !important;}
+  #bar > .csub .ticker-balls .ball{min-width:24px !important;height:24px !important;font-size:13px !important;}
+  #bar > .csub .ticker-balls .ball.four{background:#1764b5 !important;}
+  #bar > .csub .ticker-balls .ball.six{background:#a97916 !important;}
+  #bar > .csub .ticker-balls .ball.wkt{background:#bd2638 !important;}
+  @media(max-width:1100px){
+    #bar{height:82px !important;min-height:82px !important;}
+    #bar > #logoL,#bar > #logoR{height:82px !important;flex-basis:60px !important;width:60px !important;}
+    #bar > #bat,#bar > #bowl{height:82px !important;min-height:82px !important;max-height:82px !important;min-width:112px !important;padding:0 7px !important;}
+    #bar > .center{height:82px !important;flex-basis:175px !important;width:175px !important;min-width:155px !important;}
+    #bar > .center .pill{height:82px !important;grid-template-rows:82px !important;}
+    #bar > .csub{height:82px !important;min-height:82px !important;max-height:82px !important;min-width:245px !important;font-size:13px !important;padding:0 5px !important;}
+    #bar > .csub .ticker-balls .ball{min-width:19px !important;height:19px !important;font-size:10px !important;}
+  }
+  @media(max-width:760px){
+    #bar{height:70px !important;min-height:70px !important;}
+    #bar > #logoL,#bar > #logoR{height:70px !important;flex-basis:42px !important;width:42px !important;}
+    #bar > #logoL img,#bar > #logoR img,#bar > #logoL .ini,#bar > #logoR .ini{width:32px !important;height:32px !important;}
+    #bar > #bat,#bar > #bowl{height:70px !important;min-height:70px !important;max-height:70px !important;min-width:78px !important;padding:0 4px !important;}
+    #bar > #bat .prow .nm,#bar > #bowl .prow .nm{font-size:9px !important;}
+    #bar > #bat .prow .rb,#bar > #bowl .prow .rb{font-size:10px !important;}
+    #bar > .center{height:70px !important;flex:0 1 112px !important;width:112px !important;min-width:100px !important;}
+    #bar > .center .pill{height:70px !important;grid-template-rows:70px !important;}
+    #bar > .center .pill .ab{font-size:9px !important;padding:0 3px !important;}
+    #bar > .center .pill .sc{padding:0 4px !important;gap:3px !important;}
+    #bar > .center .pill .sc .score{font-size:16px !important;}
+    #bar > .center .pill .sc .ov{font-size:9px !important;}
+    #bar > .csub{height:70px !important;min-height:70px !important;max-height:70px !important;min-width:130px !important;padding:0 2px !important;font-size:9px !important;}
+    #bar > .csub > span{padding:0 2px !important;}
+    #bar > .csub .ticker-balls{gap:2px !important;}
+    #bar > .csub .ticker-balls .ball{min-width:13px !important;height:15px !important;font-size:8px !important;padding:0 2px !important;}
+  }
+
 </style>
 </head>
 <body>
@@ -1323,6 +1417,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       .catch(function(){ return null; });
   }
   var phaseTimers=[];
+  var pendingOverCardTimer=null;
   function clearPhases(){ phaseTimers.forEach(clearTimeout); phaseTimers=[]; }
   // Splash phases — 1st innings: full card the whole time.  2nd innings:
   // full card 10s, both-teams summary 5s, worm graph for whatever is left
@@ -1344,7 +1439,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       var wormMs=cardSecs-fullMs-sumMs;
       var completedOver=Math.floor(parseFloat((pick(d).batInn||{}).overs_played||0)||0);
       // The chase/worm screen is an occasional broadcast insert, not an every-over graphic.
-      if (completedOver % 3 !== 0 || wormMs<5000 || !cm) wormMs=0;
+      if (completedOver < 3 || completedOver % 3 !== 0 || wormMs<5000 || !cm) wormMs=0;
       renderFullCard(full, reason, cur);
       var at=function(ms,fn){ phaseTimers.push(setTimeout(fn, Math.max(0, start+ms-Date.now()))); };
       if (sumMs>0) at(fullMs, function(){ renderScorecard(full, reason, true, true); });
@@ -1384,9 +1479,15 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
         var reason = autoCard ? detectTriggers(d) : null;
         if (reason) {
           if (/^End of over/.test(reason)) {
-            // Let the live score/over settle before the broadcast scorecard rotation.
-            setTimeout(function(){ triggerCard(reason, d); }, 7000);
+            // Keep the live ticker on screen; begin the scorecard rotation only
+            // after a clear 12-second pause following the completed over.
+            if (pendingOverCardTimer) clearTimeout(pendingOverCardTimer);
+            pendingOverCardTimer = setTimeout(function(){
+              pendingOverCardTimer = null;
+              triggerCard(reason, d);
+            }, 12000);
           } else {
+            if (pendingOverCardTimer) { clearTimeout(pendingOverCardTimer); pendingOverCardTimer=null; }
             triggerCard(reason, d);
           }
         }
