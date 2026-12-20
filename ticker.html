@@ -1883,6 +1883,24 @@
   }
 
 
+
+  /* Classic/Dark: keep the bowler panel tucked to the right logo,
+     freeing a little extra width for long ball timelines. */
+  body:not(.theme-broadcast) #bar>#bowl{
+    flex:0 0 15%!important;width:15%!important;max-width:15%!important;
+    padding-left:12px!important;padding-right:4px!important;
+    text-align:right!important;
+  }
+  body:not(.theme-broadcast) #bar>#bowl .prow{
+    justify-content:flex-end!important;text-align:right!important;
+  }
+  @media(max-width:760px){
+    body:not(.theme-broadcast) #bar>#bowl{
+      flex-basis:13%!important;width:13%!important;max-width:13%!important;
+      padding-left:7px!important;padding-right:3px!important;
+    }
+  }
+
 </style>
 </head>
 <body>
