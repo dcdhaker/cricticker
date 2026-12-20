@@ -1973,6 +1973,35 @@
     #bar > .csub .ticker-balls .ball{min-width:16px !important;height:18px !important;font-size:9px !important;padding:0 2px !important;}
   }
 
+
+  /* Bowler panel: keep only bowling figures, shift the block right,
+     and center the figures directly beneath the bowler's name. */
+  #bar > #bowl{
+    position:relative !important;
+    left:14px !important;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    text-align:center !important;
+  }
+  #bar > #bowl .prow.bowler-stack{
+    width:100% !important;
+    align-items:center !important;
+    text-align:center !important;
+    gap:4px !important;
+  }
+  #bar > #bowl .prow.bowler-stack .nm{
+    width:100% !important;
+    text-align:center !important;
+  }
+  #bar > #bowl .prow.bowler-stack .rb{
+    width:100% !important;
+    text-align:center !important;
+  }
+  @media(max-width:760px){
+    #bar > #bowl{left:5px !important;}
+  }
+
 </style>
 </head>
 <body>
