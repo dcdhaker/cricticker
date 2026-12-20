@@ -301,6 +301,68 @@
     #bar .csub{gap:7px;font-size:9px;}
   }
 
+
+  /* Restore batter and bowler details in the side panels */
+  #bar .logo{width:88px;flex:0 0 88px;}
+  #bar .players{
+    display:flex; flex:1 1 20%; min-width:0; max-width:22%;
+    height:100%; box-sizing:border-box; padding:0 10px;
+    flex-direction:column; justify-content:center; gap:5px;
+    color:#fff; background:linear-gradient(180deg,#0c1d35,#050a12);
+    overflow:hidden;
+  }
+  #bar .players.right{align-items:flex-end;text-align:right;}
+  #bar .players .prow{
+    display:flex; align-items:center; gap:6px; width:100%;
+    min-width:0; max-width:100%; white-space:nowrap; line-height:1.15;
+  }
+  #bar .players .prow .nm{
+    color:#fff; font-size:clamp(10px,.78vw,13px); font-weight:700;
+    min-width:0; overflow:hidden; text-overflow:ellipsis;
+  }
+  #bar .players .prow .rb{
+    color:#f4c431; font-size:clamp(11px,.9vw,15px); font-weight:900;
+  }
+  #bar .players .prow .rb small{
+    color:#c6d0df; font-size:10px; margin-left:2px;
+  }
+  #bar .players .prow .strike{font-size:10px;color:#f4c431;margin-right:0;}
+  #bar .players .balls{display:none;}
+  #bar .center{flex:3 1 60%;min-width:0;}
+  #bar .logo{border-top-width:4px;}
+  @media(max-width:700px){
+    #bar .logo{width:54px;flex:0 0 54px;}
+    #bar .players{flex:1 1 18%;max-width:23%;padding:0 4px;gap:4px;}
+    #bar .players .prow{gap:3px;}
+    #bar .players .prow .nm{font-size:9px;}
+    #bar .players .prow .rb{font-size:10px;}
+    #bar .players .prow .rb small{font-size:8px;}
+    #bar .center{flex:2 1 42%;}
+  }
+
+
+  /* Side panels alternate between team name and live player details */
+  #bar .players{position:relative;display:block;flex:1 1 20%;max-width:22%;min-width:0;padding:0 10px;}
+  #bar .side-view{
+    position:absolute;inset:0;display:flex;flex-direction:column;
+    justify-content:center;gap:5px;min-width:0;overflow:hidden;
+    transition:opacity .55s ease,transform .55s ease;
+  }
+  #bar .side-team{
+    opacity:1;transform:translateY(0);align-items:center;
+    color:#fff;font-size:clamp(11px,.95vw,15px);font-weight:900;
+    text-align:center;white-space:nowrap;text-overflow:ellipsis;
+    padding:0 5px;letter-spacing:.2px;
+  }
+  #bar .side-players{opacity:0;transform:translateY(9px);pointer-events:none;padding:0 10px;}
+  #bar .players.show-players .side-team{opacity:0;transform:translateY(-9px);pointer-events:none;}
+  #bar .players.show-players .side-players{opacity:1;transform:translateY(0);pointer-events:auto;}
+  #bar .players.right .side-team{align-items:center;}
+  @media(max-width:700px){
+    #bar .side-team{font-size:9px;padding:0 2px;}
+    #bar .side-players{padding:0 3px;}
+  }
+
 </style>
 </head>
 <body>
@@ -478,20 +540,44 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     return {cur:cur, batT:a, bowT:b, batInn:aInn};
   }
 
+  // Show team names until the first delivery of the over; then keep players
+  // visible for the remainder of that over.
+  var sideOverKey = null;
+  var sideShowPlayers = false;
+  function updateSideViews(d, p){
+    var inn = p.batInn || {};
+    var overValue = parseFloat(inn.overs_played || 0) || 0;
+    var completedOvers = Math.floor(overValue);
+    var ballInOver = Math.round((overValue - completedOvers) * 10);
+    var overKey = String(p.cur) + ":" + String(completedOvers);
+    if (sideOverKey !== overKey){
+      sideOverKey = overKey;
+      sideShowPlayers = false;
+    }
+    if (ballInOver > 0) sideShowPlayers = true;
+    $("bat").classList.toggle("show-players", sideShowPlayers);
+    $("bowl").classList.toggle("show-players", sideShowPlayers);
+  }
+
   function render(d){
     var p = pick(d);
     setLogo("logoL", p.batT, "a");
     setLogo("logoR", p.bowT, "b");
 
     var sb=(d.batsmen||{}).sb, nsb=(d.batsmen||{}).nsb;
-    $("bat").innerHTML = batRow(sb,true) + batRow(nsb,false);
+    var batHtml = batRow(sb,true) + batRow(nsb,false);
 
     var bw=(d.bowlers||{}).sb;
     // toss done but batters/bowler not yet picked in the scoring app
     var notStarted = !(sb&&sb.name) && !(bw&&bw.name);
-    $("bowl").innerHTML = bowlRow(bw) + (overNotStarted(d, bw)
+    var bowlHtml = bowlRow(bw) + (overNotStarted(d, bw)
       ? '<div class="balls"><span class="oyts">Bowler&#39;s over yet to start</span></div>'
       : ballsHtml(d.recent_over));
+    $("bat").innerHTML = '<div class="side-view side-team">'+esc(p.batT.name)+'</div>'
+      + '<div class="side-view side-players">'+(batHtml || '<div class="prow"><span class="nm">Batting details unavailable</span></div>')+'</div>';
+    $("bowl").innerHTML = '<div class="side-view side-team">'+esc(p.bowT.name)+'</div>'
+      + '<div class="side-view side-players">'+(bowlHtml || '<div class="prow"><span class="nm">Bowling details unavailable</span></div>')+'</div>';
+    updateSideViews(d, p);
 
     var bi=p.batInn||{};
     var score=(bi.total_run!=null?bi.total_run:0)+'-'+(bi.total_wicket!=null?bi.total_wicket:0);
