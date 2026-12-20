@@ -836,6 +836,50 @@
     #bar > .csub .ticker-balls .ball{min-width:13px !important;height:15px !important;font-size:8px !important;padding:0 2px !important;}
   }
 
+
+  /* V7 broadcast polish: slimmer ticker, visible ball timeline, TV-style card wipes */
+  #bar{height:76px!important;min-height:76px!important;overflow:hidden!important}
+  #bar>.logo,#bar>.players,#bar>.center{height:76px!important;min-height:76px!important;max-height:76px!important}
+  #bar>.center{padding-bottom:0!important}
+  #bar>.players{padding-bottom:0!important}
+  #bar>.csub{height:76px!important;top:0!important;bottom:auto!important;display:grid!important;
+    grid-template-columns:1fr 1fr 1.35fr!important;align-items:center!important;gap:0!important;
+    padding:0 10px!important;font-size:clamp(10px,.9vw,16px)!important}
+  #bar .ticker-stat{height:100%;display:flex;align-items:center;justify-content:center;
+    border-right:1px solid rgba(244,196,49,.28);white-space:nowrap}
+  #bar .ticker-timeline{height:100%;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;gap:5px;min-width:0}
+  #bar .ticker-timeline b{font-size:clamp(9px,.7vw,12px);letter-spacing:1px;color:#f5c431}
+  #bar .ticker-balls{display:flex;gap:5px;align-items:center;justify-content:center;flex-wrap:nowrap}
+  #bar .ticker-balls .ball{min-width:18px;height:18px;padding:0 4px;display:inline-flex;
+    align-items:center;justify-content:center;border-radius:4px;font-size:11px;font-weight:900}
+  #bar .no-balls{font-size:10px;color:#aeb8c7;font-style:normal}
+  #scorecard.show{animation:tvCardIn .55s cubic-bezier(.2,.8,.2,1) both}
+  #scorecard.hide{animation:tvCardOut .35s ease-in both}
+  @keyframes tvCardIn{0%{opacity:0;transform:translateY(24px) scale(.97);filter:blur(5px)}
+    65%{opacity:1;transform:translateY(-3px) scale(1.005);filter:blur(0)}
+    100%{opacity:1;transform:translateY(0) scale(1)}}
+  @keyframes tvCardOut{to{opacity:0;transform:translateY(-16px);filter:blur(4px)}}
+  .player-feature{width:min(850px,90vw);margin:auto;padding:30px 42px;border-radius:20px;
+    color:#fff;text-align:center;background:linear-gradient(125deg,#07182b,#172b4c 55%,#07121f);
+    border:2px solid #e8b92d;box-shadow:0 18px 55px #0005;position:relative;overflow:hidden}
+  .player-feature:before{content:"";position:absolute;inset:0;transform:translateX(-120%);
+    background:linear-gradient(110deg,transparent 35%,#ffffff20 50%,transparent 65%);
+    animation:tvShine 1.1s ease-out .2s both}
+  @keyframes tvShine{to{transform:translateX(120%)}}
+  .pf-kicker{font-size:14px;letter-spacing:3px;font-weight:900;color:#f4c431}
+  .pf-name{font-size:clamp(32px,4vw,58px);font-weight:1000;margin:12px 0 4px;text-transform:uppercase}
+  .pf-team{font-size:16px;font-weight:800;color:#cbd5e1}
+  .pf-detail{margin:18px auto 10px;font-size:18px;font-weight:800;color:#ffdc72}
+  .profile-stats{display:flex;justify-content:center;gap:30px;flex-wrap:wrap;margin-top:16px}
+  .profile-stats span{display:flex;flex-direction:column;gap:4px;font-size:11px;color:#aeb8c7;letter-spacing:1px}
+  .profile-stats b{font-size:22px;color:#fff;letter-spacing:0}
+  .pf-score{margin-top:20px;font-size:25px;font-weight:900;color:#f4c431}
+  .pf-score small{font-size:14px;color:#fff}
+  @media(max-width:700px){#bar>.csub{height:76px!important;grid-template-columns:.9fr .9fr 1.2fr!important;padding:0 4px!important}
+    #bar .ticker-balls{gap:2px}#bar .ticker-balls .ball{min-width:14px;height:16px;font-size:9px}
+    .player-feature{padding:20px 14px}.profile-stats{gap:14px}}
+
 </style>
 </head>
 <body>
@@ -1083,6 +1127,21 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     }
     var rr = (parseFloat(ov)>0 ? ((parseFloat(bi.total_run||0)/parseFloat(ov)).toFixed(2)) : "0.00");
     var timeline = ballsHtml(d.recent_over).replace(/<div class="balls">/,'').replace(/<\/div>$/,'');
+    if (!timeline && Array.isArray(d.commentary)) {
+      timeline = d.commentary.slice(0,8).reverse().map(function(b){
+        var raw = b.ball_text || b.ball_label || b.ball || b.over_ball || "";
+        var txt = String(raw);
+        if (!txt && b.commentary) {
+          var m = String(b.commentary).match(/(?:^|,\s*)(\d+(?:\.\d+)?)\s*$/);
+          if (m) txt = m[1];
+        }
+        var runs = (parseInt(b.run||0,10)||0) + (parseInt(b.extra_run||0,10)||0);
+        if (/wicket|out/i.test(String(b.commentary||"")) || b.wicket) txt = "W";
+        else if (!txt) txt = (runs===0 ? "·" : String(runs));
+        var cls = txt==="W" ? "wkt" : (txt==="4"?"four":(txt==="6"?"six":(txt==="0"||txt==="·"?"dot":"")));
+        return '<span class="ball '+cls+'">'+esc(txt)+'</span>';
+      }).join('');
+    }
     var target;
     if (p.cur >= 2) {
       target = (ms.target!=null ? 'TARGET '+esc(ms.target)
@@ -1093,8 +1152,8 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       var projected = Math.round((parseFloat(rr) || 0) * maxOvers);
       target = 'PROJECTED SCORE '+projected;
     }
-    sub.innerHTML = '<span>'+target+'</span><span>RUN-RATE '+rr+'</span><span>TIMELINE</span>' +
-      (timeline ? '<span class="ticker-balls">'+timeline+'</span>' : '');
+    sub.innerHTML = '<span class="ticker-stat">'+target+'</span><span class="ticker-stat">RUN-RATE '+rr+'</span>' +
+      '<span class="ticker-timeline"><b>TIMELINE</b><span class="ticker-balls">'+(timeline || '<i class="no-balls">Waiting for ball data</i>')+'</span></span>';
     bar.classList.add("show");
   }
 
@@ -1178,7 +1237,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     var el=$("scorecard");
     el.classList.toggle("splash", !!isSplash);
     el.innerHTML='<div class="sc-card">'+head+res+teams.map(inningsBlock).join('')+'</div>';
-    el.classList.add("show");
+    replayCardEntrance(el);
     fitCard();
   }
 
@@ -1240,7 +1299,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       +'<div class="sc-sec"><div class="sc-tm">'+logoTag+'<span class="nm">'+esc(bt.team.name)
       +'</span><span class="tot">'+total+'</span></div>'+batHead+batRows+xtr+ytbHtml+'</div>'
       +'<div class="sc-sec">'+bowlHead+bowlRows+'</div></div>';
-    el.classList.add("show");
+    replayCardEntrance(el);
     fitCard();
   }
 
@@ -1322,7 +1381,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     el.classList.add("splash");
     el.innerHTML='<div class="sc-card">'+head+res+'<div class="sc-worm"><div class="lg">'+legend+'</div>'
       +'<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg">'+g+'</svg></div></div>';
-    el.classList.add("show");
+    replayCardEntrance(el);
     fitCard();
     return true;
   }
@@ -1422,28 +1481,65 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
   // Splash phases — 1st innings: full card the whole time.  2nd innings:
   // full card 10s, both-teams summary 5s, worm graph for whatever is left
   // (cardsecs=15 -> no time left, worm skipped).
+
+  function replayCardEntrance(el){
+    el.classList.remove("show");
+    void el.offsetWidth;
+    el.classList.add("show");
+  }
+  function renderWicketProfiles(full, d, banner, phase){
+    var bt=battingTeamOf(full, pick(d).cur);
+    if (!bt) return;
+    var sc=bt.e.sc||{}, batting=(sc.batting||[]);
+    var dismissed=batting.slice().reverse().find(function(pl){
+      var how=String(pl.how_to_out_short_name||pl.how_to_out||"");
+      return how && !/not out/i.test(how);
+    });
+    var next=(sc.to_be_bat||[])[0]||null;
+    if (typeof next==="string") next={name:next};
+    var isOut=phase==="out";
+    var pl=isOut?dismissed:next;
+    var name=pl&&pl.name ? pl.name : (isOut?"Dismissed batter":"Next batter");
+    var stats=isOut
+      ? '<div class="profile-stats"><span><b>'+(pl.runs||0)+'</b> RUNS</span><span><b>'+(pl.balls||0)+'</b> BALLS</span><span><b>'+(pl.SR||"0.00")+'</b> SR</span><span><b>'+(pl["4s"]||0)+' / '+(pl["6s"]||0)+'</b> 4s / 6s</span></div>'
+      : '<div class="profile-stats"><span><b>COMING IN</b></span><span>'+(pl&&pl.batting_style?esc(pl.batting_style):'NEW BATTER')+'</span><span>'+(pl&&pl.role?esc(pl.role):'')+'</span></div>';
+    var sub=isOut?(pl&&(pl.how_to_out_short_name||pl.how_to_out)||"WICKET"):"READY TO BAT";
+    var el=$("scorecard");
+    el.classList.add("splash");
+    el.innerHTML='<div class="player-feature '+(isOut?'out':'incoming')+'"><div class="pf-kicker">'+(isOut?'WICKET • PLAYER DISMISSED':'NEXT BATTER')+'</div><div class="pf-name">'+esc(name)+'</div><div class="pf-team">'+esc(bt.team.name||"")+'</div><div class="pf-detail">'+esc(sub)+'</div>'+stats+'<div class="pf-score">'+(bt.e.inn.total_run||0)+'/'+(bt.e.inn.total_wicket||0)+' <small>('+esc(bt.e.inn.overs_played||0)+' ov)</small></div></div>';
+    replayCardEntrance(el);
+    fitCard();
+  }
   function triggerCard(reason, d){
     var start=Date.now();
-    cardUntil = start+cardSecs;        // bar stays visible; splash overlays above it
     clearPhases();
     var cur=pick(d).cur;
+    var isWicket=/^Wicket/i.test(reason);
+    // Two-second broadcast pause, then short 3.5s graphic inserts.
+    cardUntil=start+(isWicket?9000:5500);
     Promise.all([
       getJson("sc/"+encodeURIComponent(matchId)),
-      cur>=2 ? getJson("cm/"+encodeURIComponent(matchId)) : Promise.resolve(null)
+      cur>=2 && !isWicket ? getJson("cm/"+encodeURIComponent(matchId)) : Promise.resolve(null)
     ]).then(function(res){
       var full=res[0], cm=res[1];
-      if (!full || Date.now()>=cardUntil) return;
-      if (cur<2){ renderFullCard(full, reason, cur); return; }
-      var fullMs=Math.min(10000, cardSecs);
-      var sumMs=Math.min(5000, cardSecs-fullMs);
-      var wormMs=cardSecs-fullMs-sumMs;
-      var completedOver=Math.floor(parseFloat((pick(d).batInn||{}).overs_played||0)||0);
-      // The chase/worm screen is an occasional broadcast insert, not an every-over graphic.
-      if (completedOver < 3 || completedOver % 3 !== 0 || wormMs<5000 || !cm) wormMs=0;
-      renderFullCard(full, reason, cur);
-      var at=function(ms,fn){ phaseTimers.push(setTimeout(fn, Math.max(0, start+ms-Date.now()))); };
-      if (sumMs>0) at(fullMs, function(){ renderScorecard(full, reason, true, true); });
-      if (wormMs>0) at(fullMs+sumMs, function(){ renderWorm(full, cm, reason); });
+      if (!full) return;
+      var at=function(ms,fn){ phaseTimers.push(setTimeout(function(){
+        if (Date.now()<cardUntil) fn();
+      },Math.max(0,start+2000+ms-Date.now()))); };
+      if (isWicket){
+        at(0,function(){renderWicketProfiles(full,d,reason,"out");});
+        at(3500,function(){renderWicketProfiles(full,d,reason,"incoming");});
+        return;
+      }
+      at(0,function(){renderFullCard(full,reason,cur);});
+      if (cur>=2 && cm){
+        var completedOver=Math.floor(parseFloat((pick(d).batInn||{}).overs_played||0)||0);
+        if (completedOver>=3 && completedOver%3===0){
+          at(3500,function(){renderScorecard(full,reason,true,true);});
+          at(7000,function(){renderWorm(full,cm,reason);});
+          cardUntil=start+12500;
+        }
+      }
     });
   }
 
@@ -1479,13 +1575,12 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
         var reason = autoCard ? detectTriggers(d) : null;
         if (reason) {
           if (/^End of over/.test(reason)) {
-            // Keep the live ticker on screen; begin the scorecard rotation only
-            // after a clear 12-second pause following the completed over.
+            // Two-second pause before the over graphic enters.
             if (pendingOverCardTimer) clearTimeout(pendingOverCardTimer);
             pendingOverCardTimer = setTimeout(function(){
               pendingOverCardTimer = null;
               triggerCard(reason, d);
-            }, 12000);
+            }, 0);
           } else {
             if (pendingOverCardTimer) { clearTimeout(pendingOverCardTimer); pendingOverCardTimer=null; }
             triggerCard(reason, d);
@@ -1507,4 +1602,3 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
 </script>
 </body>
 </html>
-```
