@@ -3159,16 +3159,18 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       if (!el.classList.contains("show")) el.innerHTML="";
     },450);
   }
+  // Classic and Dark: each wicket profile (dismissed + incoming) gets
+  // its own independent five-second display window.
+  var wicketProfileDuration = theme==="broadcast" ? 4000 : 5000;
   function showWicketProfile(full,d,banner,phase,selectedPlayer){
     var el=$("scorecard");
     if (wicketProfileHideTimer){ clearTimeout(wicketProfileHideTimer); wicketProfileHideTimer=null; }
     renderWicketProfiles(full,d,banner,phase,selectedPlayer);
     el.classList.remove("hide");
     el.classList.add("show","splash");
-    var profileMs = theme==="broadcast" ? 4000 : 5000;
-    cardUntil=Date.now()+profileMs;
+    cardUntil=Date.now()+wicketProfileDuration;
     if (phase==="incoming") wicketSequenceActive=false;
-    wicketProfileHideTimer=setTimeout(hideWicketProfile,profileMs);
+    wicketProfileHideTimer=setTimeout(hideWicketProfile,wicketProfileDuration);
   }
   function clearPhases(){ phaseTimers.forEach(clearTimeout); phaseTimers=[]; }
   // Splash phases — 1st innings: full card the whole time.  2nd innings:
@@ -3268,7 +3270,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     var start=Date.now(); clearPhases();
     var cur=pick(d).cur, isWicket=/^Wicket/i.test(reason);
     if (theme!=="broadcast") wicketSequenceActive=isWicket;
-    cardUntil=start+(isWicket?(theme==="broadcast"?6000:12000):5000);
+    cardUntil=start+(isWicket?(2000+2*wicketProfileDuration+1000):5000);
     Promise.all([getJson("sc/"+encodeURIComponent(matchId)),cur>=2&&!isWicket?getJson("cm/"+encodeURIComponent(matchId)):Promise.resolve(null)]).then(function(res){
       var full=res[0],cm=res[1]; if(!full)return;
       var delayBase=isWicket?2000:0;
@@ -3283,16 +3285,16 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
         if(typeof suggested==='object') suggested=suggested.name;
         at(0,function(){
           showWicketProfile(full,d,reason,"out");
-          cardUntil=Date.now()+(theme==="broadcast"?4000:5000);
+          cardUntil=Date.now()+wicketProfileDuration;
           // Keep the dismissed profile visible for five seconds, then wait
           // for the scorer's newly selected batter in the live match feed.
           phaseTimers.push(setTimeout(function(){
             hideWicketProfile();
             waitForSelectedBatter(dismissed&&dismissed.name,suggested,existingNames,function(latest,chosen){
               showWicketProfile(latest,d,reason,"incoming",chosen);
-              cardUntil=Date.now()+(theme==="broadcast"?4000:5000);
+              cardUntil=Date.now()+wicketProfileDuration;
             },Date.now());
-          },theme==="broadcast"?4000:5000));
+          },wicketProfileDuration));
         });
         return;
       }
