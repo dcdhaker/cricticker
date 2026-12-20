@@ -2347,11 +2347,11 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     }
     // Build meaningful, non-duplicated live metrics. The last-over figure is
     // taken from the most recent completed segment of recent_over (when present).
-    var stats=['CURRENT RUN RATE '+rr,'PARTNERSHIP '+partnership+' ('+balls+' balls)'];
+    var stats=['PARTNERSHIP '+partnership+' ('+balls+' balls)'];
     if (completedOvers>=6 && completedOvers%2===0){
       var maxOvers=parseFloat(d.overs_per_innings||d.total_overs||d.max_overs||20);
       if(!isFinite(maxOvers)||maxOvers<=0)maxOvers=20;
-      stats.push('PROJECTED SCORE '+Math.round((parseFloat(rr)||0)*maxOvers));
+      // Projected score is intentionally omitted from the bowler-side display.
     } else {
       var overParts=String(d.recent_over||'').split('|').map(function(x){return x.trim();}).filter(Boolean);
       var lastOverTokens=overParts.length>1?overParts[overParts.length-2].split(/\s+/):overParts.length?overParts[overParts.length-1].split(/\s+/):[];
