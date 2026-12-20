@@ -588,6 +588,56 @@
     }
   }
 
+
+  /* Broadcast FX: transparent overlay so the live camera feed remains visible. */
+  #broadcastFX{
+    position:fixed; inset:0 0 76px 0; z-index:9000; pointer-events:none;
+    display:flex; align-items:center; justify-content:center;
+    opacity:0; visibility:hidden; transition:opacity .35s ease,visibility .35s ease;
+    overflow:hidden;
+  }
+  #broadcastFX.show{opacity:1;visibility:visible;}
+  #broadcastFX .fx-title{
+    position:relative; display:flex; align-items:center; justify-content:center;
+    gap:clamp(12px,3vw,38px); padding:12px clamp(20px,5vw,70px);
+    font-weight:1000; font-style:italic; letter-spacing:-.04em;
+    font-size:clamp(82px,18vw,230px); line-height:1;
+    color:#fff; -webkit-text-stroke:2px rgba(255,255,255,.85);
+    text-shadow:0 5px 0 rgba(0,0,0,.5),0 0 18px currentColor,0 0 55px currentColor;
+    animation:fxIn .55s cubic-bezier(.16,.85,.25,1.15) both;
+  }
+  #broadcastFX .fx-title:before{
+    content:""; position:absolute; z-index:-1; inset:13% -8%;
+    transform:skewX(-13deg);
+    background:linear-gradient(90deg,transparent,rgba(3,12,27,.76),rgba(3,12,27,.76),transparent);
+    border-top:3px solid currentColor;border-bottom:3px solid currentColor;
+    box-shadow:0 0 30px currentColor;
+  }
+  #broadcastFX .fx-num{font-size:1.35em;}
+  #broadcastFX .fx-word{font-size:.55em;letter-spacing:.015em;}
+  #broadcastFX.four .fx-title{color:#ffd45b;-webkit-text-stroke-color:#fff;text-shadow:0 5px #81510b,0 0 24px #f4bd31,0 0 65px #fff0a6;}
+  #broadcastFX.six .fx-title{color:#c9a2ff;-webkit-text-stroke-color:#fff;text-shadow:0 5px #402080,0 0 24px #8b54ff,0 0 65px #d6b7ff;}
+  #broadcastFX.wicket .fx-title{color:#ff5362;-webkit-text-stroke-color:#fff;text-shadow:0 5px #740b1b,0 0 24px #ff203e,0 0 65px #ff8993;}
+  #broadcastFX .fx-panel{
+    width:min(82vw,1000px); box-sizing:border-box; padding:28px 42px;
+    color:#fff; text-align:center; border-top:3px solid #f1c447;border-bottom:3px solid #f1c447;
+    background:linear-gradient(100deg,rgba(4,20,48,.80),rgba(9,52,91,.72),rgba(4,20,48,.80));
+    box-shadow:0 12px 45px rgba(0,0,0,.35); backdrop-filter:blur(2px);
+    animation:fxIn .65s ease both;
+  }
+  #broadcastFX .fx-panel h1{
+    margin:0 0 14px;font-size:clamp(30px,5vw,68px);font-weight:1000;
+    font-style:italic;letter-spacing:.04em;text-shadow:0 4px 14px #000;
+  }
+  #broadcastFX .fx-panel .fx-detail{
+    font-size:clamp(17px,2.4vw,30px);font-weight:850;letter-spacing:.06em;
+    text-shadow:0 2px 8px #000;
+  }
+  #broadcastFX.break .fx-panel{border-color:#f1c447;}
+  #broadcastFX.chase .fx-panel{border-color:#55d9ff;}
+  @keyframes fxIn{from{transform:translateY(28px) scale(.88);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+  @media(prefers-reduced-motion:reduce){#broadcastFX .fx-title,#broadcastFX .fx-panel{animation:none;}}
+
 </style>
 </head>
 <body>
@@ -603,6 +653,7 @@
     <div class="logo" id="logoR"></div>
   </div>
   <div id="scorecard"></div>
+  <div id="broadcastFX" aria-live="polite"></div>
 
 <script>
 (function(){
@@ -615,7 +666,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
   var refresh = Math.max(5, parseInt(q.get("refresh")||"8",10))*1000;
   // Auto scorecard on wicket / end-of-over: shown for cardsecs seconds.
   var cardSecs = Math.max(5, parseInt(q.get("cardsecs")||"30",10))*1000;
-  var autoCard = q.get("autocard") !== "0";
+  var autoCard = q.get("autocard") === "1";
   var isLocal = /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname);
   var apiBase = q.get("api") || (isLocal ? "/api/" : DEFAULT_API);
   if (apiBase.slice(-1) !== "/") apiBase += "/";
@@ -1078,6 +1129,76 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     return true;
   }
 
+
+  // Transparent FOUR / SIX / W graphics and repeating innings-break sequence.
+  var fxTimer=null, fxHideTimer=null, breakMode=false, breakTimer=null, breakPhase=0;
+  var lastEventRuns=null, lastEventWickets=null, lastEventInn=null;
+  function fxShow(kind, html, duration){
+    var el=$("broadcastFX");
+    if (!el) return;
+    if (fxHideTimer) clearTimeout(fxHideTimer);
+    el.className=kind+" show";
+    el.innerHTML=html;
+    if (duration>0) fxHideTimer=setTimeout(function(){
+      if (!breakMode) el.classList.remove("show");
+    },duration);
+  }
+  function fxBall(kind){
+    var n=kind==="four"?"4":kind==="six"?"6":"W";
+    var word=kind==="four"?"FOUR":kind==="six"?"SIX":"WICKET";
+    fxShow(kind,'<div class="fx-title"><span class="fx-num">'+n+'</span><span class="fx-word">'+word+'</span></div>',4200);
+  }
+  function inningsFinished(d){
+    var p=pick(d), bi=p.batInn||{}, ms=d.match_summary||{};
+    var max=parseInt(d.overs_per_innings||d.total_overs||d.max_overs||20,10);
+    if (!isFinite(max)||max<1) max=20;
+    var ov=parseFloat(bi.overs_played||0)||0;
+    var wk=parseInt(bi.total_wicket||0,10)||0;
+    var event=String(d.match_event_type||"")+" "+String(ms.ticker_summary||ms.summary||"");
+    return p.cur===1 && (ov>=max || wk>=10 || /innings break|first innings complete|innings completed/i.test(event));
+  }
+  function showBreakPhase(d){
+    var p=pick(d), bi=p.batInn||{}, ms=d.match_summary||{};
+    var score=(bi.total_run||0)+"-"+(bi.total_wicket||0);
+    var team=(p.batT&&p.batT.name)||"Batting team";
+    var target=ms.target!=null?ms.target:((parseInt(bi.total_run||0,10)||0)+1);
+    var el=$("broadcastFX");
+    if (breakPhase===0){
+      fxShow("break",'<div class="fx-panel"><h1>INNINGS BREAK</h1><div class="fx-detail">'+esc(team)+' &nbsp; '+esc(score)+' &nbsp; ('+esc(bi.overs_played||0)+' OV)</div></div>',0);
+    } else {
+      fxShow("chase",'<div class="fx-panel"><h1>THE CHASE BEGINS</h1><div class="fx-detail">TARGET &nbsp; '+esc(target)+'</div></div>',0);
+    }
+    breakPhase=1-breakPhase;
+  }
+  function updateInningsBreak(d){
+    var cur=parseInt(d.current_inning||1,10)||1;
+    if (cur>=2){
+      breakMode=false;
+      if (breakTimer){clearInterval(breakTimer);breakTimer=null;}
+      if (fxTimer){clearTimeout(fxTimer);fxTimer=null;}
+      $("broadcastFX").classList.remove("show");
+      return;
+    }
+    if (inningsFinished(d) && !breakMode){
+      breakMode=true; breakPhase=0; showBreakPhase(d);
+      breakTimer=setInterval(function(){showBreakPhase(d);},5000);
+    }
+  }
+  function detectBoundary(d){
+    var p=pick(d), bi=p.batInn||{};
+    var runs=parseInt(bi.total_run||0,10)||0;
+    var wk=parseInt(bi.total_wicket||0,10)||0;
+    if (lastEventInn!==p.cur || lastEventRuns===null){
+      lastEventInn=p.cur;lastEventRuns=runs;lastEventWickets=wk;return;
+    }
+    var delta=runs-lastEventRuns, kind=null;
+    if (wk>lastEventWickets) kind="wicket";
+    else if (delta>=6) kind="six";
+    else if (delta>=4) kind="four";
+    lastEventRuns=runs;lastEventWickets=wk;
+    if (kind && !breakMode) fxBall(kind);
+  }
+
   // Detect a wicket (batting wickets up) or a completed over; returns a reason
   // string once per event, updating baselines. Resets on an innings change.
   function detectTriggers(d){
@@ -1152,6 +1273,8 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
         var d=j.data;
         if (debugCard){ render(d); showDebugCard(d); return; }
         if (isEnded(d)) { enterScorecard(d); return; }
+        updateInningsBreak(d);
+        if (!breakMode) detectBoundary(d);
         var reason = autoCard ? detectTriggers(d) : null;
         if (reason) triggerCard(reason, d);
         render(d);                              // live bar stays visible throughout
