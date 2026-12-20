@@ -893,6 +893,12 @@
     .player-feature{padding:20px 14px}.profile-stats{gap:14px}}
 
 
+  /* Bowler block: full name on first line, figures/details beneath. */
+  #bar #bowl .prow.bowler-stack{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:3px!important;white-space:normal!important;line-height:1.05!important;}
+  #bar #bowl .prow.bowler-stack .nm{display:block!important;width:100%!important;max-width:100%!important;font-size:clamp(12px,1.05vw,17px)!important;line-height:1.05!important;white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;}
+  #bar #bowl .prow.bowler-stack .rb{display:block!important;font-size:clamp(11px,.9vw,14px)!important;line-height:1.1!important;}
+  #bar #bowl .prow.bowler-stack .rb small{font-size:10px!important;}
+
   /* =========================================================
      DARK RED / BLACK broadcast skin — enabled with ?theme=dark
      A distinct angular layout, separate from the Classic gold/blue look.
@@ -1134,6 +1140,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
 
   // wicket / end-of-over auto-scorecard state
   var seenInn=null, baseWkt=0, baseOver=0, cardUntil=0;
+  var tickerRotationIndex=0, tickerRotationAt=Date.now();
   function abbr(name, short){
     if (short && short.trim()) return short.trim().toUpperCase();
     var w = (name||"").trim().split(/\s+/);
@@ -1175,8 +1182,8 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
   function bowlRow(b){
     if (!b || !b.name) return "";
     var figs = (b.wickets||0)+'-'+(b.runs||0);
-    return '<div class="prow"><span class="nm">'+fitName(b.name)+'</span>'
-      + '<span class="rb">'+figs+'<small>('+(b.overs!=null?b.overs:0)+')</small></span></div>';
+    return '<div class="prow bowler-stack"><span class="nm">'+fitName(b.name)+'</span>'
+      + '<span class="rb">'+figs+'<small> • '+(b.overs!=null?b.overs:0)+' OV</small></span></div>';
   }
   function ballsHtml(recent){
     if (!recent) return "";
@@ -1310,21 +1317,22 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       }).join('');
     }
     var completedOvers=Math.floor(parseFloat(ov)||0), target='';
-    if (p.cur >= 2) {
-      target = (ms.required_run!=null ? 'NEED '+esc(ms.required_run)
-        : (ms.target!=null ? 'TARGET '+esc(ms.target) : 'CHASE IN PROGRESS'));
-    } else if (completedOvers >= 6 && completedOvers % 2 === 0) {
-      var maxOvers = parseFloat(d.overs_per_innings || d.total_overs || d.max_overs || 20);
-      if (!isFinite(maxOvers) || maxOvers <= 0) maxOvers = 20;
-      target = 'PROJECTED SCORE '+Math.round((parseFloat(rr)||0)*maxOvers);
-    } else {
-      var batList=(p.batInn.batsmen||p.batInn.batting||[]), pair=batList.slice(-2);
-      var partnership=pair.reduce(function(n,x){return n+(parseInt(x.runs||0,10)||0);},0);
-      var balls=pair.reduce(function(n,x){return n+(parseInt(x.balls||0,10)||0);},0);
-      if (completedOvers % 4 === 1) target='CURRENT RUN RATE '+rr;
-      else if (completedOvers % 4 === 3) target='PARTNERSHIP '+partnership+' ('+balls+' balls)';
-      else target='LAST OVER / CRR '+rr;
+    var batList=(p.batInn.batsmen||p.batInn.batting||[]), pair=batList.slice(-2);
+    var partnership=pair.reduce(function(n,x){return n+(parseInt(x.runs||0,10)||0);},0);
+    var balls=pair.reduce(function(n,x){return n+(parseInt(x.balls||0,10)||0);},0);
+    if (Date.now()-tickerRotationAt >= 10000){
+      var steps=Math.floor((Date.now()-tickerRotationAt)/10000);
+      tickerRotationIndex=(tickerRotationIndex+steps)%4;
+      tickerRotationAt+=steps*10000;
     }
+    var stats=['CURRENT RUN RATE '+rr,'PARTNERSHIP '+partnership+' ('+balls+' balls)'];
+    if (completedOvers>=6 && completedOvers%2===0){
+      var maxOvers=parseFloat(d.overs_per_innings||d.total_overs||d.max_overs||20);
+      if(!isFinite(maxOvers)||maxOvers<=0)maxOvers=20;
+      stats.push('PROJECTED SCORE '+Math.round((parseFloat(rr)||0)*maxOvers));
+    } else { stats.push('LAST OVER / CRR '+rr); }
+    stats.push('BOUNDARIES '+(batList.reduce(function(n,x){return n+(parseInt(x['4s']||0,10)||0)+(parseInt(x['6s']||0,10)||0);},0)));
+    target=stats[tickerRotationIndex%stats.length];
     sub.innerHTML = '<span class="ticker-stat">'+target+'</span><span class="ticker-stat">'+(p.cur>=2 && ms.rrr?'REQUIRED RR '+esc(ms.rrr):'RUN-RATE '+rr)+'</span>' +
       '<span class="ticker-timeline"><b>TIMELINE</b><span class="ticker-balls">'+(timeline || '<i class="no-balls">Waiting for ball data</i>')+'</span></span>';
     bar.classList.add("show");
@@ -1743,14 +1751,14 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
         var nm=normPlayer(x.name||""), how=String(x.how_to_out_short_name||x.how_to_out||"");
         return nm && nm!==normPlayer(dismissedName||"") && existingNames.indexOf(nm)<0 && (!want || nm===want) && !how;
       });
-      if (chosen){ cardUntil=Date.now()+5500; done(latest,chosen); return; }
+      if (chosen){ cardUntil=Date.now()+4000; done(latest,chosen); phaseTimers.push(setTimeout(function(){var el=$("scorecard");el.classList.remove("show","splash");},4000)); return; }
       phaseTimers.push(setTimeout(function(){waitForSelectedBatter(dismissedName,suggestedName,existingNames,done,started);},700));
     });
   }
   function triggerCard(reason, d){
     var start=Date.now(); clearPhases();
     var cur=pick(d).cur, isWicket=/^Wicket/i.test(reason);
-    cardUntil=start+(isWicket?120000:5500);
+    cardUntil=start+(isWicket?6000:5500);
     Promise.all([getJson("sc/"+encodeURIComponent(matchId)),cur>=2&&!isWicket?getJson("cm/"+encodeURIComponent(matchId)):Promise.resolve(null)]).then(function(res){
       var full=res[0],cm=res[1]; if(!full)return;
       var at=function(ms,fn){phaseTimers.push(setTimeout(function(){if(Date.now()<cardUntil)fn();},Math.max(0,start+2000+ms-Date.now())));};
@@ -1760,10 +1768,18 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
         var dismissed=rows.slice().reverse().find(function(pl){var h=String(pl.how_to_out_short_name||pl.how_to_out||"");return h&&!/not out/i.test(h);});
         var waiting=bt&&bt.e.sc.to_be_bat||[], suggested=waiting[0];
         if(typeof suggested==='object') suggested=suggested.name;
-        at(0,function(){renderWicketProfiles(full,d,reason,"out"); cardUntil=Date.now()+120000;});
-        phaseTimers.push(setTimeout(function(){
-          waitForSelectedBatter(dismissed&&dismissed.name,suggested,existingNames,function(latest){renderWicketProfiles(latest,d,reason,"incoming");},start+2000);
-        },7500));
+        at(0,function(){
+          renderWicketProfiles(full,d,reason,"out");
+          cardUntil=Date.now()+4000;
+          phaseTimers.push(setTimeout(function(){
+            var el=$("scorecard");el.classList.remove("show","splash");
+            // Only begin the incoming-player card after the operator selects the new batter.
+            waitForSelectedBatter(dismissed&&dismissed.name,suggested,existingNames,function(latest){
+              renderWicketProfiles(latest,d,reason,"incoming");
+              cardUntil=Date.now()+4000;
+            },Date.now());
+          },4000));
+        });
         return;
       }
       at(0,function(){renderFullCard(full,reason,cur);});
