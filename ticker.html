@@ -1901,6 +1901,31 @@
     }
   }
 
+
+  /* Classic/Dark chase layout: stack NEED RUN and RRR to free timeline width. */
+  body:not(.theme-broadcast) #bar>.csub.chase{
+    grid-template-columns:minmax(58px,.68fr) minmax(88px,.82fr) minmax(0,2.15fr)!important;
+  }
+  body:not(.theme-broadcast) #bar>.csub.chase>.chase-requirements{
+    flex-direction:column!important;gap:3px!important;padding:2px 3px!important;
+    white-space:normal!important;text-align:center!important;
+  }
+  body:not(.theme-broadcast) #bar>.csub.chase .need-line{
+    font-size:clamp(9px,.72vw,12px)!important;font-weight:900!important;line-height:1.1!important;
+  }
+  body:not(.theme-broadcast) #bar>.csub.chase .rrr-line{
+    font-size:clamp(9px,.68vw,11px)!important;font-weight:800!important;line-height:1.1!important;
+    color:#ffd34d!important;
+  }
+  body.theme-dark #bar>.csub.chase .rrr-line{color:#ff8da2!important;}
+  @media(max-width:700px){
+    body:not(.theme-broadcast) #bar>.csub.chase{
+      grid-template-columns:minmax(48px,.62fr) minmax(76px,.82fr) minmax(0,1.8fr)!important;
+    }
+    body:not(.theme-broadcast) #bar>.csub.chase .need-line{font-size:clamp(8px,1.9vw,10px)!important;}
+    body:not(.theme-broadcast) #bar>.csub.chase .rrr-line{font-size:clamp(8px,1.8vw,9px)!important;}
+  }
+
 </style>
 </head>
 <body>
@@ -2261,7 +2286,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
         chaseRefreshBucket=ballBucket;
       }
       target='TARGET '+chaseSnapshot.target;
-      secondary='NEED '+chaseSnapshot.need+' IN '+chaseSnapshot.balls+' BALLS  •  RRR '+esc(chaseSnapshot.rrr);
+      secondary='NEED '+chaseSnapshot.need+' IN '+chaseSnapshot.balls+' BALLS';
       sub.classList.add('chase');
     } else {
       chaseRefreshBucket=-1; chaseSnapshot=null;
@@ -2269,7 +2294,8 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     var maxOversForSide=parseFloat(d.overs_per_innings||d.total_overs||d.max_overs||20);
     if(!isFinite(maxOversForSide)||maxOversForSide<=0)maxOversForSide=20;
     $("bowl").innerHTML = bowlRow(bw);
-    sub.innerHTML = '<span class="ticker-stat">'+target+'</span><span class="ticker-stat">'+secondary+'</span>' +
+    sub.innerHTML = '<span class="ticker-stat">'+target+'</span><span class="ticker-stat chase-requirements">' +
+      (sub.classList.contains('chase') ? '<span class="need-line">'+secondary+'</span><span class="rrr-line">RRR '+esc(chaseSnapshot.rrr)+'</span>' : secondary) + '</span>' +
       '<span class="ticker-timeline"><b>TIMELINE</b><span class="ticker-balls">'+(timeline || '<i class="no-balls">Waiting for ball data</i>')+'</span></span>';
     bar.classList.add("show");
   }
