@@ -1851,6 +1851,38 @@
     body.theme-broadcast #bar>.center .pill .sc .ov{font-size:15px!important;}
   }
 
+
+
+  /* Final bowler-only layout override */
+  #bar > #bowl{
+    transform:translateX(14px) !important;
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:center !important;
+    justify-content:center !important;
+    text-align:center !important;
+  }
+  #bar #bowl .ticker-side-stats{display:none !important;}
+  #bar #bowl .prow.bowler-stack{
+    width:100% !important;
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:center !important;
+    justify-content:center !important;
+    text-align:center !important;
+    gap:4px !important;
+  }
+  #bar #bowl .prow.bowler-stack .nm,
+  #bar #bowl .prow.bowler-stack .rb{
+    display:block !important;
+    width:100% !important;
+    text-align:center !important;
+  }
+  @media(max-width:760px){
+    #bar > #bowl{transform:translateX(5px) !important;}
+  }
+
+
 </style>
 </head>
 <body>
@@ -2218,9 +2250,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     }
     var maxOversForSide=parseFloat(d.overs_per_innings||d.total_overs||d.max_overs||20);
     if(!isFinite(maxOversForSide)||maxOversForSide<=0)maxOversForSide=20;
-    var projectedSide=Math.round((parseFloat(rr)||0)*maxOversForSide);
-    $("bowl").innerHTML = bowlRow(bw) +
-      '<div class="ticker-side-stats"><span>CRR <b>'+esc(rr)+'</b></span><span>PROJECTED <b>'+projectedSide+'</b></span></div>';
+    $("bowl").innerHTML = bowlRow(bw);
     sub.innerHTML = '<span class="ticker-stat">'+target+'</span><span class="ticker-stat">'+secondary+'</span>' +
       '<span class="ticker-timeline"><b>TIMELINE</b><span class="ticker-balls">'+(timeline || '<i class="no-balls">Waiting for ball data</i>')+'</span></span>';
     bar.classList.add("show");
