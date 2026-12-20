@@ -2877,7 +2877,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
         // The scorer may select a batter who was already listed in the scorecard.
         // Prefer the announced next batter by name; don't reject it just because
         // that name existed in the pre-wicket batting list.
-        return nm && nm!==normPlayer(dismissedName||"") && (!want || nm===want) && !how;
+        return nm && nm!==normPlayer(dismissedName||"") && (!want || nm===want || existingNames.indexOf(nm)<0) && !how;
       });
       if(!chosen && !want){
         chosen=rows.slice().reverse().find(function(x){
