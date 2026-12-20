@@ -890,6 +890,161 @@
     #bar .ticker-balls{gap:2px}#bar .ticker-balls .ball{min-width:14px;height:16px;font-size:9px}
     .player-feature{padding:20px 14px}.profile-stats{gap:14px}}
 
+
+  /* =========================================================
+     DARK RED / BLACK broadcast skin — enabled with ?theme=dark
+     A distinct angular layout, separate from the Classic gold/blue look.
+     ========================================================= */
+  body.theme-dark{
+    --bar-bg:#08090d;
+    --bar-shadow:0 -8px 28px rgba(0,0,0,.72);
+    --name:#fff;
+    --sub:#b7aeb4;
+    --strike:#ff4058;
+    --sc-bg:#17080d;
+    --sc-text:#fff;
+    --sc-ov:#f3b9c1;
+    --ab-a-bg:#290810; --ab-a-text:#fff; --ab-a-inset:inset 4px 0 0 #e51d3d;
+    --ab-b-bg:#290810; --ab-b-text:#fff; --ab-b-inset:inset -4px 0 0 #e51d3d;
+    --strip-bg:#21070d; --strip-text:#fff;
+    --strip-chase-bg:#4a0714; --strip-chase-text:#fff;
+    --ball-bg:#26232a; --ball-text:#fff; --ball-four:#a90e2d; --ball-six:#e02a49;
+    --ball-wkt:#f00035; --ball-dot:#b9aab0;
+    --logo-bd:#f0445c;
+    --pill-a:#bd102e; --pill-b:#6d0b20; --scorebg:#10070a;
+  }
+  body.theme-dark #bar{
+    height:82px!important;
+    background:linear-gradient(180deg,#171116 0%,#050507 72%,#10070b 100%)!important;
+    border:0!important;
+    border-top:3px solid #ed2345!important;
+    box-shadow:0 -8px 26px rgba(0,0,0,.78),0 -2px 14px rgba(210,12,48,.22)!important;
+    border-radius:0 18px 0 0!important;
+  }
+  body.theme-dark #bar:before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:7px;
+    background:linear-gradient(180deg,#ff536a,#8e001d);z-index:4;
+  }
+  body.theme-dark #bar .logo{
+    background:linear-gradient(145deg,#260b13,#090609)!important;
+    border-top:0!important;border-bottom:2px solid #7e1026;
+  }
+  body.theme-dark #bar .logo:first-child{border-right:1px solid #5c1727;}
+  body.theme-dark #bar .logo:last-child{border-left:1px solid #5c1727;}
+  body.theme-dark #bar .logo img,
+  body.theme-dark #bar .logo .ini{
+    border:2px solid #ed3654!important;
+    box-shadow:0 0 0 3px rgba(237,54,84,.13),0 3px 12px #000!important;
+  }
+  body.theme-dark #bar .center{
+    background:linear-gradient(145deg,#a90d2c,#5c0719)!important;
+    border:0!important;border-left:1px solid #f0445c!important;
+    border-right:1px solid #f0445c!important;
+    box-shadow:inset 0 0 22px rgba(0,0,0,.22);
+    transform:skewX(-5deg);
+    margin:0 5px;
+  }
+  body.theme-dark #bar .pill{transform:skewX(5deg);}
+  body.theme-dark #bar .pill .sc{background:transparent!important;}
+  body.theme-dark #bar .pill .sc .score{
+    color:#fff!important;text-shadow:0 2px 8px #30000c;
+    font-size:clamp(22px,1.7vw,30px)!important;
+  }
+  body.theme-dark #bar .pill .sc .ov{color:#ffe0e5!important;}
+  body.theme-dark #bar .players{
+    background:linear-gradient(180deg,#171116,#09070a)!important;
+    border-left:1px solid rgba(237,54,84,.25)!important;
+  }
+  body.theme-dark #bar .players.right{
+    background:linear-gradient(180deg,#1d0b12,#080609)!important;
+  }
+  body.theme-dark #bar .players .prow .rb,
+  body.theme-dark #bar .players .prow .strike{color:#ff536b!important;}
+  body.theme-dark #bar .players .prow .rb small{color:#c9b8be!important;}
+  body.theme-dark #bar .side-team{color:#ff6579!important;letter-spacing:.7px;}
+  body.theme-dark #bar .csub{
+    left:calc(78px + 132px);right:78px;bottom:0;height:29px!important;
+    background:linear-gradient(90deg,#17070c,#310914 50%,#17070c)!important;
+    color:#f9e9ed!important;border-top:1px solid #842039!important;
+    letter-spacing:.8px!important;
+  }
+  body.theme-dark #bar .csub.chase{
+    background:linear-gradient(90deg,#270711,#4b0b1c,#270711)!important;
+    color:#fff!important;
+  }
+  body.theme-dark #bar .ticker-balls .ball{
+    background:#2b1b21!important;border:1px solid #7d2a40!important;color:#fff!important;
+  }
+  body.theme-dark #bar .ticker-balls .ball.four{background:#8f1230!important;}
+  body.theme-dark #bar .ticker-balls .ball.six{background:#d3264b!important;}
+  body.theme-dark #bar .ticker-balls .ball.wkt{background:#f00035!important;}
+  body.theme-dark #bar .logo:after{background:#e82a49!important;}
+  body.theme-dark #scorecard .sc-card{
+    background:rgba(15,10,13,.97)!important;color:#f8edf0!important;
+    border:1px solid #752238;border-top:4px solid #e52a4b;
+    box-shadow:0 22px 70px rgba(0,0,0,.78),0 0 32px rgba(183,13,47,.18)!important;
+  }
+  body.theme-dark #scorecard .sc-head{
+    background:linear-gradient(100deg,#420b1b,#17080e)!important;
+    color:#fff!important;border-bottom:1px solid #9b2340;
+  }
+  body.theme-dark #scorecard .sc-result,
+  body.theme-dark #scorecard .sc-note{
+    background:linear-gradient(90deg,#a80d2d,#e12b4d,#8c0927)!important;
+    color:#fff!important;
+  }
+  body.theme-dark #scorecard .sc-inn{border-color:#48202b!important;}
+  body.theme-dark #scorecard .sc-th{color:#ff9aaa!important;border-color:#54202e!important;}
+  body.theme-dark #scorecard .sc-tr{color:#f7edf0!important;border-color:rgba(255,255,255,.1)!important;}
+  body.theme-dark #scorecard .sc-tr .pn small,
+  body.theme-dark #scorecard .sc-ytb{color:#c3aeb5!important;}
+  body.theme-dark #scorecard .sc-tr .pn small.no{color:#ff627b!important;}
+  body.theme-dark #scorecard .sc-xtr{color:#f7edf0!important;}
+  body.theme-dark #scorecard .sc-xtr .lbl{color:#d58a9a!important;}
+  body.theme-dark #scorecard .sc-worm .lg span{color:#f7edf0!important;}
+  body.theme-dark #scorecard .break-chase-main{
+    background:linear-gradient(110deg,#210810,#5b0b20 58%,#16070c)!important;
+    border-top:1px solid #a51b39;border-bottom:1px solid #a51b39;
+  }
+  body.theme-dark #scorecard .break-chase-main img,
+  body.theme-dark #scorecard .break-chase-main .ini{
+    border:2px solid #ff4d69;background:#1a090e;color:#fff;
+  }
+  body.theme-dark #scorecard .break-target{
+    color:#ff536e!important;text-shadow:0 3px 14px #000,0 0 18px #bd1538!important;
+  }
+  body.theme-dark #scorecard .break-chase-grid{background:#100a0d!important;}
+  body.theme-dark #scorecard .break-chase-grid>div{border-color:#49202b!important;}
+  body.theme-dark #scorecard .break-chase-grid small{color:#c59da7!important;}
+  body.theme-dark #scorecard .break-chase-grid b{color:#fff!important;}
+  body.theme-dark #scorecard .break-footer{
+    background:#5b0b20!important;color:#fff!important;border-top:1px solid #e52a4b;
+  }
+  body.theme-dark #scorecard .player-feature{
+    background:linear-gradient(135deg,#210810,#080609 75%)!important;
+    border:1px solid #a51b39!important;border-top:4px solid #ed294b!important;
+    box-shadow:0 24px 65px rgba(0,0,0,.8),0 0 30px rgba(220,20,60,.2)!important;
+  }
+  body.theme-dark #scorecard .pf-kicker{color:#ff6179!important;}
+  body.theme-dark #scorecard .pf-name{color:#fff!important;}
+  body.theme-dark #scorecard .pf-score{color:#ff536e!important;}
+  body.theme-dark #scorecard .profile-stats b{color:#fff!important;}
+  body.theme-dark #broadcastFX .fx-panel{
+    background:linear-gradient(135deg,#210810,#080609)!important;
+    border-color:#ed294b!important;box-shadow:0 0 45px rgba(200,0,45,.28)!important;
+  }
+  body.theme-dark #broadcastFX .fx-panel h1{color:#fff!important;}
+  body.theme-dark #broadcastFX.four .fx-title,
+  body.theme-dark #broadcastFX.six .fx-title,
+  body.theme-dark #broadcastFX.wicket .fx-title{
+    color:#ff405e!important;text-shadow:0 4px #590719,0 0 26px #e21b43,0 0 65px #ff7187!important;
+  }
+  @media(max-width:700px){
+    body.theme-dark #bar{height:76px!important;}
+    body.theme-dark #bar .csub{left:calc(48px + 82px);right:48px;gap:6px!important;font-size:9px!important;}
+    body.theme-dark #bar .center{margin:0 2px;}
+  }
+
 </style>
 </head>
 <body>
