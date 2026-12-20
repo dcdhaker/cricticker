@@ -776,8 +776,10 @@
   }
   #bar > #bat .prow, #bar > #bowl .prow{gap:7px !important;}
   #bar > #bat .prow .nm, #bar > #bowl .prow .nm{
-    font-size:clamp(12px,1vw,16px) !important; font-weight:800 !important;
+    font-size:clamp(14px,1.18vw,18px) !important; font-weight:900 !important;
+    line-height:1.2 !important; letter-spacing:.1px !important;
   }
+  #bar > #bat .prow, #bar > #bowl .prow{gap:9px !important; min-height:25px !important;}
   #bar > #bat .prow .rb, #bar > #bowl .prow .rb{
     font-size:clamp(13px,1.08vw,17px) !important;
   }
@@ -1307,17 +1309,23 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
         return '<span class="ball '+cls+'">'+esc(txt)+'</span>';
       }).join('');
     }
-    var target;
+    var completedOvers=Math.floor(parseFloat(ov)||0), target='';
     if (p.cur >= 2) {
-      target = (ms.target!=null ? 'TARGET '+esc(ms.target)
-        : (ms.required_run!=null ? 'NEED '+esc(ms.required_run) : 'TARGET —'));
-    } else {
+      target = (ms.required_run!=null ? 'NEED '+esc(ms.required_run)
+        : (ms.target!=null ? 'TARGET '+esc(ms.target) : 'CHASE IN PROGRESS'));
+    } else if (completedOvers >= 6 && completedOvers % 2 === 0) {
       var maxOvers = parseFloat(d.overs_per_innings || d.total_overs || d.max_overs || 20);
       if (!isFinite(maxOvers) || maxOvers <= 0) maxOvers = 20;
-      var projected = Math.round((parseFloat(rr) || 0) * maxOvers);
-      target = 'PROJECTED SCORE '+projected;
+      target = 'PROJECTED SCORE '+Math.round((parseFloat(rr)||0)*maxOvers);
+    } else {
+      var batList=(p.batInn.batsmen||p.batInn.batting||[]), pair=batList.slice(-2);
+      var partnership=pair.reduce(function(n,x){return n+(parseInt(x.runs||0,10)||0);},0);
+      var balls=pair.reduce(function(n,x){return n+(parseInt(x.balls||0,10)||0);},0);
+      if (completedOvers % 4 === 1) target='CURRENT RUN RATE '+rr;
+      else if (completedOvers % 4 === 3) target='PARTNERSHIP '+partnership+' ('+balls+' balls)';
+      else target='LAST OVER / CRR '+rr;
     }
-    sub.innerHTML = '<span class="ticker-stat">'+target+'</span><span class="ticker-stat">RUN-RATE '+rr+'</span>' +
+    sub.innerHTML = '<span class="ticker-stat">'+target+'</span><span class="ticker-stat">'+(p.cur>=2 && ms.rrr?'REQUIRED RR '+esc(ms.rrr):'RUN-RATE '+rr)+'</span>' +
       '<span class="ticker-timeline"><b>TIMELINE</b><span class="ticker-balls">'+(timeline || '<i class="no-balls">Waiting for ball data</i>')+'</span></span>';
     bar.classList.add("show");
   }
@@ -1693,8 +1701,10 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       var how=String(pl.how_to_out_short_name||pl.how_to_out||"");
       return how && !/not out/i.test(how);
     });
-    var next=(sc.to_be_bat||[])[0]||null;
-    if (typeof next==="string") next={name:next};
+    var next=(sc.batting||[]).slice().reverse().find(function(x){
+      var h=String(x.how_to_out_short_name||x.how_to_out||"");
+      return x.name && !h && (!dismissed || normPlayer(x.name)!==normPlayer(dismissed.name));
+    })||null;
     var isOut=phase==="out";
     var pl=isOut?dismissed:next;
     var name=pl&&pl.name ? pl.name : (isOut?"Dismissed batter":"Next batter");
@@ -1708,36 +1718,56 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     replayCardEntrance(el);
     fitCard();
   }
+  function selectedIncoming(full, dismissedName, suggestedName){
+    var bt=battingTeamOf(full, pickFromFullInning(full));
+    if (!bt) return null;
+    var rows=bt.e.sc.batting||[];
+    var want=normPlayer(suggestedName||"");
+    return rows.find(function(x){
+      var nm=normPlayer(x.name||""), how=String(x.how_to_out_short_name||x.how_to_out||"");
+      return nm && nm!==normPlayer(dismissedName||"") && existingNames.indexOf(nm)<0 && (!want || nm===want) && !how;
+    })||null;
+  }
+  function pickFromFullInning(full){
+    var cur=full.current_inning||1;
+    return cur;
+  }
+  function waitForSelectedBatter(dismissedName, suggestedName, existingNames, done, started){
+    var elapsed=Date.now()-started;
+    if (elapsed>120000) return; // wait for operator selection; do not show an unselected profile
+    getJson("sc/"+encodeURIComponent(matchId)).then(function(latest){
+      if (!latest) { phaseTimers.push(setTimeout(function(){waitForSelectedBatter(dismissedName,suggestedName,existingNames,done,started);},700)); return; }
+      var bt=battingTeamOf(latest, latest.current_inning||1), rows=bt&&bt.e.sc.batting||[];
+      var want=normPlayer(suggestedName||"");
+      var chosen=rows.find(function(x){
+        var nm=normPlayer(x.name||""), how=String(x.how_to_out_short_name||x.how_to_out||"");
+        return nm && nm!==normPlayer(dismissedName||"") && existingNames.indexOf(nm)<0 && (!want || nm===want) && !how;
+      });
+      if (chosen){ cardUntil=Date.now()+5500; done(latest,chosen); return; }
+      phaseTimers.push(setTimeout(function(){waitForSelectedBatter(dismissedName,suggestedName,existingNames,done,started);},700));
+    });
+  }
   function triggerCard(reason, d){
-    var start=Date.now();
-    clearPhases();
-    var cur=pick(d).cur;
-    var isWicket=/^Wicket/i.test(reason);
-    // Two-second broadcast pause, then short 3.5s graphic inserts.
-    cardUntil=start+(isWicket?9000:5500);
-    Promise.all([
-      getJson("sc/"+encodeURIComponent(matchId)),
-      cur>=2 && !isWicket ? getJson("cm/"+encodeURIComponent(matchId)) : Promise.resolve(null)
-    ]).then(function(res){
-      var full=res[0], cm=res[1];
-      if (!full) return;
-      var at=function(ms,fn){ phaseTimers.push(setTimeout(function(){
-        if (Date.now()<cardUntil) fn();
-      },Math.max(0,start+2000+ms-Date.now()))); };
-      if (isWicket){
-        at(0,function(){renderWicketProfiles(full,d,reason,"out");});
-        at(3500,function(){renderWicketProfiles(full,d,reason,"incoming");});
+    var start=Date.now(); clearPhases();
+    var cur=pick(d).cur, isWicket=/^Wicket/i.test(reason);
+    cardUntil=start+(isWicket?120000:5500);
+    Promise.all([getJson("sc/"+encodeURIComponent(matchId)),cur>=2&&!isWicket?getJson("cm/"+encodeURIComponent(matchId)):Promise.resolve(null)]).then(function(res){
+      var full=res[0],cm=res[1]; if(!full)return;
+      var at=function(ms,fn){phaseTimers.push(setTimeout(function(){if(Date.now()<cardUntil)fn();},Math.max(0,start+2000+ms-Date.now())));};
+      if(isWicket){
+        var bt=battingTeamOf(full,cur), rows=bt&&bt.e.sc.batting||[];
+        var existingNames=rows.map(function(x){return normPlayer(x.name||"");});
+        var dismissed=rows.slice().reverse().find(function(pl){var h=String(pl.how_to_out_short_name||pl.how_to_out||"");return h&&!/not out/i.test(h);});
+        var waiting=bt&&bt.e.sc.to_be_bat||[], suggested=waiting[0];
+        if(typeof suggested==='object') suggested=suggested.name;
+        at(0,function(){renderWicketProfiles(full,d,reason,"out"); cardUntil=Date.now()+120000;});
+        phaseTimers.push(setTimeout(function(){
+          waitForSelectedBatter(dismissed&&dismissed.name,suggested,existingNames,function(latest){renderWicketProfiles(latest,d,reason,"incoming");},start+2000);
+        },7500));
         return;
       }
       at(0,function(){renderFullCard(full,reason,cur);});
-      if (cur>=2 && cm){
-        var completedOver=Math.floor(parseFloat((pick(d).batInn||{}).overs_played||0)||0);
-        if (completedOver>=3 && completedOver%3===0){
-          at(3500,function(){renderScorecard(full,reason,true,true);});
-          at(7000,function(){renderWorm(full,cm,reason);});
-          cardUntil=start+12500;
-        }
-      }
+      if(cur>=2&&cm){var co=Math.floor(parseFloat((pick(d).batInn||{}).overs_played||0)||0);if(co>=3&&co%3===0){at(3500,function(){renderScorecard(full,reason,true,true);});at(7000,function(){renderWorm(full,cm,reason);});cardUntil=start+12500;}}
     });
   }
 
