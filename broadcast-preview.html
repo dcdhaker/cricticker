@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Broadcast Preview — Classic Base</title>
+<title>CricHeroes Live Ticker</title>
 <style>
   :root{
     /* sizes — a ?provider= preset shrinks these so long names fit */
@@ -1875,8 +1875,8 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
 
   var q       = new URLSearchParams(location.search);
   var matchId = q.get("id") || "25801383";
-  // Clean rebuild base: use Classic only. Broadcast styling will be added back step by step.
-  var theme = "classic";
+  var requestedTheme = (q.get("theme") || "classic").toLowerCase().replace(/[^a-z]/g,"");
+  var theme = /^(classic|dark|broadcast)$/.test(requestedTheme) ? requestedTheme : "classic";
   var refresh = Math.max(5, parseInt(q.get("refresh")||"8",10))*1000;
   // Auto scorecard on wicket / end-of-over: shown for cardsecs seconds.
   var cardSecs = Math.max(5, parseInt(q.get("cardsecs")||"30",10))*1000;
