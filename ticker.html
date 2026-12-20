@@ -1298,6 +1298,25 @@
   #bar .csub.chase .ticker-stat{font-weight:900 !important;white-space:nowrap !important;}
   #bar .csub.chase .ticker-stat:first-child{color:#ffd34d !important;}
   body.theme-dark #bar .csub.chase .ticker-stat:first-child{color:#ff647d !important;}
+
+  /* V23: prevent TARGET and NEED/RRR labels from collapsing in the chase strip. */
+  #bar>.csub.chase{
+    grid-template-columns:minmax(72px,.82fr) minmax(145px,1.48fr) minmax(120px,1.2fr)!important;
+    min-width:0!important;
+  }
+  #bar>.csub.chase>.ticker-stat{
+    min-width:0!important;max-width:100%!important;padding:0 7px!important;
+    white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;
+    text-align:center!important;line-height:1.18!important;font-size:clamp(9px,.78vw,13px)!important;
+    display:flex!important;align-items:center!important;justify-content:center!important;
+  }
+  #bar>.csub.chase>.ticker-stat:first-child{font-size:clamp(11px,.95vw,16px)!important;}
+  #bar>.csub.chase>.ticker-timeline{min-width:0!important;overflow:hidden!important;}
+  @media(max-width:700px){
+    #bar>.csub.chase{grid-template-columns:minmax(58px,.78fr) minmax(112px,1.45fr) minmax(92px,1.2fr)!important;padding:0 3px!important;}
+    #bar>.csub.chase>.ticker-stat{padding:0 3px!important;font-size:clamp(8px,2.1vw,10px)!important;line-height:1.15!important;}
+    #bar>.csub.chase>.ticker-stat:first-child{font-size:clamp(9px,2.4vw,12px)!important;}
+  }
 </style>
 </head>
 <body>
