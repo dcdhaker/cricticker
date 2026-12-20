@@ -431,6 +431,57 @@
     #bar .csub{left:130px;right:48px;gap:6px;font-size:8px;padding:0 3px;}
   }
 
+
+  /* Final layout: batting logo -> score -> batters -> bowler -> bowling logo */
+  #logoL{order:0;}
+  #bar .center{
+    order:1; flex:0 0 164px; width:164px; min-width:164px;
+    padding:0 8px; background:linear-gradient(145deg,#ffd85a 0%,#e7aa16 55%,#bd7c08 100%);
+    border-left:1px solid rgba(255,255,255,.35);
+    border-right:1px solid rgba(91,58,0,.35);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.5), inset 0 -4px 0 rgba(91,58,0,.18);
+  }
+  #bar .pill{width:100%;justify-content:center;}
+  #bar .pill .sc{padding:0 5px;gap:8px;}
+  #bar .pill .sc .score{
+    color:#071426;font-size:clamp(23px,1.7vw,30px);
+    text-shadow:0 1px 0 rgba(255,255,255,.3);
+  }
+  #bar .pill .sc .ov{color:#20334b;font-size:12px;}
+  #bat{order:2;flex:1 1 0;min-width:0;max-width:none;}
+  #bowl{order:3;flex:0 1 20%;min-width:0;}
+  #logoR{order:4;}
+  #bar .players{
+    padding:0 14px;
+    background:linear-gradient(180deg,#102b50 0%,#08172b 100%);
+    border-left:1px solid rgba(255,255,255,.13);
+  }
+  #bar .players.right{
+    background:linear-gradient(180deg,#111f32 0%,#070d16 100%);
+  }
+  #bar .players .prow{gap:8px;line-height:1.25;}
+  #bar .players .prow .nm{
+    font-size:clamp(13px,1vw,16px);font-weight:800;
+    text-shadow:0 1px 2px #000;
+  }
+  #bar .players .prow .rb{font-size:clamp(13px,1vw,16px);}
+  #bar .players .prow .rb small{font-size:11px;}
+  #bar .csub{
+    left:calc(78px + 164px);right:78px;
+    background:linear-gradient(90deg,#050a12,#0b1421,#050a12);
+    border-top:1px solid rgba(244,196,49,.5);
+  }
+  @media(max-width:700px){
+    #bar .center{flex:0 0 112px;width:112px;min-width:112px;padding:0 3px;}
+    #bar .pill .sc .score{font-size:19px;}
+    #bar .pill .sc .ov{font-size:9px;}
+    #bar .players{padding:0 5px;}
+    #bar .players .prow .nm{font-size:10px;}
+    #bar .players .prow .rb{font-size:11px;}
+    #bar .players .prow .rb small{font-size:9px;}
+    #bar .csub{left:160px;right:48px;gap:6px;font-size:8px;padding:0 3px;}
+  }
+
 </style>
 </head>
 <body>
@@ -677,7 +728,16 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     }
     var rr = (parseFloat(ov)>0 ? ((parseFloat(bi.total_run||0)/parseFloat(ov)).toFixed(2)) : "0.00");
     var timeline = ballsHtml(d.recent_over).replace(/<div class="balls">/,'').replace(/<\/div>$/,'');
-    var target = (ms.target!=null ? 'TARGET '+esc(ms.target) : (ms.required_run!=null ? 'NEED '+esc(ms.required_run) : 'LIVE'));
+    var target;
+    if (p.cur >= 2) {
+      target = (ms.target!=null ? 'TARGET '+esc(ms.target)
+        : (ms.required_run!=null ? 'NEED '+esc(ms.required_run) : 'TARGET —'));
+    } else {
+      var maxOvers = parseFloat(d.overs_per_innings || d.total_overs || d.max_overs || 20);
+      if (!isFinite(maxOvers) || maxOvers <= 0) maxOvers = 20;
+      var projected = Math.round((parseFloat(rr) || 0) * maxOvers);
+      target = 'PROJECTED SCORE '+projected;
+    }
     sub.innerHTML = '<span>'+target+'</span><span>RUN-RATE '+rr+'</span><span>TIMELINE</span>' +
       (timeline ? '<span class="ticker-balls">'+timeline+'</span>' : '');
     bar.classList.add("show");
