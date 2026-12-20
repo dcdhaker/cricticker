@@ -1265,6 +1265,39 @@
     #bar>#bowl .prow.bowler-stack .rb{font-size:clamp(8px,1.35vw,10px)!important;}
     #bar .ticker-balls .ball{min-width:13px!important;height:16px!important;font-size:8px!important;}
   }
+
+  /* V22: make every scorecard/table surface opaque and clearly separated. */
+  #scorecard .sc-card{
+    background:#f7f8fb !important; opacity:1 !important;
+    -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
+  }
+  #scorecard .sc-inn, #scorecard .sc-sec, #scorecard .sc-worm{
+    background:#f7f8fb !important; opacity:1 !important;
+  }
+  #scorecard .sc-th{background:#e3e8f0 !important;color:#263247 !important;padding:7px 6px !important;}
+  #scorecard .sc-tr{background:#fff !important;color:#151b26 !important;padding:6px !important;border-bottom:1px solid #d5dbe5 !important;}
+  #scorecard .sc-tr:nth-of-type(even){background:#edf1f6 !important;}
+  #scorecard .sc-xtr{background:#e4eaf2 !important;color:#182233 !important;padding:7px 8px !important;margin-top:3px !important;}
+  #scorecard .sc-ytb{background:#e9eef5 !important;color:#38465a !important;padding:6px 8px !important;}
+  #scorecard .break-chase-grid, #scorecard .break-extra-grid, #scorecard .break-performers-grid{
+    background:#171c27 !important; opacity:1 !important;
+  }
+  #scorecard .break-chase-grid>div, #scorecard .break-extra-grid>div, #scorecard .break-performer{
+    background:#252d3b !important; opacity:1 !important;
+  }
+  body.theme-dark #scorecard .sc-card, body.theme-dark #scorecard .sc-inn,
+  body.theme-dark #scorecard .sc-sec, body.theme-dark #scorecard .sc-worm{
+    background:#171116 !important;color:#f8edf0 !important;
+  }
+  body.theme-dark #scorecard .sc-th{background:#32121e !important;color:#ffb0bf !important;}
+  body.theme-dark #scorecard .sc-tr{background:#21151b !important;color:#fff !important;border-bottom:1px solid #50303b !important;}
+  body.theme-dark #scorecard .sc-tr:nth-of-type(even){background:#291a21 !important;}
+  body.theme-dark #scorecard .sc-xtr, body.theme-dark #scorecard .sc-ytb{background:#321923 !important;color:#f7dce3 !important;}
+  body.innings-break #scorecard .sc-card{background:#171116 !important;}
+  /* Chase target/requirements stay readable in both palettes. */
+  #bar .csub.chase .ticker-stat{font-weight:900 !important;white-space:nowrap !important;}
+  #bar .csub.chase .ticker-stat:first-child{color:#ffd34d !important;}
+  body.theme-dark #bar .csub.chase .ticker-stat:first-child{color:#ff647d !important;}
 </style>
 </head>
 <body>
@@ -1353,6 +1386,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
   // wicket / end-of-over auto-scorecard state
   var seenInn=null, baseWkt=0, baseOver=0, cardUntil=0;
   var tickerRotationIndex=0, tickerRotationAt=Date.now();
+  var chaseRefreshBucket=-1, chaseSnapshot=null;
   function abbr(name, short){
     if (short && short.trim()) return short.trim().toUpperCase();
     var w = (name||"").trim().split(/\s+/);
@@ -1605,6 +1639,31 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     stats.push('BOUNDARIES '+boundaries);
     target=stats[tickerRotationIndex%stats.length];
     var secondary=p.cur>=2 && ms.rrr ? 'REQUIRED RR '+esc(ms.rrr) : 'OVERS '+esc(ov);
+    if(p.cur>=2){
+      var firstInn=(p.bowT&&p.bowT.innings&&p.bowT.innings[0])||{};
+      var chaseTarget=numVal(ms,['target','target_run','innings_target']);
+      if(chaseTarget===null) chaseTarget=(numVal(firstInn,['total_run','runs','score'])||0)+1;
+      var currentRuns=parseInt(bi.total_run||0,10)||0;
+      var oversLimit=parseFloat(d.overs_per_innings||d.total_overs||d.max_overs||20);
+      if(!isFinite(oversLimit)||oversLimit<=0)oversLimit=20;
+      var ovParts=String(ov).split('.'), legalBalls=(parseInt(ovParts[0],10)||0)*6+Math.min(6,parseInt(ovParts[1]||0,10)||0);
+      var totalBalls=Math.round(oversLimit*6), ballBucket=Math.floor(legalBalls/3);
+      if(chaseRefreshBucket!==ballBucket || !chaseSnapshot){
+        var needRuns=numVal(ms,['required_run','runs_required']);
+        if(needRuns===null) needRuns=Math.max(0,chaseTarget-currentRuns);
+        var ballsLeft=numVal(ms,['required_ball','balls_remaining','remaining_balls']);
+        if(ballsLeft===null) ballsLeft=Math.max(0,totalBalls-legalBalls);
+        var requiredRate=numVal(ms,['rrr','required_run_rate']);
+        if(requiredRate===null) requiredRate=ballsLeft>0?(needRuns*6/ballsLeft):0;
+        chaseSnapshot={target:chaseTarget,need:needRuns,balls:ballsLeft,rrr:(typeof ms.rrr==='number'||(ms.rrr&&String(ms.rrr).trim()))?String(ms.rrr):requiredRate.toFixed(2)};
+        chaseRefreshBucket=ballBucket;
+      }
+      target='TARGET '+chaseSnapshot.target;
+      secondary='NEED '+chaseSnapshot.need+' IN '+chaseSnapshot.balls+' BALLS  •  RRR '+esc(chaseSnapshot.rrr);
+      sub.classList.add('chase');
+    } else {
+      chaseRefreshBucket=-1; chaseSnapshot=null;
+    }
     sub.innerHTML = '<span class="ticker-stat">'+target+'</span><span class="ticker-stat">'+secondary+'</span>' +
       '<span class="ticker-timeline"><b>TIMELINE</b><span class="ticker-balls">'+(timeline || '<i class="no-balls">Waiting for ball data</i>')+'</span></span>';
     bar.classList.add("show");
