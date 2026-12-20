@@ -1204,6 +1204,35 @@
   body.theme-dark #scorecard .break-performer{background:#241018}
   @media(max-width:700px){.break-extra-grid{grid-template-columns:repeat(2,1fr)}.break-performers-grid{gap:10px;padding:18px 12px}.break-performer{padding:16px 8px}}
 
+
+  /* V18: full-screen innings-break stadium presentation and guaranteed 10s table holds. */
+  body.innings-break #bar{display:none !important;}
+  body.innings-break #broadcastFX{display:none !important;}
+  body.innings-break #scorecard{
+    z-index:1000 !important; padding:3vh 3vw !important; padding-bottom:3vh !important;
+    background-image:linear-gradient(180deg,rgba(4,5,12,.48),rgba(5,5,10,.72)),url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIwIDEwODAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0ic2t5IiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiMwOTA5MTAiLz48c3RvcCBvZmZzZXQ9Ii41OCIgc3RvcC1jb2xvcj0iIzFhMTAxOSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA4MGIxMiIvPjwvbGluZWFyR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJmaWVsZCI+PHN0b3Agc3RvcC1jb2xvcj0iIzM0NzA0NCIvPjxzdG9wIG9mZnNldD0iLjcyIiBzdG9wLWNvbG9yPSIjMTYzYzJjIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDcxYTE4Ii8+PC9yYWRpYWxHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9InN0YW5kIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiM0YTI2MzIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMDEyMWQiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMTkyMCIgaGVpZ2h0PSIxMDgwIiBmaWxsPSJ1cmwoI3NreSkiLz48cGF0aCBkPSJNMCAzMDAgUTk2MCA3MCAxOTIwIDMwMCBMMTkyMCA3MzAgUTk2MCA1MDAgMCA3MzBaIiBmaWxsPSJ1cmwoI3N0YW5kKSIvPjxwYXRoIGQ9Ik0wIDM4NSBROTYwIDE2MCAxOTIwIDM4NSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTk0YjVjIiBzdHJva2Utd2lkdGg9IjE0IiBvcGFjaXR5PSIuNDUiLz48cGF0aCBkPSJNMCA0ODAgUTk2MCAyNjAgMTkyMCA0ODAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2UxYTZhNiIgc3Ryb2tlLXdpZHRoPSI1IiBvcGFjaXR5PSIuMjIiLz48ZyBmaWxsPSIjZjRkOWIwIiBvcGFjaXR5PSIuODUiPjxjaXJjbGUgY3g9IjYwIiBjeT0iMzIwIiByPSIyIi8+PGNpcmNsZSBjeD0iNjAiIGN5PSIzOTAiIHI9IjIiLz48Y2lyY2xlIGN4PSI2MCIgY3k9IjQ2MCIgcj0iMiIvPjxjaXJjbGUgY3g9IjE1NSIgY3k9IjMyMCIgcj0iMiIvPjxjaXJjbGUgY3g9IjE1NSIgY3k9IjM5MCIgcj0iMiIvPjxjaXJjbGUgY3g9IjE1NSIgY3k9IjQ2MCIgcj0iMiIvPjxjaXJjbGUgY3g9IjI1MCIgY3k9IjMyMCIgcj0iMiIvPjxjaXJjbGUgY3g9IjI1MCIgY3k9IjM5MCIgcj0iMiIvPjxjaXJjbGUgY3g9IjI1MCIgY3k9IjQ2MCIgcj0iMiIvPjxjaXJjbGUgY3g9IjM0NSIgY3k9IjMyMCIgcj0iMiIvPjxjaXJjbGUgY3g9IjM0NSIgY3k9IjM5MCIgcj0iMiIvPjxjaXJjbGUgY3g9IjM0NSIgY3k9IjQ2MCIgcj0iMiIvPjxjaXJjbGUgY3g9IjQ0MCIgY3k9IjMyMCIgcj0iMiIvPjxjaXJjbGUgY3g9IjQ0MCIgY3k9IjM5MCIgcj0iMiIvPjxjaXJjbGUgY3g9IjQ0MCIgY3k9IjQ2MCIgcj0iMiIvPjxjaXJjbGUgY3g9IjUzNSIgY3k9IjMyMCIgcj0iMiIvPjxjaXJjbGUgY3g9IjUzNSIgY3k9IjM5MCIgcj0iMiIvPjxjaXJjbGUgY3g9IjUzNSIgY3k9IjQ2MCIgcj0iMiIvPjxjaXJjbGUgY3g9IjYzMCIgY3k9IjMyMCIgcj0iMiIvPjxjaXJjbGUgY3g9IjYzMCIgY3k9IjM5MCIgcj0iMiIvPjxjaXJjbGUgY3g9IjYzMCIgY3k9IjQ2MCIgcj0iMiIvPjxjaXJjbGUgY3g9IjcyNSIgY3k9IjMyMCIgcj0iMiIvPjxjaXJjbGUgY3g9IjcyNSIgY3k9IjM5MCIgcj0iMiIvPjxjaXJjbGUgY3g9IjcyNSIgY3k9IjQ2MCIgcj0iMiIvPjxjaXJjbGUgY3g9IjgyMCIgY3k9IjMyMCIgcj0iMiIvPjxjaXJjbGUgY3g9IjgyMCIgY3k9IjM5MCIgcj0iMiIvPjxjaXJjbGUgY3g9IjgyMCIgY3k9IjQ2MCIgcj0iMiIvPjxjaXJjbGUgY3g9IjkxNSIgY3k9IjMyMCIgcj0iMiIvPjxjaXJjbGUgY3g9IjkxNSIgY3k9IjM5MCIgcj0iMiIvPjxjaXJjbGUgY3g9IjkxNSIgY3k9IjQ2MCIgcj0iMiIvPjxjaXJjbGUgY3g9IjEwMTAiIGN5PSIzMjAiIHI9IjIiLz48Y2lyY2xlIGN4PSIxMDEwIiBjeT0iMzkwIiByPSIyIi8+PGNpcmNsZSBjeD0iMTAxMCIgY3k9IjQ2MCIgcj0iMiIvPjxjaXJjbGUgY3g9IjExMDUiIGN5PSIzMjAiIHI9IjIiLz48Y2lyY2xlIGN4PSIxMTA1IiBjeT0iMzkwIiByPSIyIi8+PGNpcmNsZSBjeD0iMTEwNSIgY3k9IjQ2MCIgcj0iMiIvPjxjaXJjbGUgY3g9IjEyMDAiIGN5PSIzMjAiIHI9IjIiLz48Y2lyY2xlIGN4PSIxMjAwIiBjeT0iMzkwIiByPSIyIi8+PGNpcmNsZSBjeD0iMTIwMCIgY3k9IjQ2MCIgcj0iMiIvPjxjaXJjbGUgY3g9IjEyOTUiIGN5PSIzMjAiIHI9IjIiLz48Y2lyY2xlIGN4PSIxMjk1IiBjeT0iMzkwIiByPSIyIi8+PGNpcmNsZSBjeD0iMTI5NSIgY3k9IjQ2MCIgcj0iMiIvPjxjaXJjbGUgY3g9IjEzOTAiIGN5PSIzMjAiIHI9IjIiLz48Y2lyY2xlIGN4PSIxMzkwIiBjeT0iMzkwIiByPSIyIi8+PGNpcmNsZSBjeD0iMTM5MCIgY3k9IjQ2MCIgcj0iMiIvPjxjaXJjbGUgY3g9IjE0ODUiIGN5PSIzMjAiIHI9IjIiLz48Y2lyY2xlIGN4PSIxNDg1IiBjeT0iMzkwIiByPSIyIi8+PGNpcmNsZSBjeD0iMTQ4NSIgY3k9IjQ2MCIgcj0iMiIvPjxjaXJjbGUgY3g9IjE1ODAiIGN5PSIzMjAiIHI9IjIiLz48Y2lyY2xlIGN4PSIxNTgwIiBjeT0iMzkwIiByPSIyIi8+PGNpcmNsZSBjeD0iMTU4MCIgY3k9IjQ2MCIgcj0iMiIvPjxjaXJjbGUgY3g9IjE2NzUiIGN5PSIzMjAiIHI9IjIiLz48Y2lyY2xlIGN4PSIxNjc1IiBjeT0iMzkwIiByPSIyIi8+PGNpcmNsZSBjeD0iMTY3NSIgY3k9IjQ2MCIgcj0iMiIvPjxjaXJjbGUgY3g9IjE3NzAiIGN5PSIzMjAiIHI9IjIiLz48Y2lyY2xlIGN4PSIxNzcwIiBjeT0iMzkwIiByPSIyIi8+PGNpcmNsZSBjeD0iMTc3MCIgY3k9IjQ2MCIgcj0iMiIvPjxjaXJjbGUgY3g9IjE4NjUiIGN5PSIzMjAiIHI9IjIiLz48Y2lyY2xlIGN4PSIxODY1IiBjeT0iMzkwIiByPSIyIi8+PGNpcmNsZSBjeD0iMTg2NSIgY3k9IjQ2MCIgcj0iMiIvPjwvZz48cGF0aCBkPSJNMCA2NTAgUTk2MCA0NzAgMTkyMCA2NTAgTDE5MjAgMTA4MCBMMCAxMDgwWiIgZmlsbD0idXJsKCNmaWVsZCkiLz48ZWxsaXBzZSBjeD0iOTYwIiBjeT0iOTIwIiByeD0iNjkwIiByeT0iMzAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNiOWQxYTIiIHN0cm9rZS13aWR0aD0iNyIgb3BhY2l0eT0iLjQiLz48ZWxsaXBzZSBjeD0iOTYwIiBjeT0iOTIwIiByeD0iMjMwIiByeT0iOTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M4ZDhhZSIgc3Ryb2tlLXdpZHRoPSI1IiBvcGFjaXR5PSIuNSIvPjxyZWN0IHg9IjkyMCIgeT0iNzcwIiB3aWR0aD0iODAiIGhlaWdodD0iMjYwIiByeD0iNCIgZmlsbD0iI2M1YjE4YiIgb3BhY2l0eT0iLjg1Ii8+PGcgZmlsbD0iI2ZmZjRkYyI+PGNpcmNsZSBjeD0iNzAiIGN5PSI5NSIgcj0iMTMiLz48Y2lyY2xlIGN4PSI3MCIgY3k9Ijk1IiByPSI5Ii8+PGNpcmNsZSBjeD0iNzAiIGN5PSI5NSIgcj0iNSIvPjxjaXJjbGUgY3g9IjcwIiBjeT0iMTI1IiByPSIxMyIvPjxjaXJjbGUgY3g9IjcwIiBjeT0iMTI1IiByPSI5Ii8+PGNpcmNsZSBjeD0iNzAiIGN5PSIxMjUiIHI9IjUiLz48Y2lyY2xlIGN4PSI3MCIgY3k9IjE1NSIgcj0iMTMiLz48Y2lyY2xlIGN4PSI3MCIgY3k9IjE1NSIgcj0iOSIvPjxjaXJjbGUgY3g9IjcwIiBjeT0iMTU1IiByPSI1Ii8+PGNpcmNsZSBjeD0iMTMwIiBjeT0iOTUiIHI9IjEzIi8+PGNpcmNsZSBjeD0iMTMwIiBjeT0iOTUiIHI9IjkiLz48Y2lyY2xlIGN4PSIxMzAiIGN5PSI5NSIgcj0iNSIvPjxjaXJjbGUgY3g9IjEzMCIgY3k9IjEyNSIgcj0iMTMiLz48Y2lyY2xlIGN4PSIxMzAiIGN5PSIxMjUiIHI9IjkiLz48Y2lyY2xlIGN4PSIxMzAiIGN5PSIxMjUiIHI9IjUiLz48Y2lyY2xlIGN4PSIxMzAiIGN5PSIxNTUiIHI9IjEzIi8+PGNpcmNsZSBjeD0iMTMwIiBjeT0iMTU1IiByPSI5Ii8+PGNpcmNsZSBjeD0iMTMwIiBjeT0iMTU1IiByPSI1Ii8+PGNpcmNsZSBjeD0iMTc5MCIgY3k9Ijk1IiByPSIxMyIvPjxjaXJjbGUgY3g9IjE3OTAiIGN5PSI5NSIgcj0iOSIvPjxjaXJjbGUgY3g9IjE3OTAiIGN5PSI5NSIgcj0iNSIvPjxjaXJjbGUgY3g9IjE3OTAiIGN5PSIxMjUiIHI9IjEzIi8+PGNpcmNsZSBjeD0iMTc5MCIgY3k9IjEyNSIgcj0iOSIvPjxjaXJjbGUgY3g9IjE3OTAiIGN5PSIxMjUiIHI9IjUiLz48Y2lyY2xlIGN4PSIxNzkwIiBjeT0iMTU1IiByPSIxMyIvPjxjaXJjbGUgY3g9IjE3OTAiIGN5PSIxNTUiIHI9IjkiLz48Y2lyY2xlIGN4PSIxNzkwIiBjeT0iMTU1IiByPSI1Ii8+PGNpcmNsZSBjeD0iMTg1MCIgY3k9Ijk1IiByPSIxMyIvPjxjaXJjbGUgY3g9IjE4NTAiIGN5PSI5NSIgcj0iOSIvPjxjaXJjbGUgY3g9IjE4NTAiIGN5PSI5NSIgcj0iNSIvPjxjaXJjbGUgY3g9IjE4NTAiIGN5PSIxMjUiIHI9IjEzIi8+PGNpcmNsZSBjeD0iMTg1MCIgY3k9IjEyNSIgcj0iOSIvPjxjaXJjbGUgY3g9IjE4NTAiIGN5PSIxMjUiIHI9IjUiLz48Y2lyY2xlIGN4PSIxODUwIiBjeT0iMTU1IiByPSIxMyIvPjxjaXJjbGUgY3g9IjE4NTAiIGN5PSIxNTUiIHI9IjkiLz48Y2lyY2xlIGN4PSIxODUwIiBjeT0iMTU1IiByPSI1Ii8+PC9nPjxnIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI1IiBvcGFjaXR5PSIuMjgiPjxwYXRoIGQ9Ik04MCAxODAgTDQ4MCA1MzAiLz48cGF0aCBkPSJNMTg0MCAxODAgTDE0NDAgNTMwIi8+PC9nPjwvc3ZnPg==");
+    background-size:cover; background-position:center; background-repeat:no-repeat;
+  }
+  body.innings-break #scorecard.splash{padding:3vh 3vw !important; align-items:center !important;}
+  body.innings-break #scorecard .sc-card{
+    width:min(1180px,94vw) !important; max-height:92vh; overflow:auto;
+    background:rgba(12,10,16,.91) !important; border:1px solid rgba(255,255,255,.2);
+    box-shadow:0 18px 70px rgba(0,0,0,.72) !important;
+  }
+  body.innings-break #scorecard .sc-head{background:linear-gradient(90deg,#650d25,#170b12) !important;}
+  body.innings-break #scorecard .sc-inn,
+  body.innings-break #scorecard .sc-tr,
+  body.innings-break #scorecard .sc-xtr{color:#fff !important;}
+  body.innings-break #scorecard .sc-th{color:#ff9aaa !important;}
+  body.innings-break #scorecard .break-chase-grid,
+  body.innings-break #scorecard .break-extra-grid,
+  body.innings-break #scorecard .break-performers-grid{background:rgba(20,13,19,.96) !important;}
+  body.innings-break #scorecard .break-chase-grid b,
+  body.innings-break #scorecard .break-extra-grid b,
+  body.innings-break #scorecard .break-performer>b{color:#fff !important;}
+  body.innings-break #scorecard .break-performer{background:#28131d !important;}
+  body.innings-break #scorecard .break-footer{background:#7d1631 !important;color:#fff !important;}
+
 </style>
 </head>
 <body>
@@ -1822,7 +1851,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
   }
   function showBreakPhase(d){
     if (!breakFull) return;
-    var duration=10000;
+    var duration=10000; // each table remains visible for a full ten seconds
     if (breakPhase===0 || breakPhase===2 || breakPhase===4) breakTeamCard(breakFull, breakData||d);
     else if (breakPhase===1 || breakPhase===3 || breakPhase===5) breakChaseCard(breakFull, breakData||d);
     else if (breakPhase===6){ breakInfoCard(breakFull, breakData||d); duration=8000; }
@@ -1834,7 +1863,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
   function updateInningsBreak(d){
     var cur=parseInt(d.current_inning||1,10)||1;
     if (cur>=2){
-      breakMode=false; breakFull=null; breakData=null;
+      breakMode=false; document.body.classList.remove("innings-break"); breakFull=null; breakData=null;
       if (breakTimer){clearTimeout(breakTimer);breakTimer=null;}
       if (fxTimer){clearTimeout(fxTimer);fxTimer=null;}
       $("broadcastFX").classList.remove("show");
@@ -1842,7 +1871,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       return;
     }
     if (inningsFinished(d) && !breakMode){
-      breakMode=true; breakPhase=0; breakData=d;
+      breakMode=true; document.body.classList.add("innings-break"); breakPhase=0; breakData=d;
       // Replace the old "THE CHASE BEGINS" splash with two useful broadcast cards.
       $("broadcastFX").classList.remove("show");
       getJson("sc/"+encodeURIComponent(matchId)).then(function(full){
@@ -2038,7 +2067,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
         if (isEnded(d)) { enterScorecard(d); return; }
         updateInningsBreak(d);
         if (!breakMode) detectBoundary(d);
-        var reason = autoCard ? detectTriggers(d) : null;
+        var reason = (!breakMode && autoCard) ? detectTriggers(d) : null;
         if (reason) {
           if (/^End of over/.test(reason)) {
             // Two-second pause before the over graphic enters.
@@ -2052,8 +2081,10 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
             triggerCard(reason, d);
           }
         }
-        render(d);                              // live bar stays visible throughout
-        if (Date.now() >= cardUntil){ clearPhases(); $("scorecard").classList.remove("show", "splash"); }
+        if (!breakMode) {
+          render(d);
+          if (Date.now() >= cardUntil){ clearPhases(); $("scorecard").classList.remove("show", "splash"); }
+        }
       })
       .catch(function(e){ showMsg(String(e)); });
   }
