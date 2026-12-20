@@ -1199,22 +1199,9 @@
     #bar > #bowl{left:4px !important;flex-basis:19% !important;width:19% !important;max-width:19% !important;min-width:112px !important;}
   }
 
-  /* Classic innings-break: balance the first-innings details card; avoid a large white panel. */
-  body:not(.theme-dark):not(.theme-broadcast) #scorecard .sc-card.break-team-details{
-    background:#dce2eb !important;
-  }
-  body:not(.theme-dark):not(.theme-broadcast) #scorecard .sc-card.break-team-details .sc-sec{
-    background:#dce2eb !important;
-  }
-  body:not(.theme-dark):not(.theme-broadcast) #scorecard .sc-card.break-team-details .sc-th{
-    background:#cbd4e1; border-bottom-color:#aeb9c9;
-  }
-  body:not(.theme-dark):not(.theme-broadcast) #scorecard .sc-card.break-team-details .sc-tr{
-    background:rgba(255,255,255,.16); border-bottom-color:rgba(35,48,67,.14);
-  }
-  body:not(.theme-dark):not(.theme-broadcast) #scorecard .sc-card.break-team-details .sc-xtr{
-    border-top:1px solid rgba(35,48,67,.16); padding-top:7px;
-  }
+  /* Classic innings-break: soften the bright white first-innings details card. */
+  body:not(.theme-dark):not(.theme-broadcast) #scorecard .sc-card.break-team-details{background:rgba(218,225,235,.96);}
+  body:not(.theme-dark):not(.theme-broadcast) #scorecard .sc-card.break-team-details .sc-sec{background:rgba(218,225,235,.96);}
   .break-extra-title{text-align:center;padding:20px 12px 6px;color:#a20e2b;font-size:clamp(20px,3vw,34px);font-weight:1000;letter-spacing:1.5px}
   .break-extra-score{text-align:center;padding:12px 18px 24px;color:#202638;font-size:clamp(19px,2.5vw,28px);font-weight:800}
   .break-extra-score strong{display:block;font-size:clamp(46px,7vw,76px);line-height:1.1;color:#a20e2b}
