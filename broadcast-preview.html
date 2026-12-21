@@ -4331,13 +4331,16 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     cardUntil=Date.now()+5000;
     openingPairTimer=setTimeout(function(){openingPairTimer=null;hideScorecardAnimated();},5000);
   }
-  var breakLoading=false, latestInn=1;
+  var breakLoading=false, latestInn=null;
   function updateInningsBreak(d){
     var cur=parseInt(d.current_inning||1,10)||1;
+    var previousInn=latestInn;
     latestInn=cur;
     if (cur<2){ openingPairShown=false; clearOpeningPairShown(); if(openingPairTimer){clearTimeout(openingPairTimer);openingPairTimer=null;} }
     if (cur>=2){
-      showOpeningPair(d);
+      // Show opening batters only on a live 1st-to-2nd innings transition.
+      // If the page is opened after the 2nd innings has already begun, do not replay it.
+      if (previousInn!==null && previousInn<2) showOpeningPair(d);
       breakMode=false; document.body.classList.remove("innings-break"); breakFull=null; breakData=null;
       if (breakTimer){clearTimeout(breakTimer);breakTimer=null;}
       if (fxTimer){clearTimeout(fxTimer);fxTimer=null;}
