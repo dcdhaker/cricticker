@@ -3260,6 +3260,33 @@
     }
   }
 
+
+  /* Broadcast final alignment: only lower batter name lifted; score centered below team name. */
+  body.theme-broadcast #bar>.players#bat .prow .nm{
+    transform:none!important;
+  }
+  body.theme-broadcast #bar>.players#bat .prow:nth-child(2) .nm{
+    transform:translateY(-2px)!important;
+  }
+  body.theme-broadcast #bar>.players#bat .prow .strike{
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    transform:none!important;line-height:1!important;
+  }
+  body.theme-broadcast #bar .pill .broadcast-scorebox{
+    justify-content:center!important;align-items:center!important;
+    gap:3px!important;padding:3px 8px!important;
+  }
+  body.theme-broadcast #bar .pill .broadcast-teamline{
+    order:0!important;flex:0 0 auto!important;
+    width:100%!important;text-align:center!important;
+    line-height:1.05!important;margin:0!important;
+  }
+  body.theme-broadcast #bar .pill .broadcast-scoreline{
+    order:1!important;flex:0 0 auto!important;
+    justify-content:center!important;align-items:center!important;
+    width:100%!important;line-height:1!important;margin:0!important;
+  }
+
 </style>
 </head>
 <body>
