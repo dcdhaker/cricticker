@@ -2833,6 +2833,55 @@
     body.theme-broadcast #bar .broadcast-timeline .ball{min-width:12px!important;height:14px!important;font-size:8px!important;}
   }
 
+
+  /* Keep the three lower-strip elements visually centered as one group.
+     When the center panel gets narrow, anchor the metrics left and give
+     the remaining width to the ball sequence. */
+  body.theme-broadcast #bar>.center{
+    container-type:inline-size!important;
+    container-name:broadcast-center!important;
+  }
+  body.theme-broadcast #bar>.center>.csub{
+    justify-content:center!important;
+    gap:clamp(5px,.65vw,10px)!important;
+  }
+  body.theme-broadcast #bar .broadcast-stats{
+    flex:0 0 auto!important;
+    justify-content:center!important;
+  }
+  body.theme-broadcast #bar .broadcast-timeline{
+    flex:0 1 auto!important;
+    min-width:0!important;
+    max-width:100%!important;
+    overflow:hidden!important;
+  }
+  body.theme-broadcast #bar .broadcast-timeline .ticker-balls{
+    min-width:0!important;
+    max-width:100%!important;
+    overflow:hidden!important;
+  }
+  @container broadcast-center (max-width:420px){
+    body.theme-broadcast #bar>.center>.csub{
+      justify-content:flex-start!important;
+      gap:5px!important;
+    }
+    body.theme-broadcast #bar .broadcast-stats{
+      justify-content:flex-start!important;
+      flex:0 0 auto!important;
+    }
+    body.theme-broadcast #bar .broadcast-timeline{
+      flex:1 1 0!important;
+      justify-content:flex-start!important;
+    }
+  }
+  @container broadcast-center (max-width:270px){
+    body.theme-broadcast #bar .broadcast-stats{gap:2px!important;font-size:8px!important;}
+    body.theme-broadcast #bar .broadcast-divider{height:10px!important;}
+    body.theme-broadcast #bar .broadcast-timeline .ball{
+      min-width:13px!important;height:15px!important;font-size:8px!important;padding:0 2px!important;
+    }
+  }
+
 </style>
 </head>
 <body>
