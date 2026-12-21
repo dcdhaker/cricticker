@@ -3424,25 +3424,18 @@
 
 
 
-  /* Broadcast score header: keep the batting team label visible beside the score. */
+  /* Broadcast score header correction: lower the score panel, lift its text,
+     and place the team label immediately before the score with a 15px gap. */
   body.theme-broadcast #bar .pill .broadcast-scorebox{
     transform:translateY(0)!important;
-    display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
-    align-items:center!important;justify-content:center!important;gap:0!important;
-    min-width:0!important;overflow:hidden!important;
   }
   body.theme-broadcast #bar .pill .broadcast-teamline{
     position:relative!important;top:-7px!important;
-    display:block!important;visibility:visible!important;opacity:1!important;
-    color:#ffd45a!important;text-align:right!important;
-    flex:0 1 auto!important;width:auto!important;min-width:0!important;
-    max-width:38%!important;overflow:hidden!important;text-overflow:ellipsis!important;
-    white-space:nowrap!important;margin:0!important;
+    margin-right:0!important;
   }
   body.theme-broadcast #bar .pill .broadcast-scoreline{
     position:relative!important;top:-7px!important;
-    display:flex!important;flex:0 0 auto!important;width:auto!important;min-width:0!important;
-    margin-left:15px!important;white-space:nowrap!important;
+    margin-left:15px!important;
   }
 
 </style>
