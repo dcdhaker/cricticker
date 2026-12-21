@@ -2882,6 +2882,43 @@
     }
   }
 
+
+  /* Broadcast live stats: compact sequence with flexible room for the ball timeline. */
+  body.theme-broadcast #bar .broadcast-stats{
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    flex:0 1 auto!important;min-width:0!important;max-width:100%!important;
+    gap:clamp(3px,.35vw,7px)!important;white-space:nowrap!important;overflow:hidden!important;
+  }
+  body.theme-broadcast #bar .broadcast-metric{
+    display:inline-flex!important;align-items:center!important;gap:3px!important;
+    flex:0 0 auto!important;white-space:nowrap!important;
+    font-size:clamp(7px,.55vw,10px)!important;letter-spacing:0!important;
+  }
+  body.theme-broadcast #bar .broadcast-metric b{
+    font-size:1.05em!important;font-weight:900!important;
+  }
+  body.theme-broadcast #bar .broadcast-divider{
+    margin:0!important;flex:0 0 1px!important;height:12px!important;
+  }
+  body.theme-broadcast #bar .broadcast-timeline{
+    flex:1 1 0!important;min-width:0!important;max-width:100%!important;
+    overflow:hidden!important;margin-left:3px!important;
+  }
+  body.theme-broadcast #bar .broadcast-timeline .ticker-balls{
+    min-width:0!important;max-width:100%!important;overflow:hidden!important;
+  }
+  @container broadcast-center (max-width:420px){
+    body.theme-broadcast #bar>.center>.csub{justify-content:flex-start!important;gap:3px!important;padding-left:3px!important;padding-right:3px!important;}
+    body.theme-broadcast #bar .broadcast-stats{justify-content:flex-start!important;gap:2px!important;}
+    body.theme-broadcast #bar .broadcast-metric{font-size:7px!important;gap:2px!important;}
+    body.theme-broadcast #bar .broadcast-divider{height:10px!important;}
+  }
+  @container broadcast-center (max-width:300px){
+    body.theme-broadcast #bar .broadcast-stats{gap:1px!important;}
+    body.theme-broadcast #bar .broadcast-metric{font-size:6px!important;gap:1px!important;}
+    body.theme-broadcast #bar .broadcast-timeline .ball{min-width:11px!important;height:13px!important;font-size:7px!important;padding:0 1px!important;}
+  }
+
 </style>
 </head>
 <body>
@@ -3311,7 +3348,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
         var rrr=ballsLeft>0?(needRuns*6/ballsLeft):0;
         if(ms.rrr!=null && ms.rrr!=="") rrr=parseFloat(ms.rrr)||rrr;
         info.push('<span class="broadcast-metric target">TARGET <b>'+chaseTarget+'</b></span>');
-        info.push('<span class="broadcast-metric">NEED <b>'+needRuns+'</b> IN <b>'+ballsLeft+'</b> BALLS</span>');
+        info.push('<span class="broadcast-metric">NEED <b>'+needRuns+' / '+ballsLeft+'</b></span>');
         info.push('<span class="broadcast-metric">RRR <b>'+rrr.toFixed(2)+'</b></span>');
         info.push('<span class="broadcast-metric">CRR <b>'+rr+'</b></span>');
         sub.classList.add('chase');
@@ -3320,6 +3357,31 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
         info.push('<span class="broadcast-metric">CRR <b>'+rr+'</b></span>');
         info.push('<span class="broadcast-metric">PROJECTED <b>'+projected+'</b></span>');
       }
+
+      // Most recent completed over: if the current over is in progress,
+      // use the segment immediately before it; at an over boundary use the last segment.
+      var overParts=String(d.recent_over||'').split('|').map(function(x){return x.trim();}).filter(Boolean);
+      var ballsInCurrentOver=oversToBalls(ov)%6;
+      var completedOverTokens=[];
+      if(overParts.length){
+        var completedSegment=(ballsInCurrentOver>0 && overParts.length>1)?overParts[overParts.length-2]:overParts[overParts.length-1];
+        if(completedSegment && (completedOvers>0 || ballsInCurrentOver>0)) completedOverTokens=completedSegment.split(/\\s+/).filter(Boolean);
+      }
+      var lastOverRuns=completedOverTokens.reduce(function(sum,t){
+        var u=String(t).toUpperCase(), m=u.match(/^(\\d+)/);
+        if(m) return sum+(parseInt(m[1],10)||0);
+        if(u==='WD'||u==='NB'||u==='WIDE'||u==='NOBALL') return sum+1;
+        return sum;
+      },0);
+      info.push('<span class="broadcast-metric">LAST OVER <b>'+(completedOverTokens.length?lastOverRuns:'—')+'</b></span>');
+      info.push('<span class="broadcast-metric">PARTNERSHIP <b>'+partnership+' - '+balls+'</b></span>');
+
+      // Innings boundary totals are the sum of fours and sixes for every batter.
+      var boundaryRows=batList.length?batList:activePair;
+      var totalFours=boundaryRows.reduce(function(n,x){return n+(numVal(x,['4s','fours','four'])||0);},0);
+      var totalSixes=boundaryRows.reduce(function(n,x){return n+(numVal(x,['6s','sixes','six'])||0);},0);
+      info.push('<span class="broadcast-metric">BOUNDARIES <b>4 - '+totalFours+' &nbsp;|&nbsp; 6 - '+totalSixes+'</b></span>');
+
       var overTimeline=timeline || '<span class="ball dot">·</span>';
       sub.innerHTML='<span class="broadcast-stats">'+info.join('<span class="broadcast-divider"></span>')+
         '</span><span class="broadcast-timeline"><span class="ticker-balls">'+overTimeline+'</span></span>';
