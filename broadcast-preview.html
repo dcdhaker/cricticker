@@ -2921,6 +2921,26 @@
 
 
 
+  /* Broadcast rotating stat pairs: keep two entries evenly spaced and aligned. */
+  body.theme-broadcast #bar .broadcast-stats{
+    display:inline-flex!important;align-items:center!important;justify-content:space-evenly!important;
+    flex:0 1 46%!important;min-width:0!important;max-width:46%!important;
+    gap:clamp(8px,1.1vw,18px)!important;white-space:nowrap!important;overflow:hidden!important;
+  }
+  body.theme-broadcast #bar .broadcast-metric{
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    gap:4px!important;flex:1 1 0!important;min-width:0!important;white-space:nowrap!important;
+    font-size:clamp(8px,.66vw,11px)!important;letter-spacing:0!important;
+  }
+  body.theme-broadcast #bar .broadcast-metric b{font-size:1.05em!important;font-weight:900!important;}
+  body.theme-broadcast #bar .broadcast-divider{display:none!important;}
+  body.theme-broadcast #bar .broadcast-timeline{flex:1 1 0!important;min-width:0!important;max-width:54%!important;}
+  @container broadcast-center (max-width:420px){
+    body.theme-broadcast #bar .broadcast-stats{flex-basis:48%!important;max-width:48%!important;gap:4px!important;}
+    body.theme-broadcast #bar .broadcast-metric{font-size:7px!important;gap:2px!important;}
+    body.theme-broadcast #bar .broadcast-timeline{max-width:52%!important;}
+  }
+
   /* Broadcast timeline: pin the newest ball to the right edge.
      As each new ball arrives, the existing balls move left naturally. */
   body.theme-broadcast #bar .broadcast-timeline{
@@ -3289,7 +3309,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     if(balls===null) balls=0;
     if (Date.now()-tickerRotationAt >= 10000){
       var steps=Math.floor((Date.now()-tickerRotationAt)/10000);
-      tickerRotationIndex=(tickerRotationIndex+steps)%4;
+      tickerRotationIndex=(tickerRotationIndex+steps)%(p.cur>=2?2:3);
       tickerRotationAt+=steps*10000;
     }
     // Build meaningful, non-duplicated live metrics. The last-over figure is
@@ -3353,6 +3373,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       if(!isFinite(maxOvers)||maxOvers<=0)maxOvers=20;
       var projected=Math.round((parseFloat(rr)||0)*maxOvers);
       var info=[];
+      var pairIndex=tickerRotationIndex%(p.cur>=2?2:3);
       if(p.cur>=2){
         var firstInn=(p.bowT&&p.bowT.innings&&p.bowT.innings[0])||{};
         var chaseTarget=numVal(ms,['target','target_run','innings_target']);
@@ -3364,40 +3385,42 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
         if(ballsLeft===null) ballsLeft=Math.max(0,totalBalls-legalBalls);
         var rrr=ballsLeft>0?(needRuns*6/ballsLeft):0;
         if(ms.rrr!=null && ms.rrr!=="") rrr=parseFloat(ms.rrr)||rrr;
-        info.push('<span class="broadcast-metric target">TARGET <b>'+chaseTarget+'</b></span>');
-        info.push('<span class="broadcast-metric">NEED <b>'+needRuns+' / '+ballsLeft+'</b></span>');
-        info.push('<span class="broadcast-metric">RRR <b>'+rrr.toFixed(2)+'</b></span>');
-        info.push('<span class="broadcast-metric">CRR <b>'+rr+'</b></span>');
+        var chasePairs=[
+          ['<span class="broadcast-metric target">TARGET <b>'+chaseTarget+'</b></span>',
+           '<span class="broadcast-metric">NEED <b>'+needRuns+' / '+ballsLeft+'</b></span>'],
+          ['<span class="broadcast-metric">RRR <b>'+rrr.toFixed(2)+'</b></span>',
+           '<span class="broadcast-metric">CRR <b>'+rr+'</b></span>']
+        ];
+        info=chasePairs[pairIndex];
         sub.classList.add('chase');
       } else {
         chaseRefreshBucket=-1; chaseSnapshot=null;
-        info.push('<span class="broadcast-metric">CRR <b>'+rr+'</b></span>');
-        info.push('<span class="broadcast-metric">PROJECTED <b>'+projected+'</b></span>');
+        var overParts=String(d.recent_over||'').split('|').map(function(x){return x.trim();}).filter(Boolean);
+        var ballsInCurrentOver=oversToBalls(ov)%6;
+        var completedOverTokens=[];
+        if(overParts.length){
+          var completedSegment=(ballsInCurrentOver>0 && overParts.length>1)?overParts[overParts.length-2]:overParts[overParts.length-1];
+          if(completedSegment && (completedOvers>0 || ballsInCurrentOver>0)) completedOverTokens=completedSegment.split(/\s+/).filter(Boolean);
+        }
+        var lastOverRuns=completedOverTokens.reduce(function(sum,t){
+          var u=String(t).toUpperCase(), m=u.match(/^(\d+)/);
+          if(m) return sum+(parseInt(m[1],10)||0);
+          if(u==='WD'||u==='NB'||u==='WIDE'||u==='NOBALL') return sum+1;
+          return sum;
+        },0);
+        var boundaryRows=batList.length?batList:activePair;
+        var totalFours=boundaryRows.reduce(function(n,x){return n+(numVal(x,['4s','fours','four'])||0);},0);
+        var totalSixes=boundaryRows.reduce(function(n,x){return n+(numVal(x,['6s','sixes','six'])||0);},0);
+        var firstPairs=[
+          ['<span class="broadcast-metric">CRR <b>'+rr+'</b></span>',
+           '<span class="broadcast-metric">PROJECTED <b>'+projected+'</b></span>'],
+          ['<span class="broadcast-metric">LAST OVER <b>'+(completedOverTokens.length?lastOverRuns:'—')+'</b></span>',
+           '<span class="broadcast-metric">PARTNERSHIP <b>'+partnership+' - '+balls+'</b></span>'],
+          ['<span class="broadcast-metric">4s <b>'+totalFours+'</b></span>',
+           '<span class="broadcast-metric">6s <b>'+totalSixes+'</b></span>']
+        ];
+        info=firstPairs[pairIndex];
       }
-
-      // Most recent completed over: if the current over is in progress,
-      // use the segment immediately before it; at an over boundary use the last segment.
-      var overParts=String(d.recent_over||'').split('|').map(function(x){return x.trim();}).filter(Boolean);
-      var ballsInCurrentOver=oversToBalls(ov)%6;
-      var completedOverTokens=[];
-      if(overParts.length){
-        var completedSegment=(ballsInCurrentOver>0 && overParts.length>1)?overParts[overParts.length-2]:overParts[overParts.length-1];
-        if(completedSegment && (completedOvers>0 || ballsInCurrentOver>0)) completedOverTokens=completedSegment.split(/\\s+/).filter(Boolean);
-      }
-      var lastOverRuns=completedOverTokens.reduce(function(sum,t){
-        var u=String(t).toUpperCase(), m=u.match(/^(\\d+)/);
-        if(m) return sum+(parseInt(m[1],10)||0);
-        if(u==='WD'||u==='NB'||u==='WIDE'||u==='NOBALL') return sum+1;
-        return sum;
-      },0);
-      info.push('<span class="broadcast-metric">LAST OVER <b>'+(completedOverTokens.length?lastOverRuns:'—')+'</b></span>');
-      info.push('<span class="broadcast-metric">PARTNERSHIP <b>'+partnership+' - '+balls+'</b></span>');
-
-      // Innings boundary totals are the sum of fours and sixes for every batter.
-      var boundaryRows=batList.length?batList:activePair;
-      var totalFours=boundaryRows.reduce(function(n,x){return n+(numVal(x,['4s','fours','four'])||0);},0);
-      var totalSixes=boundaryRows.reduce(function(n,x){return n+(numVal(x,['6s','sixes','six'])||0);},0);
-      info.push('<span class="broadcast-metric">BOUNDARIES <b>4 - '+totalFours+' &nbsp;|&nbsp; 6 - '+totalSixes+'</b></span>');
 
       var overTimeline=timeline || '<span class="ball dot">·</span>';
       sub.innerHTML='<span class="broadcast-stats">'+info.join('<span class="broadcast-divider"></span>')+
