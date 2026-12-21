@@ -3782,6 +3782,13 @@
   body.theme-broadcast #bar>#bat .prow .nm{
     padding-left:0!important;margin:0!important;
   }
+  /* Broadcast innings-break refinements */
+  body.theme-broadcast.innings-break #bar{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;}
+  body.theme-broadcast.innings-break #scorecard .sc-card{max-height:none!important;overflow:visible!important;width:min(1180px,92vw)!important;}
+  body.theme-broadcast.innings-break #scorecard{
+    background-image:linear-gradient(180deg,rgba(3,8,18,.52),rgba(2,6,14,.78)),url("https://commons.wikimedia.org/wiki/Special:FilePath/Barsapara_Cricket_Stadium_match_under_floodlights.jpg?width=1920")!important;
+    background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important;background-attachment:fixed!important;background-color:#050b15!important;
+  }
 </style>
 </head>
 <body>
@@ -4649,7 +4656,10 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     var firstTeam=first?first.team:null;
     var chaseTeam=firstTeam ? (full.team_a===firstTeam?full.team_b:full.team_a) : null;
     var firstInn=first?first.e.inn:{};
-    var target=ms.target!=null?ms.target:((parseInt(firstInn.total_run||0,10)||0)+1);
+    // Ignore feed placeholders such as "-" and derive the target from innings one.
+    var feedTarget=numVal(ms,["target","target_run","innings_target"]);
+    var firstRuns=parseInt(firstInn.total_run||0,10)||0;
+    var target=(feedTarget!==null && feedTarget>0)?feedTarget:(firstRuns+1);
     var score=(firstInn.total_run||0)+"/"+(firstInn.total_wicket||0);
     var teamName=chaseTeam&&chaseTeam.name?chaseTeam.name:"Chasing team";
     var defName=firstTeam&&firstTeam.name?firstTeam.name:"Defending team";
