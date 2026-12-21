@@ -3049,6 +3049,44 @@
     body.theme-broadcast #bar .broadcast-timeline .ball{min-width:11px!important;height:13px!important;font-size:7px!important;padding:0 1px!important;}
   }
 
+  /* Broadcast polish: lift batter rows, keep figures beside names,
+     make chase metrics horizontal, and remove the timeline's hairline. */
+  body.theme-broadcast #bar>#bat .prow{
+    position:relative!important;top:-2px!important;
+    gap:4px!important;align-items:center!important;
+  }
+  body.theme-broadcast #bar>#bat .prow .nm{
+    flex:1 1 auto!important;min-width:0!important;
+    line-height:1.05!important;transform:translateY(-1px)!important;
+  }
+  body.theme-broadcast #bar>#bat .prow .rb{
+    flex:0 0 auto!important;margin-left:2px!important;
+    line-height:1.05!important;white-space:nowrap!important;
+  }
+  body.theme-broadcast #bar .broadcast-timeline{
+    border-left:0!important;padding-left:2px!important;
+  }
+  body.theme-broadcast #bar .broadcast-metric.chase-primary{
+    display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+    align-items:center!important;justify-content:center!important;
+    gap:3px!important;min-width:0!important;width:100%!important;
+    white-space:nowrap!important;overflow:hidden!important;
+    font-size:clamp(6px,.62vw,9px)!important;line-height:1!important;
+  }
+  body.theme-broadcast #bar .broadcast-metric.chase-primary b{
+    display:inline!important;flex:0 1 auto!important;min-width:0!important;
+    max-width:100%!important;white-space:nowrap!important;
+    font-size:1em!important;line-height:1!important;
+  }
+  @media(max-width:700px){
+    body.theme-broadcast #bar>#bat .prow{gap:3px!important;top:-2px!important;}
+    body.theme-broadcast #bar>#bat .prow .nm{font-size:clamp(9px,1.55vw,12px)!important;}
+    body.theme-broadcast #bar>#bat .prow .rb{font-size:9px!important;margin-left:1px!important;}
+    body.theme-broadcast #bar .broadcast-metric.chase-primary{
+      font-size:6px!important;gap:2px!important;letter-spacing:-.1px!important;
+    }
+  }
+
   /* Broadcast timeline: pin the newest ball to the right edge.
      As each new ball arrives, the existing balls move left naturally. */
   body.theme-broadcast #bar .broadcast-timeline{
@@ -3481,8 +3519,8 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
         var rrr=ballsLeft>0?(needRuns*6/ballsLeft):0;
         if(ms.rrr!=null && ms.rrr!=="") rrr=parseFloat(ms.rrr)||rrr;
         var chasePairs=[
-          ['<span class="broadcast-metric target">TARGET <b>'+chaseTarget+'</b></span>',
-           '<span class="broadcast-metric">NEED <b>'+needRuns+' / '+ballsLeft+'</b></span>'],
+          ['<span class="broadcast-metric chase-primary target">TARGET <b>'+chaseTarget+' RUNS</b></span>',
+           '<span class="broadcast-metric chase-primary need">NEED <b>'+needRuns+' RUNS IN '+ballsLeft+' BALLS</b></span>'],
           ['<span class="broadcast-metric chase-rate">REQUIRED RUN RATE <b>'+rrr.toFixed(2)+'</b></span>',
            '<span class="broadcast-metric chase-rate">CURRENT RUN RATE <b>'+rr+'</b></span>']
         ];
