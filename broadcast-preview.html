@@ -3390,6 +3390,37 @@
   }
 
 
+  /* Broadcast-only alignment adjustments requested: batter rows, score header, bowler. */
+  body.theme-broadcast #bar>.players#bat .prow{
+    transform:translateY(-5px)!important;
+    display:flex!important;align-items:center!important;gap:0!important;
+  }
+  body.theme-broadcast #bar>.players#bat .prow .nm{
+    flex:1 1 0!important;min-width:0!important;
+    transform:none!important;
+  }
+  body.theme-broadcast #bar>.players#bat .prow .rb{
+    flex:0 0 44px!important;width:44px!important;
+    margin-left:50px!important;margin-right:0!important;
+    text-align:left!important;
+  }
+  body.theme-broadcast #bar .pill .broadcast-scorebox{
+    transform:translateY(-20px)!important;
+    justify-content:flex-start!important;
+  }
+  body.theme-broadcast #bar .pill .broadcast-teamline{
+    text-align:left!important;
+  }
+  body.theme-broadcast #bar>#bowl{
+    transform:translateY(-14px)!important;
+  }
+  @media(max-width:700px){
+    body.theme-broadcast #bar>.players#bat .prow .rb{
+      flex-basis:36px!important;width:36px!important;margin-left:50px!important;
+    }
+  }
+
+
 
 </style>
 </head>
