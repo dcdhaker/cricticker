@@ -3558,16 +3558,16 @@
     box-shadow:0 0 9px #ff334f99,inset 0 0 0 1px #ffffff40!important;
   }
   body.theme-broadcast #scorecard.show{
-    animation:tvCardIn .95s cubic-bezier(.18,.78,.22,1) both!important;
+    animation:tvCardIn 1.9s cubic-bezier(.18,.78,.22,1) both!important;
   }
   body.theme-broadcast #scorecard.hide{
-    animation:tvCardOut .72s cubic-bezier(.4,0,.8,.2) both!important;
+    animation:tvCardOut 1.44s cubic-bezier(.4,0,.8,.2) both!important;
   }
   body.theme-broadcast #scorecard.show .sc-head .t,
   body.theme-broadcast #scorecard.show .sc-head .r,
   body.theme-broadcast #scorecard.show .opening-pair-title,
   body.theme-broadcast #scorecard.show .pf-kicker{
-    animation-duration:.68s!important;
+    animation-duration:1.36s!important;
   }
   body.theme-broadcast #scorecard.show .sc-card > :not(.sc-head),
   body.theme-broadcast #scorecard.show .opening-player,
@@ -3577,17 +3577,17 @@
   body.theme-broadcast #scorecard.show .pf-detail,
   body.theme-broadcast #scorecard.show .pf-score,
   body.theme-broadcast #scorecard.show .profile-stats{
-    animation-duration:.82s!important;
+    animation-duration:1.64s!important;
   }
 
 
   /* Broadcast wicket profiles: stronger player-card reveal and a longer readable hold. */
   body.theme-broadcast #scorecard.show .player-feature{
-    animation:broadcastPlayerCardIn .9s cubic-bezier(.16,.82,.24,1) both;
+    animation:broadcastPlayerCardIn 1.8s cubic-bezier(.16,.82,.24,1) both;
     transform-origin:50% 60%;
   }
   body.theme-broadcast #scorecard.show .player-feature:before{
-    animation-duration:1.65s!important;
+    animation-duration:3.3s!important;
   }
   @keyframes broadcastPlayerCardIn{
     0%{opacity:0;transform:translate3d(0,30px,0) scale(.94);filter:blur(8px)}
@@ -4301,7 +4301,6 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     else if(matchEndPhase===2){matchEndPerformers(matchEndFull);}
     else {matchEndStats(matchEndFull);}
     var delay=[8000,10000,8000,8000][matchEndPhase];
-    if(theme==="broadcast") delay*=2;
     matchEndPhase=(matchEndPhase+1)%4;
     if(matchEndTimer)clearTimeout(matchEndTimer);
     matchEndTimer=setTimeout(showMatchEndPhase,delay);
@@ -4647,11 +4646,10 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
   function showBreakPhase(d){
     if (!breakFull) return;
     var duration=15000; // each break table remains visible for fifteen seconds
-    if(theme==="broadcast") duration*=2;
     if (breakPhase===0 || breakPhase===2 || breakPhase===4) breakTeamCard(breakFull, breakData||d);
     else if (breakPhase===1 || breakPhase===3 || breakPhase===5) breakChaseCard(breakFull, breakData||d);
-    else if (breakPhase===6){ breakInfoCard(breakFull, breakData||d); duration=13000; if(theme==="broadcast") duration*=2; }
-    else { breakPerformersCard(breakFull); duration=13000; if(theme==="broadcast") duration*=2; }
+    else if (breakPhase===6){ breakInfoCard(breakFull, breakData||d); duration=13000; }
+    else { breakPerformersCard(breakFull); duration=13000; }
     breakPhase=(breakPhase+1)%8;
     if (breakTimer) clearTimeout(breakTimer);
     breakTimer=setTimeout(function(){ if (breakMode) showBreakPhase(breakData||d); },duration);
@@ -4685,8 +4683,8 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       +'</div><div class="opening-pair-foot">'+esc(teamName)+' • SECOND INNINGS</div></div>';
     el.classList.remove("hide"); el.classList.add("show","splash");
     replayCardEntrance(el);
-    cardUntil=Date.now()+10000;
-    openingPairTimer=setTimeout(function(){openingPairTimer=null;hideScorecardAnimated();},10000);
+    cardUntil=Date.now()+5000;
+    openingPairTimer=setTimeout(function(){openingPairTimer=null;hideScorecardAnimated();},5000);
   }
   var breakLoading=false, latestInn=null;
   function updateInningsBreak(d){
@@ -4796,8 +4794,8 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
   }
   // Classic and Dark: each wicket profile (dismissed + incoming) gets
   // its own independent five-second display window.
-  var wicketProfileDuration = theme==="broadcast" ? 15200 : 5000;
-  var scorecardAnimationMs = theme==="broadcast" ? 720 : 560;
+  var wicketProfileDuration = theme==="broadcast" ? 7600 : 5000;
+  var scorecardAnimationMs = theme==="broadcast" ? 1440 : 560;
   function showWicketProfile(full,d,banner,phase,selectedPlayer){
     var el=$("scorecard");
     if (wicketProfileHideTimer){ clearTimeout(wicketProfileHideTimer); wicketProfileHideTimer=null; }
@@ -4935,7 +4933,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       }
       // Preserve Broadcast's existing end-of-over card behavior.
       if(theme==="broadcast"){
-        cardUntil=start+18000;
+        cardUntil=start+9000;
         at(0,function(){renderFullCard(full,reason,cur);});
         return;
       }
