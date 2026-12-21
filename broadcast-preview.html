@@ -1544,6 +1544,15 @@
     padding:0 5px!important;border:1px solid rgba(255,255,255,.2)!important;
     border-radius:50%!important;font-size:11px!important;font-weight:900!important;
   }
+  /* Lock the visual sequence to the reference: logo, batters, score, bowler, logo. */
+  body.theme-broadcast #bar>#logoL{order:1!important;flex:0 0 7%!important;width:7%!important;max-width:7%!important;}
+  body.theme-broadcast #bar>#bat{order:2!important;flex:0 0 25%!important;width:25%!important;max-width:25%!important;}
+  body.theme-broadcast #bar>.center{order:3!important;flex:1 1 36%!important;min-width:0!important;}
+  body.theme-broadcast #bar>#bowl{order:4!important;flex:0 0 25%!important;width:25%!important;max-width:25%!important;}
+  body.theme-broadcast #bar>#logoR{order:5!important;flex:0 0 7%!important;width:7%!important;max-width:7%!important;}
+  body.theme-broadcast #bar>#bowl .prow{overflow:visible!important;}
+  body.theme-broadcast #bar>#bowl .prow .nm{font-size:clamp(14px,.9vw,18px)!important;}
+  body.theme-broadcast #bar>#bowl .prow .rb{font-size:clamp(15px,1vw,19px)!important;}
   body.theme-broadcast #bar>.logo{
     box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;
     width:auto!important;min-width:0!important;max-width:none!important;height:94px!important;
@@ -3105,8 +3114,10 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     if(!isFinite(maxOversForSide)||maxOversForSide<=0)maxOversForSide=20;
     $("bowl").innerHTML = bowlRow(bw) + (theme==="broadcast" ? bowlRow((d.bowlers||{}).nsb) : "");
     if (theme==="broadcast") {
-      var targetValue = p.cur>=2 && chaseSnapshot ? chaseSnapshot.target :
-        numVal(ms,['target','target_run','innings_target']);
+      // A target is meaningful only while chasing (second innings).
+      var targetValue = p.cur>=2
+        ? (chaseSnapshot ? chaseSnapshot.target : numVal(ms,['target','target_run','innings_target']))
+        : null;
       var lastSix = String(d.recent_over||"").split("|").join(" ").trim().split(/\\s+/).filter(Boolean).slice(-6);
       var lastSixHtml = lastSix.map(function(t){
         var u=t.toUpperCase(), cls="ball";
@@ -3116,7 +3127,9 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
         else if(u==="0") cls+=" dot";
         return '<span class="'+cls+'">'+esc(t)+'</span>';
       }).join("");
-      sub.innerHTML = '<span class="ticker-stat broadcast-target">TARGET '+(targetValue==null?'—':esc(targetValue))+'</span>' +
+      sub.innerHTML = (p.cur>=2 && targetValue!=null
+        ? '<span class="ticker-stat broadcast-target">TARGET '+esc(targetValue)+'</span>'
+        : '') +
         '<span class="broadcast-last-label">LAST 6 BALLS</span>' +
         '<span class="ticker-timeline"><span class="ticker-balls">'+(lastSixHtml||'<i class="no-balls">—</i>')+'</span></span>';
     } else {
