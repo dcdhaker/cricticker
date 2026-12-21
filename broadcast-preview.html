@@ -3087,25 +3087,9 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
         else if(u==="0") cls+=" dot";
         return '<span class="'+cls+'">'+esc(t)+'</span>';
       }).join("");
-      if (p.cur===1) {
-        sub.innerHTML =
-          '<span class="ticker-stat">CRR '+rr+'</span>' +
-          '<span class="ticker-stat">PARTNERSHIP '+partnership+' ('+balls+'B)</span>' +
-          '<span class="broadcast-last-label">LAST 6</span>' +
-          '<span class="ticker-timeline"><span class="ticker-balls">'+(lastSixHtml||'<i class="no-balls">—</i>')+'</span></span>';
-      } else {
-        var needText=chaseSnapshot ? chaseSnapshot.need : Math.max(0,(parseInt(targetValue,10)||0)-(parseInt(bi.total_run||0,10)||0));
-        var ballsText=chaseSnapshot ? chaseSnapshot.balls : Math.max(0,Math.floor(maxOversForSide*6)-oversToBalls(ov));
-        var rrrText=chaseSnapshot ? chaseSnapshot.rrr : (ballsText>0?(needText*6/ballsText).toFixed(2):'0.00');
-        sub.classList.add('chase');
-        sub.innerHTML =
-          '<span class="ticker-stat broadcast-target">TARGET '+(targetValue==null?'—':esc(targetValue))+'</span>' +
-          '<span class="ticker-stat">NEED '+needText+' RUNS</span>' +
-          '<span class="ticker-stat">'+ballsText+' BALLS</span>' +
-          '<span class="ticker-stat">RRR '+esc(rrrText)+'</span>' +
-          '<span class="broadcast-last-label">LAST 6</span>' +
-          '<span class="ticker-timeline"><span class="ticker-balls">'+(lastSixHtml||'<i class="no-balls">—</i>')+'</span></span>';
-      }
+      sub.innerHTML = '<span class="ticker-stat broadcast-target">TARGET '+(targetValue==null?'—':esc(targetValue))+'</span>' +
+        '<span class="broadcast-last-label">LAST 6 BALLS</span>' +
+        '<span class="ticker-timeline"><span class="ticker-balls">'+(lastSixHtml||'<i class="no-balls">—</i>')+'</span></span>';
     } else {
       sub.innerHTML = '<span class="ticker-stat">'+target+'</span><span class="ticker-stat chase-requirements">' +
         (sub.classList.contains('chase') ? '<span class="need-line">'+secondary+'</span><span class="rrr-line">RRR '+esc(chaseSnapshot.rrr)+'</span>' : secondary) + '</span>' +
@@ -3798,24 +3782,10 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
         });
         return;
       }
-      // Broadcast tables follow match milestones, not every poll:
-      // over recap each over; full batting/bowling card every 3 overs;
-      // worm line every 5 overs. Same schedule in both innings.
+      // Preserve Broadcast's existing end-of-over card behavior.
       if(theme==="broadcast"){
-        var bcOver=overAtTrigger;
-        var bcSummaryMs=7000, bcMilestoneMs=7000, bcNext=bcSummaryMs;
-        var bcShowBatBowl=(bcOver>0 && bcOver%3===0);
-        var bcShowWorm=(bcOver>0 && bcOver%5===0 && !!cm && wormSeries(full,cm).length>0);
-        var bcTotal=bcSummaryMs+(bcShowBatBowl?bcMilestoneMs:0)+(bcShowWorm?bcMilestoneMs:0);
-        cardUntil=start+bcTotal;
-        at(0,function(){renderOverSummary(d,reason,cur);});
-        if(bcShowBatBowl){
-          at(bcNext,function(){renderFullCard(full,reason,cur);});
-          bcNext+=bcMilestoneMs;
-        }
-        if(bcShowWorm){
-          at(bcNext,function(){renderWorm(full,cm,reason);});
-        }
+        cardUntil=start+7000;
+        at(0,function(){renderFullCard(full,reason,cur);});
         return;
       }
       // Classic/Dark rotation: short over recap every over, full batting +
