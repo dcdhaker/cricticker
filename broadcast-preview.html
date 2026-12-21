@@ -2808,6 +2808,10 @@
   body.theme-broadcast #bar .broadcast-metric{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;}
   body.theme-broadcast #bar .broadcast-metric b{color:#f5c94b;font-weight:950;}
   body.theme-broadcast #bar .broadcast-metric.target b{color:#ffe18a;font-size:1.12em;}
+  /* Keep the full chase rate labels and values on one horizontal line. */
+  body.theme-broadcast #bar .broadcast-metric.chase-rate{flex-direction:row!important;flex-wrap:nowrap!important;justify-content:center!important;gap:3px!important;white-space:nowrap!important;font-size:clamp(6px,.68vw,10px)!important;}
+  body.theme-broadcast #bar .broadcast-metric.chase-rate b{display:inline!important;flex:0 0 auto!important;max-width:none!important;white-space:nowrap!important;}
+  @media(max-width:700px){body.theme-broadcast #bar .broadcast-metric.chase-rate{font-size:5.5px!important;gap:2px!important;letter-spacing:-.15px!important;}}
   body.theme-broadcast #bar .broadcast-divider{height:15px;width:1px;flex:0 0 1px;background:#52677d;}
   body.theme-broadcast #bar .broadcast-timeline{display:inline-flex;align-items:center;gap:7px;min-width:0;white-space:nowrap;}
   body.theme-broadcast #bar .broadcast-timeline>b{font-size:.86em;color:#9fb2c7;letter-spacing:.5px;}
@@ -3479,8 +3483,8 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
         var chasePairs=[
           ['<span class="broadcast-metric target">TARGET <b>'+chaseTarget+'</b></span>',
            '<span class="broadcast-metric">NEED <b>'+needRuns+' / '+ballsLeft+'</b></span>'],
-          ['<span class="broadcast-metric">RRR <b>'+rrr.toFixed(2)+'</b></span>',
-           '<span class="broadcast-metric">CRR <b>'+rr+'</b></span>']
+          ['<span class="broadcast-metric chase-rate">REQUIRED RUN RATE <b>'+rrr.toFixed(2)+'</b></span>',
+           '<span class="broadcast-metric chase-rate">CURRENT RUN RATE <b>'+rr+'</b></span>']
         ];
         info=chasePairs[pairIndex];
         sub.classList.add('chase');
