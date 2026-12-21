@@ -2712,6 +2712,17 @@
     body.theme-broadcast #bar .csub{font-size:8px!important;gap:4px!important;padding:0 3px!important;}
     body.theme-broadcast #bar .ticker-balls .ball{min-width:14px!important;height:16px!important;font-size:8px!important;padding:0 2px!important;}
   }
+
+  /* FINAL BROADCAST POSITION OVERRIDE — keep after every legacy rule */
+  body.theme-broadcast #bar{display:flex!important;flex-direction:row!important;align-items:stretch!important;}
+  body.theme-broadcast #bar>#logoL{order:1!important;flex:0 0 7%!important;width:7%!important;max-width:7%!important;}
+  body.theme-broadcast #bar>#bat{order:2!important;flex:0 0 25%!important;width:25%!important;max-width:25%!important;}
+  body.theme-broadcast #bar>.center{order:3!important;flex:1 1 36%!important;width:36%!important;max-width:36%!important;min-width:0!important;}
+  body.theme-broadcast #bar>#bowl{order:4!important;flex:0 0 25%!important;width:25%!important;max-width:25%!important;min-width:0!important;overflow:visible!important;padding-left:18px!important;padding-right:24px!important;}
+  body.theme-broadcast #bar>#logoR{order:5!important;flex:0 0 7%!important;width:7%!important;max-width:7%!important;}
+  body.theme-broadcast #bar>#bowl .prow{width:100%!important;overflow:visible!important;gap:12px!important;}
+  body.theme-broadcast #bar>#bowl .prow .nm{overflow:visible!important;text-overflow:clip!important;white-space:nowrap!important;flex:1 1 auto!important;}
+  body.theme-broadcast #bar>#bowl .prow .rb{flex:0 0 auto!important;white-space:nowrap!important;}
 </style>
 </head>
 <body>
