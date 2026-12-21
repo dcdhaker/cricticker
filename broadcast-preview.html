@@ -1469,8 +1469,10 @@
    @media(prefers-reduced-motion:reduce){body.theme-broadcast #bar,body.theme-broadcast #scorecard.show{transition:none!important;animation:none!important;}}
 
 
-  /* Broadcast palette only — layout inherits the Classic structure. */
+  /* OPTION 4 — cyan / black stadium broadcast lower-third.
+     This final isolated block is authoritative for Broadcast only. */
   body.theme-broadcast{
+    --barH:94px;
     --name:#f4faff;--sub:#a8c7db;--strike:#27dcff;
     --bar-bg:#050d18;--bar-shadow:0 -10px 34px rgba(0,0,0,.72);
     --sc-bg:#071522;--sc-text:#fff;--sc-ov:#a8c7db;
@@ -1482,6 +1484,175 @@
     --ball-six:#633fe0;--ball-wkt:#e32948;--ball-dot:#8ba4b8;
     --logo-bd:#24d8ff;--scorebg:#050d18;
   }
+  body.theme-broadcast #bar{
+    box-sizing:border-box!important;position:fixed!important;
+    left:0!important;right:0!important;bottom:0!important;
+    width:100%!important;height:94px!important;min-height:94px!important;max-height:94px!important;
+    display:grid!important;
+    grid-template-columns:78px 150px minmax(180px,1.35fr) minmax(165px,1fr) 78px!important;
+    grid-template-rows:60px 34px!important;grid-auto-flow:row!important;
+    gap:0!important;padding:0!important;margin:0!important;overflow:hidden!important;
+    border:0!important;border-radius:0!important;
+    color:#f4faff!important;
+    background-image:linear-gradient(180deg,rgba(4,13,25,.58),rgba(2,8,17,.72)),url("https://i.ibb.co/Jjpd7RcB/1797697400604.png")!important;
+    background-size:cover!important;background-position:center 54%!important;background-repeat:no-repeat!important;
+    box-shadow:0 -9px 30px rgba(0,0,0,.72),inset 0 3px 0 #19d8ff!important;
+    backdrop-filter:none!important;
+  }
+  body.theme-broadcast #bar:before{
+    content:"";position:absolute;left:0;top:0;width:3px;height:100%;
+    background:#20dcff;box-shadow:0 0 14px #20dcff;z-index:8;
+  }
+  body.theme-broadcast #bar>#logoL{grid-column:1!important;grid-row:1/3!important;}
+  body.theme-broadcast #bar>.center{grid-column:2!important;grid-row:1!important;}
+  body.theme-broadcast #bar>#bat{grid-column:3!important;grid-row:1!important;}
+  body.theme-broadcast #bar>#bowl{grid-column:4!important;grid-row:1!important;}
+  body.theme-broadcast #bar>#logoR{grid-column:5!important;grid-row:1/3!important;}
+  body.theme-broadcast #bar>.csub{
+    grid-column:2/5!important;grid-row:2!important;position:relative!important;
+    inset:auto!important;width:auto!important;height:34px!important;min-height:34px!important;max-height:34px!important;
+    box-sizing:border-box!important;margin:0!important;padding:0 12px!important;
+    display:grid!important;grid-template-columns:minmax(90px,.8fr) minmax(105px,.9fr) minmax(0,1.5fr)!important;
+    align-items:center!important;justify-content:stretch!important;gap:10px!important;
+    overflow:hidden!important;white-space:nowrap!important;
+    color:#effaff!important;background:linear-gradient(90deg,#071827,#0a2135 55%,#061321)!important;
+    border-top:1px solid rgba(35,220,255,.72)!important;
+    box-shadow:inset 0 1px 10px rgba(20,190,255,.12)!important;
+    font-size:clamp(9px,.78vw,12px)!important;letter-spacing:.35px!important;
+  }
+  body.theme-broadcast #bar>.csub.chase{
+    background:linear-gradient(90deg,#082b42,#0b1e32 60%,#071522)!important;
+    color:#70eaff!important;
+  }
+  body.theme-broadcast #bar>.csub>*{
+    display:flex!important;align-items:center!important;min-width:0!important;max-width:100%!important;
+    overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;
+  }
+  body.theme-broadcast #bar .ticker-stat{
+    height:24px!important;padding:0 9px!important;
+    border-left:2px solid #22d9ff!important;
+    background:linear-gradient(90deg,rgba(17,111,151,.24),rgba(17,111,151,0))!important;
+    font-weight:900!important;font-size:clamp(8px,.72vw,11px)!important;
+  }
+  body.theme-broadcast #bar .ticker-timeline{gap:8px!important;justify-content:flex-end!important;}
+  body.theme-broadcast #bar .ticker-timeline>b{
+    color:#54e5ff!important;font-size:9px!important;letter-spacing:1px!important;
+  }
+  body.theme-broadcast #bar .ticker-balls{display:flex!important;gap:5px!important;min-width:0!important;overflow:hidden!important;}
+  body.theme-broadcast #bar .ticker-balls .ball{
+    flex:0 0 auto!important;min-width:20px!important;width:auto!important;height:21px!important;
+    padding:0 5px!important;border:1px solid rgba(255,255,255,.2)!important;
+    border-radius:50%!important;font-size:11px!important;font-weight:900!important;
+  }
+  body.theme-broadcast #bar>.logo{
+    box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;
+    width:auto!important;min-width:0!important;max-width:none!important;height:94px!important;
+    min-height:94px!important;max-height:94px!important;flex:none!important;
+    padding:0!important;clip-path:none!important;
+    background:linear-gradient(145deg,#102a40,#06111e)!important;
+    border:0!important;border-top:3px solid #21dcff!important;
+  }
+  body.theme-broadcast #bar>#logoL{border-right:1px solid rgba(53,211,255,.35)!important;}
+  body.theme-broadcast #bar>#logoR{border-left:1px solid rgba(53,211,255,.35)!important;}
+  body.theme-broadcast #bar>.logo img,
+  body.theme-broadcast #bar>.logo .ini{
+    width:48px!important;height:48px!important;max-width:calc(100% - 8px)!important;
+    object-fit:contain!important;border:1px solid #35dcff!important;
+    box-shadow:0 0 14px rgba(31,207,255,.28)!important;
+  }
+  body.theme-broadcast #bar>.center{
+    box-sizing:border-box!important;display:flex!important;flex-direction:column!important;
+    align-items:stretch!important;justify-content:center!important;gap:0!important;
+    width:auto!important;min-width:0!important;height:60px!important;min-height:60px!important;max-height:60px!important;
+    margin:0!important;padding:3px 8px!important;overflow:hidden!important;
+    background:linear-gradient(145deg,#0c263b,#050e19)!important;
+    border:0!important;border-right:1px solid rgba(51,214,255,.4)!important;
+    box-shadow:inset 0 0 18px rgba(0,177,255,.08)!important;transform:none!important;
+  }
+  body.theme-broadcast #bar>.center .ctop{
+    display:block!important;min-width:0!important;overflow:hidden!important;
+    color:#72e8ff!important;font-size:9px!important;font-weight:900!important;
+    line-height:1.1!important;text-overflow:ellipsis!important;white-space:nowrap!important;
+  }
+  body.theme-broadcast #bar>.center .pill{
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    width:100%!important;min-width:0!important;height:auto!important;min-height:0!important;
+    background:transparent!important;border:0!important;box-shadow:none!important;
+  }
+  body.theme-broadcast #bar>.center .pill .sc{
+    display:flex!important;align-items:baseline!important;justify-content:center!important;
+    min-width:0!important;padding:0!important;gap:6px!important;background:transparent!important;
+  }
+  body.theme-broadcast #bar>.center .pill .sc .score{
+    color:#fff!important;font-size:clamp(19px,2vw,27px)!important;font-weight:1000!important;
+    letter-spacing:-.8px!important;white-space:nowrap!important;text-shadow:0 0 12px rgba(33,210,255,.2)!important;
+  }
+  body.theme-broadcast #bar>.center .pill .sc .ov{
+    color:#9fc4d8!important;font-size:11px!important;font-weight:800!important;white-space:nowrap!important;
+  }
+  body.theme-broadcast #bar>.players{
+    box-sizing:border-box!important;position:relative!important;inset:auto!important;
+    display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:center!important;
+    width:auto!important;min-width:0!important;max-width:none!important;flex:none!important;
+    height:60px!important;min-height:60px!important;max-height:60px!important;
+    margin:0!important;padding:0 12px!important;gap:2px!important;overflow:hidden!important;
+    background:linear-gradient(180deg,#0b1b2b,#06111e)!important;
+    border:0!important;border-right:1px solid rgba(72,177,215,.2)!important;
+  }
+  body.theme-broadcast #bar>.players .prow{
+    display:flex!important;align-items:center!important;justify-content:space-between!important;
+    width:100%!important;min-width:0!important;max-width:100%!important;gap:7px!important;
+    line-height:1.05!important;
+  }
+  body.theme-broadcast #bar>.players .prow .nm{
+    min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;
+    color:#f4faff!important;font-size:clamp(10px,1vw,14px)!important;font-weight:850!important;
+  }
+  body.theme-broadcast #bar>.players .prow .rb{
+    flex:0 0 auto!important;color:#fff!important;font-size:clamp(11px,1.05vw,15px)!important;font-weight:950!important;
+  }
+  body.theme-broadcast #bar>.players .prow .rb small{color:#a9c8db!important;font-size:10px!important;}
+  body.theme-broadcast #bar>.players .balls{display:flex!important;align-items:center!important;gap:4px!important;margin-top:3px!important;}
+  body.theme-broadcast #bar>.players .balls .ball{
+    min-width:17px!important;height:17px!important;padding:0 3px!important;
+    font-size:9px!important;border-radius:50%!important;
+  }
+  body.theme-broadcast #bar .liveDot{background:#24e6a2!important;box-shadow:0 0 8px #24e6a2!important;}
+  @media(max-width:760px){
+    body.theme-broadcast #bar{
+      height:80px!important;min-height:80px!important;max-height:80px!important;
+      grid-template-columns:42px 82px minmax(0,1.12fr) minmax(0,.92fr) 42px!important;
+      grid-template-rows:50px 30px!important;
+    }
+    body.theme-broadcast #bar>.logo{height:80px!important;min-height:80px!important;max-height:80px!important;}
+    body.theme-broadcast #bar>.logo img,body.theme-broadcast #bar>.logo .ini{width:32px!important;height:32px!important;}
+    body.theme-broadcast #bar>.center{height:50px!important;min-height:50px!important;max-height:50px!important;padding:2px 3px!important;}
+    body.theme-broadcast #bar>.center .ctop{font-size:7px!important;}
+    body.theme-broadcast #bar>.center .pill .sc{gap:3px!important;}
+    body.theme-broadcast #bar>.center .pill .sc .score{font-size:clamp(14px,4vw,18px)!important;}
+    body.theme-broadcast #bar>.center .pill .sc .ov{font-size:8px!important;}
+    body.theme-broadcast #bar>.players{height:50px!important;min-height:50px!important;max-height:50px!important;padding:0 5px!important;gap:2px!important;}
+    body.theme-broadcast #bar>.players .prow{gap:3px!important;}
+    body.theme-broadcast #bar>.players .prow .nm{font-size:clamp(8px,2.2vw,10px)!important;}
+    body.theme-broadcast #bar>.players .prow .rb{font-size:clamp(9px,2.3vw,11px)!important;}
+    body.theme-broadcast #bar>.players .prow .rb small{font-size:8px!important;}
+    body.theme-broadcast #bar>.players .balls{gap:2px!important;margin-top:1px!important;}
+    body.theme-broadcast #bar>.players .balls .ball{min-width:13px!important;height:15px!important;padding:0 2px!important;font-size:8px!important;}
+    body.theme-broadcast #bar>.csub{
+      grid-column:2/5!important;grid-row:2!important;height:30px!important;min-height:30px!important;max-height:30px!important;
+      grid-template-columns:minmax(0,.9fr) minmax(0,1fr) minmax(0,1.2fr)!important;
+      gap:3px!important;padding:0 3px!important;font-size:7px!important;letter-spacing:0!important;
+    }
+    body.theme-broadcast #bar .ticker-stat{height:20px!important;padding:0 3px!important;font-size:7px!important;}
+    body.theme-broadcast #bar .ticker-timeline{gap:3px!important;}
+    body.theme-broadcast #bar .ticker-timeline>b{font-size:7px!important;}
+    body.theme-broadcast #bar .ticker-balls{gap:2px!important;}
+    body.theme-broadcast #bar .ticker-balls .ball{min-width:13px!important;height:16px!important;padding:0 2px!important;font-size:8px!important;}
+  }
+  @media(prefers-reduced-motion:reduce){
+    body.theme-broadcast #bar,body.theme-broadcast #scorecard.show{transition:none!important;animation:none!important;}
+  }
+
 
   /* OPTION 4 — apply the cyan/black identity to EVERY Broadcast surface,
      including result cards, innings-break panels, tables and FX. */
@@ -1541,6 +1712,147 @@
 
 
 
+  /* Broadcast lower-third: distinct score / batting / bowling hierarchy. */
+  body.theme-broadcast #bar{
+    grid-template-columns:68px 164px minmax(210px,1.18fr) minmax(190px,1fr) 68px!important;
+    grid-template-rows:60px 34px!important;
+  }
+  body.theme-broadcast #bar>.csub{grid-column:1/6!important;}
+  body.theme-broadcast #bar>.players.right{
+    border-left:2px solid rgba(35,218,255,.48)!important;
+    background:linear-gradient(145deg,#0b263b,#050e19)!important;
+  }
+  body.theme-broadcast #bar .ticker-side-stats{
+    display:flex!important;align-items:center!important;gap:12px!important;
+    min-width:0!important;margin-top:3px!important;padding-top:3px!important;
+    border-top:1px solid rgba(45,213,255,.24)!important;
+    color:#8fb8cc!important;font-size:9px!important;font-weight:800!important;
+    letter-spacing:.45px!important;white-space:nowrap!important;
+  }
+  body.theme-broadcast #bar .ticker-side-stats span{display:flex!important;gap:4px!important;}
+  body.theme-broadcast #bar .ticker-side-stats b{color:#5be7ff!important;font-size:10px!important;}
+  body.theme-broadcast #bar>.csub{
+    grid-template-columns:minmax(115px,.75fr) minmax(180px,1fr) minmax(0,2fr)!important;
+    border-left:3px solid #20dcff!important;
+  }
+  @media(max-width:760px){
+    body.theme-broadcast #bar{
+      grid-template-columns:38px 78px minmax(0,1.1fr) minmax(0,1fr) 38px!important;
+      grid-template-rows:50px 30px!important;
+    }
+    body.theme-broadcast #bar>.csub{grid-column:1/6!important;}
+    body.theme-broadcast #bar .ticker-side-stats{gap:5px!important;font-size:7px!important;margin-top:1px!important;padding-top:1px!important;}
+    body.theme-broadcast #bar .ticker-side-stats b{font-size:8px!important;}
+  }
+
+
+  /* Final Broadcast-only geometry and image blend overrides. */
+  body.theme-broadcast #bar{
+    grid-template-columns:72px 142px minmax(0,1.38fr) minmax(0,1fr) 72px!important;
+    grid-template-rows:60px 34px!important;
+  }
+  body.theme-broadcast #bar>.logo{
+    background:rgba(3,13,24,.58)!important;
+    backdrop-filter:blur(3px)!important;-webkit-backdrop-filter:blur(3px)!important;
+  }
+  body.theme-broadcast #bar>.center{
+    background:rgba(4,17,30,.64)!important;
+    backdrop-filter:blur(3px)!important;-webkit-backdrop-filter:blur(3px)!important;
+  }
+  body.theme-broadcast #bar>.players{
+    background:rgba(3,14,25,.58)!important;padding:0 10px!important;
+    backdrop-filter:blur(3px)!important;-webkit-backdrop-filter:blur(3px)!important;
+  }
+  body.theme-broadcast #bar>.players.right{align-items:stretch!important;text-align:left!important;}
+  body.theme-broadcast #bar .ticker-side-stats{
+    justify-content:flex-start!important;gap:10px!important;overflow:hidden!important;
+  }
+  body.theme-broadcast #bar>.csub{
+    grid-column:1/6!important;grid-template-columns:minmax(100px,.8fr) minmax(170px,1fr) minmax(0,1.7fr)!important;
+    gap:8px!important;background:rgba(2,10,19,.78)!important;
+    backdrop-filter:blur(4px)!important;-webkit-backdrop-filter:blur(4px)!important;
+  }
+  @media(max-width:760px){
+    body.theme-broadcast #bar{
+      grid-template-columns:38px 82px minmax(0,1.12fr) minmax(0,.98fr) 38px!important;
+      grid-template-rows:50px 30px!important;
+    }
+    body.theme-broadcast #bar>.players{padding:0 4px!important;}
+    body.theme-broadcast #bar>.players.right{padding-left:5px!important;}
+    body.theme-broadcast #bar .ticker-side-stats{
+      gap:5px!important;font-size:7px!important;letter-spacing:0!important;
+      margin-top:1px!important;padding-top:1px!important;
+    }
+    body.theme-broadcast #bar .ticker-side-stats b{font-size:8px!important;}
+    body.theme-broadcast #bar>.csub{
+      grid-template-columns:minmax(0,.85fr) minmax(0,1fr) minmax(0,1.25fr)!important;
+      gap:3px!important;padding:0 4px!important;
+    }
+    body.theme-broadcast #bar .ticker-timeline{gap:2px!important;}
+    body.theme-broadcast #bar .ticker-timeline>b{font-size:6px!important;letter-spacing:.3px!important;}
+  }
+
+
+  /* Full-HD master layout: authored for a 1920x1080 broadcast canvas.
+     Responsive rules below 1200px remain independent. */
+  @media(min-width:1200px){
+    body.theme-broadcast #bar{
+      left:0!important;right:0!important;bottom:0!important;
+      width:1920px!important;max-width:100vw!important;
+      height:112px!important;min-height:112px!important;max-height:112px!important;
+      display:grid!important;
+      grid-template-columns:112px 300px minmax(420px,1.18fr) minmax(360px,1fr) 112px!important;
+      grid-template-rows:76px 36px!important;
+      align-items:stretch!important;gap:0!important;
+      border-radius:0!important;box-sizing:border-box!important;
+    }
+    body.theme-broadcast #bar>.logo{
+      grid-row:1!important;width:auto!important;height:76px!important;
+      min-height:76px!important;max-height:76px!important;
+    }
+    body.theme-broadcast #bar>#logoL{grid-column:1!important;}
+    body.theme-broadcast #bar>#bat{
+      grid-column:2!important;grid-row:1!important;
+      height:76px!important;min-height:76px!important;max-height:76px!important;
+      padding:0 18px!important;gap:8px!important;
+    }
+    body.theme-broadcast #bar>.center{
+      grid-column:3!important;grid-row:1!important;
+      width:auto!important;min-width:0!important;height:76px!important;
+      min-height:76px!important;max-height:76px!important;
+    }
+    body.theme-broadcast #bar>#bowl{
+      grid-column:4!important;grid-row:1!important;
+      height:76px!important;min-height:76px!important;max-height:76px!important;
+      min-width:0!important;padding:0 18px!important;
+    }
+    body.theme-broadcast #bar>#logoR{grid-column:5!important;grid-row:1!important;}
+    body.theme-broadcast #bar>.logo img,
+    body.theme-broadcast #bar>.logo .ini{width:58px!important;height:58px!important;}
+    body.theme-broadcast #bar>.csub{
+      grid-column:1/6!important;grid-row:2!important;
+      position:relative!important;left:auto!important;right:auto!important;
+      top:auto!important;bottom:auto!important;
+      width:auto!important;height:36px!important;min-height:36px!important;max-height:36px!important;
+      display:grid!important;grid-template-columns:260px 370px minmax(0,1fr)!important;
+      padding:0 18px!important;gap:14px!important;box-sizing:border-box!important;
+    }
+    body.theme-broadcast #bar .ticker-stat{height:36px!important;font-size:13px!important;}
+    body.theme-broadcast #bar .ticker-timeline{height:36px!important;flex-direction:row!important;align-items:center!important;gap:12px!important;}
+    body.theme-broadcast #bar .ticker-timeline>b{font-size:11px!important;}
+    body.theme-broadcast #bar .ticker-balls{gap:6px!important;}
+    body.theme-broadcast #bar .ticker-balls .ball{min-width:24px!important;height:24px!important;font-size:12px!important;}
+    body.theme-broadcast #bar>.players .prow .nm{font-size:16px!important;}
+    body.theme-broadcast #bar>.players .prow .rb{font-size:17px!important;}
+    body.theme-broadcast #bar>.players .prow .rb small{font-size:12px!important;}
+    body.theme-broadcast #bar .ticker-side-stats{font-size:12px!important;gap:18px!important;}
+    body.theme-broadcast #bar .ticker-side-stats b{font-size:14px!important;}
+    body.theme-broadcast #bar>.center .pill .sc .score{font-size:34px!important;}
+    body.theme-broadcast #bar>.center .pill .sc .ov{font-size:15px!important;}
+  }
+
+
+
   /* Final bowler-only layout override */
   #bar > #bowl{
     transform:translateX(14px) !important;
@@ -1571,6 +1883,450 @@
   }
 
 
+
+  /* Classic/Dark: keep the bowler panel tucked to the right logo,
+     freeing a little extra width for long ball timelines. */
+  body:not(.theme-broadcast) #bar>#bowl{
+    flex:0 0 15%!important;width:15%!important;max-width:15%!important;
+    padding-left:12px!important;padding-right:4px!important;
+    text-align:right!important;
+  }
+  body:not(.theme-broadcast) #bar>#bowl .prow{
+    justify-content:flex-end!important;text-align:right!important;
+  }
+  @media(max-width:760px){
+    body:not(.theme-broadcast) #bar>#bowl{
+      flex-basis:13%!important;width:13%!important;max-width:13%!important;
+      padding-left:7px!important;padding-right:3px!important;
+    }
+  }
+
+
+  /* Classic/Dark chase layout: stack NEED RUN and RRR to free timeline width. */
+  body:not(.theme-broadcast) #bar>.csub.chase{
+    grid-template-columns:minmax(58px,.68fr) minmax(88px,.82fr) minmax(0,2.15fr)!important;
+  }
+  body:not(.theme-broadcast) #bar>.csub.chase>.chase-requirements{
+    flex-direction:column!important;gap:3px!important;padding:2px 3px!important;
+    white-space:normal!important;text-align:center!important;
+  }
+  body:not(.theme-broadcast) #bar>.csub.chase .need-line{
+    font-size:clamp(9px,.72vw,12px)!important;font-weight:900!important;line-height:1.1!important;
+  }
+  body:not(.theme-broadcast) #bar>.csub.chase .rrr-line{
+    font-size:clamp(9px,.68vw,11px)!important;font-weight:800!important;line-height:1.1!important;
+    color:#ffd34d!important;
+  }
+  body.theme-dark #bar>.csub.chase .rrr-line{color:#ff8da2!important;}
+  @media(max-width:700px){
+    body:not(.theme-broadcast) #bar>.csub.chase{
+      grid-template-columns:minmax(48px,.62fr) minmax(76px,.82fr) minmax(0,1.8fr)!important;
+    }
+    body:not(.theme-broadcast) #bar>.csub.chase .need-line{font-size:clamp(8px,1.9vw,10px)!important;}
+    body:not(.theme-broadcast) #bar>.csub.chase .rrr-line{font-size:clamp(8px,1.8vw,9px)!important;}
+  }
+
+
+
+  /* Classic-only IPL-inspired lower third. Dark and Broadcast remain untouched. */
+  body.theme-classic #bar{
+    height:104px!important;
+    background:linear-gradient(180deg,#17102d 0%,#090817 100%)!important;
+    border-top:4px solid #e9b83f!important;
+    box-shadow:0 -8px 28px rgba(0,0,0,.52)!important;
+  }
+  body.theme-classic #bar>.logo{
+    height:76px!important;min-height:76px!important;max-height:76px!important;
+    background:linear-gradient(145deg,#251448,#090817)!important;
+    border-top:0!important;
+  }
+  body.theme-classic #bar>.logo img,
+  body.theme-classic #bar>.logo .ini{
+    width:52px!important;height:52px!important;
+    border:2px solid #e9bd3f!important;
+    box-shadow:0 0 0 3px rgba(233,189,63,.14),0 3px 12px #0009!important;
+  }
+  body.theme-classic #bar>.center{
+    height:76px!important;min-height:76px!important;max-height:76px!important;
+    flex:0 0 184px!important;width:184px!important;min-width:184px!important;
+    padding:0 8px!important;
+    background:linear-gradient(145deg,#f6d36b 0%,#dca52b 55%,#9f6a12 100%)!important;
+    border-left:1px solid #ffe7a0!important;border-right:1px solid #8a5b12!important;
+    box-shadow:inset 0 1px 0 #fff8,inset 0 -4px 0 #714a1633!important;
+  }
+  body.theme-classic #bar>.center .pill{
+    display:flex!important;width:100%!important;height:100%!important;
+    align-items:center!important;justify-content:center!important;
+    background:transparent!important;border:0!important;box-shadow:none!important;
+  }
+  body.theme-classic #bar>.center .pill .classic-scorebox{
+    display:flex!important;flex-direction:column!important;align-items:center!important;
+    justify-content:center!important;gap:5px!important;width:100%!important;
+    min-width:0!important;padding:0!important;background:transparent!important;
+  }
+  body.theme-classic #bar .classic-teamline{
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    gap:7px!important;width:100%!important;min-width:0!important;
+    color:#29163d!important;font-size:clamp(9px,.72vw,12px)!important;
+    font-weight:950!important;letter-spacing:.35px!important;text-transform:uppercase!important;
+  }
+  body.theme-classic #bar .classic-teamline span{
+    min-width:0!important;max-width:65px!important;overflow:hidden!important;
+    text-overflow:ellipsis!important;white-space:nowrap!important;
+  }
+  body.theme-classic #bar .classic-teamline b{
+    flex:none!important;font-size:8px!important;color:#694716!important;
+  }
+  body.theme-classic #bar .classic-scoreline{
+    display:flex!important;align-items:baseline!important;justify-content:center!important;
+    gap:9px!important;white-space:nowrap!important;
+  }
+  body.theme-classic #bar .classic-scoreline .score{
+    color:#171027!important;font-size:clamp(25px,1.9vw,33px)!important;
+    font-weight:1000!important;letter-spacing:-.7px!important;
+  }
+  body.theme-classic #bar .classic-scoreline .ov{
+    color:#35234c!important;font-size:12px!important;font-weight:950!important;
+  }
+  body.theme-classic #bar>#bat{
+    height:76px!important;min-height:76px!important;max-height:76px!important;
+    background:linear-gradient(145deg,#251746 0%,#110d25 100%)!important;
+    border-left:1px solid rgba(239,202,106,.25)!important;
+    border-right:1px solid rgba(239,202,106,.18)!important;
+  }
+  body.theme-classic #bar>#bowl{
+    height:76px!important;min-height:76px!important;max-height:76px!important;
+    background:linear-gradient(145deg,#17132d 0%,#090817 100%)!important;
+    border-left:1px solid rgba(239,202,106,.22)!important;
+  }
+  body.theme-classic #bar>.players .prow .nm{
+    color:#fff!important;text-shadow:0 1px 2px #000!important;
+  }
+  body.theme-classic #bar>.players .prow .rb{color:#f5ce62!important;}
+  body.theme-classic #bar>.players .prow .rb small{color:#c8bfd9!important;}
+  body.theme-classic #bar>.players .prow .strike{color:#f5ce62!important;}
+  body.theme-classic #bar>.csub{
+    left:272px!important;right:88px!important;
+    height:28px!important;min-height:28px!important;max-height:28px!important;
+    padding:0 12px!important;gap:clamp(8px,1.3vw,20px)!important;
+    background:linear-gradient(90deg,#100b22,#21133a 50%,#100b22)!important;
+    border-top:1px solid rgba(239,202,106,.55)!important;
+    color:#f8f3ff!important;font-size:clamp(10px,.78vw,13px)!important;
+  }
+  body.theme-classic #bar .ticker-stat{
+    color:#f5ce62!important;font-weight:950!important;letter-spacing:.45px!important;
+  }
+  body.theme-classic #bar .ticker-timeline>b{
+    color:#c9bddb!important;font-size:10px!important;letter-spacing:.7px!important;
+  }
+  body.theme-classic #bar .ticker-balls .ball{
+    min-width:20px!important;height:20px!important;border-radius:4px!important;
+    background:#302347!important;color:#fff!important;border:1px solid #76658e!important;
+    font-size:11px!important;font-weight:900!important;
+  }
+  body.theme-classic #bar .ticker-balls .ball.four{background:#176f91!important;border-color:#52c9e7!important;}
+  body.theme-classic #bar .ticker-balls .ball.six{background:#7041a5!important;border-color:#c39aff!important;}
+  body.theme-classic #bar .ticker-balls .ball.wkt{background:#a51e3b!important;border-color:#ff718b!important;}
+  body.theme-classic #bar .ticker-balls .ball.dot{color:#c9bddb!important;}
+  body.theme-classic #bar>.csub.chase{
+    background:linear-gradient(90deg,#100b22,#21133a 50%,#100b22)!important;
+  }
+  @media(max-width:760px){
+    body.theme-classic #bar{height:96px!important;}
+    body.theme-classic #bar>.logo,
+    body.theme-classic #bar>.players,
+    body.theme-classic #bar>.center{
+      height:70px!important;min-height:70px!important;max-height:70px!important;
+    }
+    body.theme-classic #bar>.logo{width:48px!important;flex:0 0 48px!important;}
+    body.theme-classic #bar>.logo img,
+    body.theme-classic #bar>.logo .ini{width:34px!important;height:34px!important;}
+    body.theme-classic #bar>.center{
+      flex:0 0 112px!important;width:112px!important;min-width:112px!important;padding:0 3px!important;
+    }
+    body.theme-classic #bar .classic-teamline{gap:3px!important;font-size:7px!important;}
+    body.theme-classic #bar .classic-teamline span{max-width:42px!important;}
+    body.theme-classic #bar .classic-teamline b{font-size:6px!important;}
+    body.theme-classic #bar .classic-scoreline{gap:4px!important;}
+    body.theme-classic #bar .classic-scoreline .score{font-size:19px!important;}
+    body.theme-classic #bar .classic-scoreline .ov{font-size:8px!important;}
+    body.theme-classic #bar>.players{padding:0 5px!important;}
+    body.theme-classic #bar>.players .prow{gap:3px!important;}
+    body.theme-classic #bar>.players .prow .nm{font-size:9px!important;}
+    body.theme-classic #bar>.players .prow .rb{font-size:10px!important;}
+    body.theme-classic #bar>.players .prow .rb small{font-size:8px!important;}
+    body.theme-classic #bar>.csub{
+      left:160px!important;right:48px!important;
+      height:26px!important;min-height:26px!important;max-height:26px!important;
+      gap:5px!important;padding:0 4px!important;font-size:8px!important;
+    }
+    body.theme-classic #bar .ticker-stat{font-size:7px!important;letter-spacing:0!important;}
+    body.theme-classic #bar .ticker-timeline>b{font-size:7px!important;}
+    body.theme-classic #bar .ticker-balls{gap:2px!important;}
+    body.theme-classic #bar .ticker-balls .ball{min-width:14px!important;height:16px!important;font-size:8px!important;padding:0 2px!important;}
+  }
+
+
+  
+  /* Classic refinement: one continuous IPL-style surface with fine column dividers. */
+  body.theme-classic #bar{
+    background:
+      radial-gradient(ellipse at 50% 0%,rgba(91,49,139,.34) 0%,rgba(24,19,49,0) 58%),
+      linear-gradient(180deg,#17152f 0%,#101024 58%,#090b18 100%)!important;
+    border-top:3px solid #d7b45a!important;
+  }
+  body.theme-classic #bar>.logo,
+  body.theme-classic #bar>.center,
+  body.theme-classic #bar>#bat,
+  body.theme-classic #bar>#bowl{
+    background:transparent!important;
+    box-shadow:none!important;
+  }
+  body.theme-classic #bar>.logo{
+    border-right:1px solid rgba(225,205,255,.23)!important;
+  }
+  body.theme-classic #bar>.center{
+    border-left:0!important;
+    border-right:1px solid rgba(225,205,255,.28)!important;
+    box-shadow:none!important;
+  }
+  body.theme-classic #bar>#bat{
+    border-left:0!important;
+    border-right:1px solid rgba(225,205,255,.28)!important;
+  }
+  body.theme-classic #bar>#bowl{
+    border-left:0!important;
+    border-right:1px solid rgba(225,205,255,.23)!important;
+  }
+  body.theme-classic #bar>.logo:last-child{border-right:0!important;}
+  body.theme-classic #bar>.center .classic-teamline,
+  body.theme-classic #bar>.center .classic-teamline b,
+  body.theme-classic #bar>.center .classic-teamline span,
+  body.theme-classic #bar>.center .classic-scoreline .score,
+  body.theme-classic #bar>.center .classic-scoreline .ov{
+    color:#fff!important;
+    text-shadow:0 1px 3px rgba(0,0,0,.55)!important;
+  }
+  body.theme-classic #bar>.center .classic-teamline b{color:#e6c66e!important;}
+  body.theme-classic #bar>.center .classic-scoreline .score{
+    font-size:clamp(26px,1.95vw,34px)!important;
+    letter-spacing:-.8px!important;
+  }
+  body.theme-classic #bar>.center .classic-scoreline .ov{color:#d8cce9!important;}
+  body.theme-classic #bar>.csub{
+    background:linear-gradient(90deg,rgba(8,10,24,.94),rgba(28,20,49,.96),rgba(8,10,24,.94))!important;
+    border-top:1px solid rgba(215,180,90,.58)!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.035)!important;
+  }
+  body.theme-classic #bar .ticker-stat{color:#e8c66e!important;}
+  body.theme-classic #bar .ticker-timeline>b{color:#d7c9e9!important;}
+  body.theme-classic #bar .ticker-balls .ball{
+    background:#27233e!important;border-color:rgba(216,202,238,.38)!important;
+  }
+  @media(max-width:760px){
+    body.theme-classic #bar>.logo{border-right:1px solid rgba(225,205,255,.2)!important;}
+    body.theme-classic #bar>.center{border-right:1px solid rgba(225,205,255,.24)!important;}
+    body.theme-classic #bar>#bat{border-right:1px solid rgba(225,205,255,.24)!important;}
+    body.theme-classic #bar>#bowl{border-right:1px solid rgba(225,205,255,.2)!important;}
+  }
+
+
+
+  /* Classic V2: one continuous surface, level alignment, hairline separators only. */
+  body.theme-classic #bar{
+    height:104px!important;min-height:104px!important;max-height:104px!important;
+    align-items:stretch!important;overflow:hidden!important;
+    background:linear-gradient(180deg,#17152f 0%,#111026 55%,#090b18 100%)!important;
+    border:0!important;border-top:3px solid #d7b45a!important;
+    box-shadow:0 -8px 28px rgba(0,0,0,.48)!important;
+  }
+  body.theme-classic #bar>.logo,
+  body.theme-classic #bar>.center,
+  body.theme-classic #bar>#bat,
+  body.theme-classic #bar>#bowl,
+  body.theme-classic #bar>.csub{
+    height:101px!important;min-height:101px!important;max-height:101px!important;
+    align-self:stretch!important;box-sizing:border-box!important;
+    background:transparent!important;box-shadow:none!important;
+    border-top:0!important;border-bottom:0!important;
+  }
+  body.theme-classic #bar>.logo{
+    position:relative!important;flex:0 0 5%!important;width:5%!important;
+    min-width:0!important;max-width:5%!important;border:0!important;
+  }
+  body.theme-classic #bar>.logo:after{display:none!important;content:none!important;}
+  body.theme-classic #bar>.logo img,
+  body.theme-classic #bar>.logo .ini{
+    width:52px!important;height:52px!important;
+    border:2px solid #d7b45a!important;box-shadow:0 2px 10px #0008!important;
+  }
+  body.theme-classic #bar>.center{
+    order:1!important;flex:0 0 14%!important;width:14%!important;
+    min-width:0!important;max-width:14%!important;padding:0 6px!important;
+    border:0!important;border-right:1px solid rgba(225,205,255,.2)!important;
+    transform:none!important;margin:0!important;
+  }
+  body.theme-classic #bar>.center .pill,
+  body.theme-classic #bar>.center .pill .classic-scorebox{
+    width:100%!important;height:100%!important;background:transparent!important;
+    border:0!important;box-shadow:none!important;
+  }
+  body.theme-classic #bar>.center .pill .classic-scorebox{gap:5px!important;}
+  body.theme-classic #bar>.center .classic-teamline,
+  body.theme-classic #bar>.center .classic-scoreline{border:0!important;box-shadow:none!important;}
+  body.theme-classic #bar>#bat{
+    order:2!important;flex:0 0 21%!important;width:21%!important;
+    min-width:0!important;max-width:21%!important;padding:0 12px!important;
+    border:0!important;border-right:1px solid rgba(225,205,255,.2)!important;
+  }
+  body.theme-classic #bar>#bowl{
+    order:4!important;flex:0 0 16%!important;width:16%!important;
+    min-width:0!important;max-width:16%!important;padding:0 10px!important;
+    border:0!important;border-left:1px solid rgba(225,205,255,.2)!important;
+    transform:none!important;
+  }
+  body.theme-classic #bar>.csub{
+    order:3!important;position:relative!important;inset:auto!important;
+    flex:1 1 39%!important;width:39%!important;min-width:0!important;max-width:39%!important;
+    display:grid!important;grid-template-columns:minmax(0,.72fr) minmax(0,.72fr) minmax(0,1.8fr)!important;
+    align-items:center!important;justify-content:stretch!important;gap:0!important;
+    margin:0!important;padding:0 6px!important;overflow:hidden!important;
+    border:0!important;border-left:1px solid rgba(225,205,255,.2)!important;
+    border-radius:0!important;color:#f8f3ff!important;
+    background:transparent!important;font-size:clamp(10px,.78vw,13px)!important;
+  }
+  body.theme-classic #bar>.csub.chase{background:transparent!important;}
+  body.theme-classic #bar>.csub>span{
+    height:34px!important;min-width:0!important;padding:0 5px!important;
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    box-sizing:border-box!important;border:0!important;
+    border-right:1px solid rgba(225,205,255,.2)!important;
+  }
+  body.theme-classic #bar>.csub>span:last-child{border-right:0!important;}
+  body.theme-classic #bar .ticker-stat{background:transparent!important;}
+  body.theme-classic #bar .ticker-timeline{min-width:0!important;overflow:hidden!important;}
+  body.theme-classic #bar .ticker-balls{min-width:0!important;max-width:100%!important;overflow:hidden!important;}
+  @media(max-width:760px){
+    body.theme-classic #bar{height:96px!important;min-height:96px!important;max-height:96px!important;}
+    body.theme-classic #bar>.logo,
+    body.theme-classic #bar>.center,
+    body.theme-classic #bar>#bat,
+    body.theme-classic #bar>#bowl,
+    body.theme-classic #bar>.csub{
+      height:93px!important;min-height:93px!important;max-height:93px!important;
+    }
+    body.theme-classic #bar>.logo{flex-basis:6%!important;width:6%!important;max-width:6%!important;}
+    body.theme-classic #bar>.center{flex-basis:15%!important;width:15%!important;max-width:15%!important;}
+    body.theme-classic #bar>#bat{flex-basis:21%!important;width:21%!important;max-width:21%!important;padding:0 4px!important;}
+    body.theme-classic #bar>.csub{flex:1 1 38%!important;width:38%!important;max-width:38%!important;padding:0 2px!important;}
+    body.theme-classic #bar>#bowl{flex-basis:14%!important;width:14%!important;max-width:14%!important;padding:0 3px!important;}
+    body.theme-classic #bar>.logo img,
+    body.theme-classic #bar>.logo .ini{width:34px!important;height:34px!important;}
+    body.theme-classic #bar>.csub>span{height:30px!important;padding:0 2px!important;}
+  }
+
+
+
+  /* Classic V3: compact, aligned stats and a fully usable timeline lane. */
+  body.theme-classic #bar>.csub{
+    display:grid!important;
+    grid-template-columns:minmax(74px,.62fr) minmax(94px,.72fr) minmax(0,3.1fr)!important;
+    align-items:center!important;justify-content:stretch!important;
+    gap:0!important;padding:0 5px!important;overflow:hidden!important;
+  }
+  body.theme-classic #bar>.csub>span{
+    min-width:0!important;max-width:100%!important;
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    box-sizing:border-box!important;overflow:hidden!important;
+  }
+  body.theme-classic #bar>.csub>.ticker-stat{
+    font-size:clamp(9px,.68vw,12px)!important;
+    line-height:1.12!important;letter-spacing:0!important;
+    white-space:normal!important;text-align:center!important;
+    padding:0 3px!important;
+  }
+  body.theme-classic #bar>.csub>.chase-requirements{
+    flex-direction:column!important;gap:2px!important;
+    white-space:normal!important;text-align:center!important;
+  }
+  body.theme-classic #bar .need-line{
+    font-size:clamp(9px,.66vw,11px)!important;line-height:1.1!important;
+    font-weight:900!important;white-space:nowrap!important;
+  }
+  body.theme-classic #bar .rrr-line{
+    font-size:clamp(8px,.6vw,10px)!important;line-height:1.1!important;
+    font-weight:800!important;white-space:nowrap!important;
+  }
+  body.theme-classic #bar .ticker-timeline{
+    display:flex!important;flex-direction:row!important;
+    align-items:center!important;justify-content:flex-start!important;
+    gap:6px!important;width:100%!important;min-width:0!important;
+    max-width:100%!important;overflow:hidden!important;
+  }
+  body.theme-classic #bar .ticker-timeline>b{
+    flex:0 0 auto!important;font-size:9px!important;
+    line-height:1!important;letter-spacing:.35px!important;
+    white-space:nowrap!important;
+  }
+  body.theme-classic #bar .ticker-balls{
+    display:flex!important;flex:1 1 auto!important;
+    flex-direction:row!important;flex-wrap:nowrap!important;
+    align-items:center!important;justify-content:flex-start!important;
+    gap:3px!important;width:0!important;min-width:0!important;
+    max-width:100%!important;overflow:hidden!important;
+  }
+  body.theme-classic #bar .ticker-balls .ball{
+    flex:1 1 0!important;width:auto!important;min-width:0!important;
+    max-width:24px!important;height:19px!important;min-height:19px!important;
+    padding:0 1px!important;margin:0!important;box-sizing:border-box!important;
+    font-size:clamp(8px,.58vw,10px)!important;line-height:1!important;
+    border-radius:4px!important;white-space:nowrap!important;
+  }
+  @media(max-width:760px){
+    body.theme-classic #bar>.csub{
+      grid-template-columns:minmax(46px,.58fr) minmax(62px,.76fr) minmax(0,2.6fr)!important;
+      padding:0 2px!important;
+    }
+    body.theme-classic #bar>.csub>span{padding-left:1px!important;padding-right:1px!important;}
+    body.theme-classic #bar>.csub>.ticker-stat{font-size:8px!important;line-height:1.05!important;}
+    body.theme-classic #bar .need-line{font-size:8px!important;}
+    body.theme-classic #bar .rrr-line{font-size:7px!important;}
+    body.theme-classic #bar .ticker-timeline{gap:3px!important;}
+    body.theme-classic #bar .ticker-timeline>b{font-size:7px!important;letter-spacing:0!important;}
+    body.theme-classic #bar .ticker-balls{gap:1px!important;}
+    body.theme-classic #bar .ticker-balls .ball{
+      max-width:17px!important;height:15px!important;min-height:15px!important;
+      font-size:7px!important;padding:0!important;
+    }
+  }
+
+
+  /* End-of-over recap card: compact, centered and fully visible on both themes. */
+  #scorecard .over-summary-card{width:min(900px,92vw)!important;max-height:calc(100vh - 190px);overflow:hidden;display:flex;flex-direction:column;}
+  #scorecard .over-summary-card .sc-head{min-height:48px;box-sizing:border-box;}
+  #scorecard .over-summary-card .sc-note{font-size:clamp(14px,1.5vw,20px);padding:9px 14px;}
+  #scorecard .over-summary-card .sc-tm{padding:20px 28px 12px;margin:0;gap:14px;}
+  #scorecard .over-summary-card .sc-tm img,
+  #scorecard .over-summary-card .sc-tm .ini{width:54px;height:54px;flex:0 0 54px;border-radius:50%;object-fit:cover;}
+  #scorecard .over-summary-card .sc-tm .nm{font-size:clamp(18px,2vw,28px);font-weight:900;flex:1;min-width:0;}
+  #scorecard .over-summary-card .sc-tm .tot{font-size:clamp(25px,3vw,38px);font-weight:1000;white-space:nowrap;}
+  #scorecard .over-summary-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:8px 28px 18px;}
+  #scorecard .over-summary-stats>span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:76px;border:1px solid rgba(120,130,150,.35);border-radius:10px;background:rgba(120,130,150,.10);}
+  #scorecard .over-summary-stats b{font-size:clamp(10px,1vw,13px);letter-spacing:1px;opacity:.8;}
+  #scorecard .over-summary-stats strong{font-size:clamp(24px,3vw,36px);font-weight:1000;line-height:1;}
+  #scorecard .over-summary-balls{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:9px;padding:10px 24px 22px;min-height:48px;}
+  #scorecard .over-summary-balls .ball{display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:38px;padding:0 8px;border-radius:8px;font-size:16px;font-weight:900;}
+  @media(max-width:700px){
+    #scorecard .over-summary-card{width:94vw!important;max-height:calc(100vh - 150px);}
+    #scorecard .over-summary-card .sc-tm{padding:14px 12px 8px;gap:9px;}
+    #scorecard .over-summary-card .sc-tm img,
+    #scorecard .over-summary-card .sc-tm .ini{width:40px;height:40px;flex-basis:40px;}
+    #scorecard .over-summary-stats{gap:5px;padding:6px 10px 12px;}
+    #scorecard .over-summary-stats>span{min-height:62px;gap:5px;}
+    #scorecard .over-summary-balls{gap:5px;padding:8px 10px 14px;}
+    #scorecard .over-summary-balls .ball{min-width:29px;height:30px;padding:0 5px;font-size:13px;}
+  }
+
 </style>
 </head>
 <body>
@@ -1597,9 +2353,8 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
   var matchId = q.get("id") || "25801383";
   var requestedTheme = (q.get("theme") || "classic").toLowerCase().replace(/[^a-z]/g,"");
   var theme = /^(classic|dark|broadcast)$/.test(requestedTheme) ? requestedTheme : "classic";
-  var refresh = Math.max(5, parseInt(q.get("refresh")||"8",10))*1000;
-  // Auto scorecard on wicket / end-of-over: shown for cardsecs seconds.
-  var cardSecs = Math.max(5, parseInt(q.get("cardsecs")||"30",10))*1000;
+  var refresh = Math.max(5, parseInt(q.get("refresh"),10)||8)*1000;   // bad/empty ?refresh= falls back to 8s
+  // Auto scorecard on wicket / end-of-over (?autocard=0 turns it off).
   var autoCard = q.get("autocard") !== "0";
   var isLocal = /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname);
   var apiBase = q.get("api") || (isLocal ? "/api/" : DEFAULT_API);
@@ -1667,8 +2422,28 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     if (w.length >= 2) return (w[0][0]+w[1][0]).toUpperCase();
     return (name||"?").slice(0,3).toUpperCase();
   }
-  function esc(s){ return (s==null?"":String(s)).replace(/[&<>]/g,function(c){
-    return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]; }); }
+  function esc(s){ return (s==null?"":String(s)).replace(/[&<>"']/g,function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+  // Cricket overs are base-6: "4.3" means 4 overs + 3 balls = 27 balls (not 4.3 overs).
+  function oversToBalls(o){
+    var p = String(o==null?0:o).split(".");
+    return (parseInt(p[0],10)||0)*6 + Math.min(5, parseInt(p[1]||0,10)||0);
+  }
+  // Innings length: ?overs= wins, then whatever the feed reports, else 20.
+  function getMaxOvers(d){
+    var o = parseFloat(q.get("overs") || d.overs_per_innings || d.total_overs || d.max_overs || 20);
+    return (isFinite(o) && o>0) ? o : 20;
+  }
+  // fetch + JSON with a hard timeout so one stuck request can never freeze the ticker
+  function fetchJson(url, ms){
+    var ctl = (typeof AbortController!=="undefined") ? new AbortController() : null;
+    var t = ctl ? setTimeout(function(){ ctl.abort(); }, ms) : null;
+    var done = function(){ if (t) clearTimeout(t); };
+    return fetch(url,{cache:"no-store", signal: ctl?ctl.signal:undefined})
+      .then(function(r){ return r.json(); })
+      .then(function(v){ done(); return v; }, function(e){ done(); throw e; });
+  }
 
   // Name fitting: in compact (streamlabs/prism) mode, names whose
   // first+last name is <=20 chars stay full; longer names become
@@ -1683,11 +2458,11 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
 
   function setLogo(elId, team, side){
     var el = $(elId), src = logoSrc(team), ab = abbr(team.name, team.short_name);
-    if (!src){ el.innerHTML = '<div class="ini '+side+'">'+ab+'</div>'; return; }
+    if (!src){ el.innerHTML = '<div class="ini '+side+'">'+esc(ab)+'</div>'; return; }
     el.innerHTML = "";
     var img = new Image();
     img.alt = ab;
-    img.onerror = function(){ el.innerHTML = '<div class="ini '+side+'">'+ab+'</div>'; };
+    img.onerror = function(){ el.innerHTML = '<div class="ini '+side+'">'+esc(ab)+'</div>'; };
     img.src = src;
     el.appendChild(img);
   }
@@ -1792,8 +2567,15 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     var bi=p.batInn||{};
     var score=(bi.total_run!=null?bi.total_run:0)+'-'+(bi.total_wicket!=null?bi.total_wicket:0);
     var ov=bi.overs_played!=null?bi.overs_played:'0';
-    $("pill").innerHTML =
-        '<div class="sc"><span class="score">'+score+'</span><span class="ov">'+ov+' ov</span></div>';
+    if (theme==="classic") {
+      var batLabel=(p.batT&&(p.batT.short_name||p.batT.name))||"BAT";
+      var bowlLabel=(p.bowT&&(p.bowT.short_name||p.bowT.name))||"BOWL";
+      $("pill").innerHTML =
+        '<div class="sc classic-scorebox"><div class="classic-teamline"><span class="classic-bat-team">'+esc(batLabel)+'</span><b>VS</b><span class="classic-bowl-team">'+esc(bowlLabel)+'</span></div><div class="classic-scoreline"><span class="score">'+score+'</span><span class="ov">'+ov+' OV</span></div></div>';
+    } else {
+      $("pill").innerHTML =
+        '<div class="sc"><span class="score">'+score+'</span><span class="ov">'+esc(ov)+' ov</span></div>';
+    }
 
     // tournament + division ABOVE the pill (toss result instead, pre-scoring)
     var div = divisionOf(d, p.batT, p.bowT);
@@ -1812,13 +2594,14 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     } else if (p.cur>=2 && (ms.ticker_summary||ms.required_run!=null)){
       sub.className="csub chase";
       var eq = ms.ticker_summary || ("Need "+ms.required_run+" in "+ms.required_ball);
-      sub.innerHTML = esc(eq) + (ms.rrr?'  •  RRR '+ms.rrr:'');
+      sub.innerHTML = esc(eq) + (ms.rrr?'  •  RRR '+esc(ms.rrr):'');
     } else if (p.cur===1){
       sub.innerHTML='<span class="liveDot"></span>First Innings';
     } else {
       sub.innerHTML='<span class="liveDot"></span>Live';
     }
-    var rr = (parseFloat(ov)>0 ? ((parseFloat(bi.total_run||0)/parseFloat(ov)).toFixed(2)) : "0.00");
+    var rrBalls = oversToBalls(ov);
+    var rr = rrBalls>0 ? (parseFloat(bi.total_run||0)*6/rrBalls).toFixed(2) : "0.00";
     var timeline = ballsHtml(d.recent_over).replace(/<div class="balls">/,'').replace(/<\/div>$/,'');
     if (!timeline && Array.isArray(d.commentary)) {
       timeline = d.commentary.slice(0,8).reverse().map(function(b){
@@ -1888,7 +2671,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     // taken from the most recent completed segment of recent_over (when present).
     var stats=['CURRENT RUN RATE '+rr,'PARTNERSHIP '+partnership+' ('+balls+' balls)'];
     if (completedOvers>=6 && completedOvers%2===0){
-      var maxOvers=parseFloat(d.overs_per_innings||d.total_overs||d.max_overs||20);
+      var maxOvers=getMaxOvers(d);
       if(!isFinite(maxOvers)||maxOvers<=0)maxOvers=20;
       stats.push('PROJECTED SCORE '+Math.round((parseFloat(rr)||0)*maxOvers));
     } else {
@@ -1916,7 +2699,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       var chaseTarget=numVal(ms,['target','target_run','innings_target']);
       if(chaseTarget===null) chaseTarget=(numVal(firstInn,['total_run','runs','score'])||0)+1;
       var currentRuns=parseInt(bi.total_run||0,10)||0;
-      var oversLimit=parseFloat(d.overs_per_innings||d.total_overs||d.max_overs||20);
+      var oversLimit=getMaxOvers(d);
       if(!isFinite(oversLimit)||oversLimit<=0)oversLimit=20;
       var ovParts=String(ov).split('.'), legalBalls=(parseInt(ovParts[0],10)||0)*6+Math.min(6,parseInt(ovParts[1]||0,10)||0);
       var totalBalls=Math.round(oversLimit*6), ballBucket=Math.floor(legalBalls/3);
@@ -1931,17 +2714,19 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
         chaseRefreshBucket=ballBucket;
       }
       target='TARGET '+chaseSnapshot.target;
-      secondary='NEED '+chaseSnapshot.need+' IN '+chaseSnapshot.balls+' BALLS  •  RRR '+esc(chaseSnapshot.rrr);
+      secondary='NEED '+chaseSnapshot.need+' IN '+chaseSnapshot.balls+' BALLS';
       sub.classList.add('chase');
     } else {
       chaseRefreshBucket=-1; chaseSnapshot=null;
     }
-    var maxOversForSide=parseFloat(d.overs_per_innings||d.total_overs||d.max_overs||20);
+    var maxOversForSide=getMaxOvers(d);
     if(!isFinite(maxOversForSide)||maxOversForSide<=0)maxOversForSide=20;
     $("bowl").innerHTML = bowlRow(bw);
-    sub.innerHTML = '<span class="ticker-stat">'+target+'</span><span class="ticker-stat">'+secondary+'</span>' +
+    sub.innerHTML = '<span class="ticker-stat">'+target+'</span><span class="ticker-stat chase-requirements">' +
+      (sub.classList.contains('chase') ? '<span class="need-line">'+secondary+'</span><span class="rrr-line">RRR '+esc(chaseSnapshot.rrr)+'</span>' : secondary) + '</span>' +
       '<span class="ticker-timeline"><b>TIMELINE</b><span class="ticker-balls">'+(timeline || '<i class="no-balls">Waiting for ball data</i>')+'</span></span>';
     bar.classList.add("show");
+    hasRendered=true;
   }
 
   function showMsg(msg){
@@ -2036,12 +2821,17 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     matchEndTimer=setTimeout(showMatchEndPhase,delay);
   }
   var matchEndData=null;
+  var cardFetching=false;
   function enterScorecard(d){
-    if (cardShown) return;
-    cardShown=true;bar.classList.remove("show");matchEndData=d;
+    if (cardShown || cardFetching) return;
+    cardFetching=true;matchEndData=d;
     matchEndResult=(d.match_summary||{}).ticker_summary||(d.match_summary||{}).summary||"";
     getJson("sc/"+encodeURIComponent(matchId)).then(function(full){
-      if(!full)return;matchEndFull=full;matchEndPhase=0;showMatchEndPhase();
+      cardFetching=false;
+      // fetch failed: keep the live bar up and simply retry on the next tick
+      if(!full)return;
+      cardShown=true;bar.classList.remove("show");
+      matchEndFull=full;matchEndPhase=0;showMatchEndPhase();
     });
   }
   // Shrink the card so it fits between the top of the frame and the live bar
@@ -2083,7 +2873,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     var total=(inn.total_run!=null?inn.total_run:0)+'/'+(inn.total_wicket!=null?inn.total_wicket:0)
               +' ('+(inn.overs_played!=null?inn.overs_played:0)+')';
     var src=logoSrc(team);
-    var logoTag= src? '<img src="'+esc(src)+'" alt="">' : '<div class="ini" style="background:#262c70">'+abbr(team.name,team.short_name)+'</div>';
+    var logoTag= src? '<img src="'+esc(src)+'" alt="">' : '<div class="ini" style="background:#262c70">'+esc(abbr(team.name,team.short_name))+'</div>';
     return '<div class="sc-inn"><div class="sc-tm">'+logoTag
       +'<span class="nm">'+esc(team.name)+'</span><span class="tot">'+total+'</span></div>'
       +'<div class="sc-cols"><div class="sc-bat"><div class="sc-h">Batting</div>'+batHtml+'</div>'
@@ -2105,8 +2895,9 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
 
   // ---- full-innings card: every batter on top, that innings' bowling below ----
   function innEntry(team, inn){
-    var s=(team.scorecard||[]).filter(function(x){ return x.inning===inn; })[0];
-    var i=(team.innings||[]).filter(function(x){ return x.inning===inn; })[0];
+    var sameInn=function(x){ return Number(x.inning)===Number(inn); };
+    var s=(team.scorecard||[]).filter(sameInn)[0];
+    var i=(team.innings||[]).filter(sameInn)[0];
     return s ? {sc:s, inn:i||{}} : null;
   }
   // team batting in innings `inn` (its scorecard entry holds the opposition's bowling)
@@ -2116,6 +2907,35 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     var b=innEntry(full.team_b, inn);
     return b ? {team:full.team_b, e:b} : null;
   }
+  // Compact end-of-over recap shown after every completed over.
+  function renderOverSummary(d, banner, curInn){
+    var p=pick(d), inn=p.batInn||{}, overValue=parseFloat(inn.overs_played||0)||0;
+    var completed=Math.floor(overValue), recent=String(d.recent_over||"").split("|").pop().trim();
+    var balls=recent?recent.split(/\s+/).filter(Boolean):[];
+    var runs=0, wickets=0;
+    balls.forEach(function(token){
+      var u=String(token).toUpperCase();
+      if(u.indexOf("W")>=0 && u.indexOf("WD")<0) wickets++;
+      var m=u.match(/^(\d+)/);
+      if(m) runs+=parseInt(m[1],10)||0;
+    });
+    var total=(inn.total_run!=null?inn.total_run:0)+'/'+(inn.total_wicket!=null?inn.total_wicket:0);
+    var logo=logoSrc(p.batT), logoTag=logo?'<img src="'+esc(logo)+'" alt="">':'<div class="ini">'+esc(abbr(p.batT&&p.batT.name,p.batT&&p.batT.short_name))+'</div>';
+    var ballHtml=balls.map(function(t){
+      var u=String(t).toUpperCase(), cls=u.indexOf("W")>=0&&u.indexOf("WD")<0?"wkt":(u==="4"?"four":(u==="6"?"six":(u==="0"?"dot":"")));
+      return '<span class="ball '+cls+'">'+esc(t)+'</span>';
+    }).join("");
+    var el=$("scorecard");
+    el.classList.add("splash");
+    el.innerHTML='<div class="sc-card over-summary-card"><div class="sc-head"><span class="t">'+esc(d.tournament_name||"")+'</span><span class="r">OVER '+completed+'</span></div>'
+      +'<div class="sc-note">'+esc(banner||"END OF OVER")+'</div>'
+      +'<div class="sc-tm">'+logoTag+'<span class="nm">'+esc(p.batT&&p.batT.name||"")+'</span><span class="tot">'+total+'</span></div>'
+      +'<div class="over-summary-stats"><span><b>OVER RUNS</b><strong>'+runs+'</strong></span><span><b>WICKETS</b><strong>'+wickets+'</strong></span><span><b>OVERS</b><strong>'+esc(inn.overs_played||completed)+'</strong></span></div>'
+      +'<div class="over-summary-balls">'+(ballHtml||'<span>Ball details unavailable</span>')+'</div></div>';
+    replayCardEntrance(el);
+    fitCard();
+  }
+
   function renderFullCard(full, banner, curInn){
     var bt=battingTeamOf(full, curInn);
     if (!bt){ renderScorecard(full, banner, true, true); return; }
@@ -2151,7 +2971,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     }).join('');
     var src=logoSrc(bt.team);
     var logoTag= src? '<img src="'+esc(src)+'" alt="">'
-      : '<div class="ini" style="background:#262c70">'+abbr(bt.team.name,bt.team.short_name)+'</div>';
+      : '<div class="ini" style="background:#262c70">'+esc(abbr(bt.team.name,bt.team.short_name))+'</div>';
     var head='<div class="sc-head"><span class="t">'+esc(full.tournament_name||"")+'</span>'
       +'<span class="r">'+esc(full.tournament_round_name||"")+'</span></div>';
     var res= banner? '<div class="sc-note">'+esc(banner)+'</div>':'';
@@ -2251,7 +3071,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
 
   // Transparent FOUR / SIX / W graphics and repeating innings-break sequence.
   var fxTimer=null, fxHideTimer=null, breakMode=false, breakTimer=null, breakPhase=0, breakFull=null, breakData=null;
-  var lastEventRuns=null, lastEventWickets=null, lastEventInn=null;
+  var lastEventRuns=null, lastEventWickets=null, lastEventInn=null, lastEventBalls=0;
   function fxShow(kind, html, duration){
     var el=$("broadcastFX");
     if (!el) return;
@@ -2272,7 +3092,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
   }
   function inningsFinished(d){
     var p=pick(d), bi=p.batInn||{}, ms=d.match_summary||{};
-    var max=parseInt(d.overs_per_innings||d.total_overs||d.max_overs||20,10);
+    var max=Math.floor(getMaxOvers(d));
     if (!isFinite(max)||max<1) max=20;
     var ov=parseFloat(bi.overs_played||0)||0;
     var wk=parseInt(bi.total_wicket||0,10)||0;
@@ -2296,9 +3116,9 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     var teamName=chaseTeam&&chaseTeam.name?chaseTeam.name:"Chasing team";
     var defName=firstTeam&&firstTeam.name?firstTeam.name:"Defending team";
     var logo=chaseTeam?logoSrc(chaseTeam):"";
-    var logoTag=logo?'<img src="'+esc(logo)+'" alt="">':'<div class="ini">'+abbr(teamName,chaseTeam&&chaseTeam.short_name)+'</div>';
+    var logoTag=logo?'<img src="'+esc(logo)+'" alt="">':'<div class="ini">'+esc(abbr(teamName,chaseTeam&&chaseTeam.short_name))+'</div>';
     var need=Math.max(0,(parseInt(target,10)||0));
-    var max=parseInt(d.overs_per_innings||d.total_overs||d.max_overs||20,10)||20;
+    var max=Math.floor(getMaxOvers(d))||20;
     var rr=(need/max).toFixed(2);
     var html='<div class="sc-card break-chase-card">'
       +'<div class="sc-head"><span class="t">'+esc(full.tournament_name||"")+'</span><span class="r">INNINGS BREAK • CHASE PREVIEW</span></div>'
@@ -2316,8 +3136,8 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     var name=team&&team.name?team.name:"First innings";
     var runs=parseInt(inn.total_run||0,10)||0, wk=parseInt(inn.total_wicket||0,10)||0;
     var overs=inn.overs_played!=null?inn.overs_played:"0";
-    var balls=parseFloat(overs)||0, rr=balls>0?(runs/balls).toFixed(2):"0.00";
-    var max=parseInt(d.overs_per_innings||d.total_overs||d.max_overs||20,10)||20;
+    var bl=oversToBalls(overs), rr=bl>0?(runs*6/bl).toFixed(2):"0.00";
+    var max=Math.floor(getMaxOvers(d))||20;
     var html='<div class="sc-card break-extra-card"><div class="sc-head"><span class="t">'+esc(full.tournament_name||"")+'</span><span class="r">MATCH UPDATE</span></div>'
       +'<div class="sc-note">INNINGS BREAK</div><div class="break-extra-title">FIRST INNINGS COMPLETE</div>'
       +'<div class="break-extra-score">'+esc(name)+' <strong>'+runs+'/'+wk+'</strong></div>'
@@ -2349,8 +3169,10 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     if (breakTimer) clearTimeout(breakTimer);
     breakTimer=setTimeout(function(){ if (breakMode) showBreakPhase(breakData||d); },duration);
   }
+  var breakLoading=false, latestInn=1;
   function updateInningsBreak(d){
     var cur=parseInt(d.current_inning||1,10)||1;
+    latestInn=cur;
     if (cur>=2){
       breakMode=false; document.body.classList.remove("innings-break"); breakFull=null; breakData=null;
       if (breakTimer){clearTimeout(breakTimer);breakTimer=null;}
@@ -2360,30 +3182,59 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       $("scorecard").classList.remove("show","splash");
       return;
     }
-    if (inningsFinished(d) && !breakMode){
-      breakMode=true; document.body.classList.add("innings-break"); breakPhase=0; breakData=d;
-      // Replace the old "THE CHASE BEGINS" splash with two useful broadcast cards.
-      $("broadcastFX").classList.remove("show");
-      document.body.classList.remove("fx-active");
+    if (inningsFinished(d) && !breakMode && !breakLoading){
+      // Only enter break mode once the scorecard really loaded; on failure the live
+      // bar stays visible and we retry on the next tick instead of a blank screen.
+      breakLoading=true;
       getJson("sc/"+encodeURIComponent(matchId)).then(function(full){
-        if (!breakMode || !full) return;
+        breakLoading=false;
+        if (!full || breakMode || latestInn>=2) return;
+        breakMode=true; document.body.classList.add("innings-break"); breakPhase=0; breakData=d;
+        $("broadcastFX").classList.remove("show");
+        document.body.classList.remove("fx-active");
         breakFull=full; showBreakPhase(d);
       });
     }
     if (breakMode) breakData=d;
   }
+  // All deliveries the feed lists in recent_over ("1 4 | 0 W 6"), oldest -> newest.
+  function ballTokens(d){
+    return String(d.recent_over||"").split("|").join(" ").trim().split(/\s+/).filter(Boolean);
+  }
+  function tokenKind(t){
+    var u=String(t).toUpperCase();
+    if (u.indexOf("W")>=0 && u.indexOf("WD")<0) return "wicket";
+    if (u==="6") return "six";
+    if (u==="4") return "four";
+    return null;
+  }
+  // Fires FOUR / SIX / WICKET only for the delivery that really was one.
+  // Old logic looked at the run jump between polls, so 2+2 showed "FOUR".
+  // Now the newest delivery(ies) must be a 4/6 AND the score must have risen by
+  // at least that much (guards against a recent_over strip that lags the total).
   function detectBoundary(d){
     var p=pick(d), bi=p.batInn||{};
     var runs=parseInt(bi.total_run||0,10)||0;
     var wk=parseInt(bi.total_wicket||0,10)||0;
+    var balls=oversToBalls(bi.overs_played);
     if (lastEventInn!==p.cur || lastEventRuns===null){
-      lastEventInn=p.cur;lastEventRuns=runs;lastEventWickets=wk;return;
+      lastEventInn=p.cur;lastEventRuns=runs;lastEventWickets=wk;lastEventBalls=balls;return;
     }
-    var delta=runs-lastEventRuns, kind=null;
+    var delta=runs-lastEventRuns, newBalls=balls-lastEventBalls, kind=null;
     if (wk>lastEventWickets) kind="wicket";
-    else if (delta>=6) kind="six";
-    else if (delta>=4) kind="four";
-    lastEventRuns=runs;lastEventWickets=wk;
+    else if (delta>0){
+      var toks=ballTokens(d), rank={four:1,six:2};
+      if (toks.length){
+        toks.slice(-Math.max(1,newBalls)).forEach(function(t){
+          var k=tokenKind(t);
+          if ((k==="four"&&delta>=4)||(k==="six"&&delta>=6)){
+            if (!kind || rank[k]>rank[kind]) kind=k;
+          }
+        });
+      } else if (delta>=6) kind="six";      // feed has no ball strip: old behaviour
+      else if (delta>=4) kind="four";
+    }
+    lastEventRuns=runs;lastEventWickets=wk;lastEventBalls=balls;
     if (kind && !breakMode) fxBall(kind);
   }
 
@@ -2401,16 +3252,15 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     return reason;
   }
   function getJson(path){
-    return fetch(apiBase+path,{cache:"no-store"})
-      .then(function(r){ return r.json(); })
+    return fetchJson(apiBase+path,10000)
       .then(function(j){ return (j&&j.status&&j.data)? j.data : null; })
       .catch(function(){ return null; });
   }
   var phaseTimers=[];
   var scorecardHideTimer=null, scorecardSwapTimer=null;
-  var pendingOverCardTimer=null;
   // Dedicated profile timer: independent of general scorecard/over timers.
   var wicketProfileHideTimer=null;
+  var wicketSequenceActive=false;
   function hideWicketProfile(){
     var el=$("scorecard");
     if (wicketProfileHideTimer){ clearTimeout(wicketProfileHideTimer); wicketProfileHideTimer=null; }
@@ -2420,13 +3270,18 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       if (!el.classList.contains("show")) el.innerHTML="";
     },450);
   }
-  function showWicketProfile(full,d,banner,phase){
+  // Classic and Dark: each wicket profile (dismissed + incoming) gets
+  // its own independent five-second display window.
+  var wicketProfileDuration = theme==="broadcast" ? 4000 : 5000;
+  function showWicketProfile(full,d,banner,phase,selectedPlayer){
     var el=$("scorecard");
     if (wicketProfileHideTimer){ clearTimeout(wicketProfileHideTimer); wicketProfileHideTimer=null; }
-    renderWicketProfiles(full,d,banner,phase);
+    renderWicketProfiles(full,d,banner,phase,selectedPlayer);
     el.classList.remove("hide");
     el.classList.add("show","splash");
-    wicketProfileHideTimer=setTimeout(hideWicketProfile,4000);
+    cardUntil=Date.now()+wicketProfileDuration;
+    if (phase==="incoming") wicketSequenceActive=false;
+    wicketProfileHideTimer=setTimeout(hideWicketProfile,wicketProfileDuration);
   }
   function clearPhases(){ phaseTimers.forEach(clearTimeout); phaseTimers=[]; }
   // Splash phases — 1st innings: full card the whole time.  2nd innings:
@@ -2466,40 +3321,31 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       scorecardHideTimer=null;
     },430);
   }
-  function renderWicketProfiles(full, d, banner, phase){
-    var bt=battingTeamOf(full, pick(d).cur);
-    if (!bt) return;
-    var sc=bt.e.sc||{}, batting=(sc.batting||[]);
+  function renderWicketProfiles(full, d, banner, phase, selectedPlayer){
+    var p=pick(d), bt=battingTeamOf(full, p.cur);
+    // Use the live innings as a fallback if the scorecard endpoint has not
+    // published its innings row yet.
+    var sc=bt?(bt.e.sc||{}):(p.batInn||{}), inn=bt?bt.e.inn:(p.batInn||{}), team=bt?bt.team:p.batT;
+    var batting=sc.batting||sc.batsmen||[];
     var dismissed=batting.slice().reverse().find(function(pl){
       var how=String(pl.how_to_out_short_name||pl.how_to_out||"");
       return how && !/not out/i.test(how);
     });
-    var next=(sc.batting||[]).slice().reverse().find(function(x){
+    var next=selectedPlayer||batting.slice().reverse().find(function(x){
       var h=String(x.how_to_out_short_name||x.how_to_out||"");
       return x.name && !h && (!dismissed || normPlayer(x.name)!==normPlayer(dismissed.name));
     })||null;
-    var isOut=phase==="out";
-    var pl=isOut?dismissed:next;
-    var name=pl&&pl.name ? pl.name : (isOut?"Dismissed batter":"Next batter");
+    var isOut=phase==="out", pl=isOut?dismissed:next;
+    var name=pl&&pl.name ? pl.name : (isOut?"Wicket":"New batter");
     var stats=isOut
-      ? '<div class="profile-stats"><span><b>'+(pl.runs||0)+'</b> RUNS</span><span><b>'+(pl.balls||0)+'</b> BALLS</span><span><b>'+(pl.SR||"0.00")+'</b> SR</span><span><b>'+(pl["4s"]||0)+' / '+(pl["6s"]||0)+'</b> 4s / 6s</span></div>'
+      ? '<div class="profile-stats"><span><b>'+(pl&&pl.runs||0)+'</b> RUNS</span><span><b>'+(pl&&pl.balls||0)+'</b> BALLS</span><span><b>'+(pl&&pl.SR||"0.00")+'</b> SR</span><span><b>'+(pl&&pl["4s"]||0)+' / '+(pl&&pl["6s"]||0)+'</b> 4s / 6s</span></div>'
       : '<div class="profile-stats"><span><b>COMING IN</b></span><span>'+(pl&&pl.batting_style?esc(pl.batting_style):'NEW BATTER')+'</span><span>'+(pl&&pl.role?esc(pl.role):'')+'</span></div>';
     var sub=isOut?(pl&&(pl.how_to_out_short_name||pl.how_to_out)||"WICKET"):"READY TO BAT";
     var el=$("scorecard");
     el.classList.add("splash");
-    el.innerHTML='<div class="player-feature '+(isOut?'out':'incoming')+'"><div class="pf-kicker">'+(isOut?'WICKET • PLAYER DISMISSED':'NEXT BATTER')+'</div><div class="pf-name">'+esc(name)+'</div><div class="pf-team">'+esc(bt.team.name||"")+'</div><div class="pf-detail">'+esc(sub)+'</div>'+stats+'<div class="pf-score">'+(bt.e.inn.total_run||0)+'/'+(bt.e.inn.total_wicket||0)+' <small>('+esc(bt.e.inn.overs_played||0)+' ov)</small></div></div>';
+    el.innerHTML='<div class="player-feature '+(isOut?'out':'incoming')+'"><div class="pf-kicker">'+(isOut?'WICKET • PLAYER DISMISSED':'NEXT BATTER')+'</div><div class="pf-name">'+esc(name)+'</div><div class="pf-team">'+esc(team&&team.name||"")+'</div><div class="pf-detail">'+esc(sub)+'</div>'+stats+'<div class="pf-score">'+(inn.total_run||0)+'/'+(inn.total_wicket||0)+' <small>('+esc(inn.overs_played||0)+' ov)</small></div></div>';
     replayCardEntrance(el);
     fitCard();
-  }
-  function selectedIncoming(full, dismissedName, suggestedName){
-    var bt=battingTeamOf(full, pickFromFullInning(full));
-    if (!bt) return null;
-    var rows=bt.e.sc.batting||[];
-    var want=normPlayer(suggestedName||"");
-    return rows.find(function(x){
-      var nm=normPlayer(x.name||""), how=String(x.how_to_out_short_name||x.how_to_out||"");
-      return nm && nm!==normPlayer(dismissedName||"") && existingNames.indexOf(nm)<0 && (!want || nm===want) && !how;
-    })||null;
   }
   function pickFromFullInning(full){
     var cur=full.current_inning||1;
@@ -2507,55 +3353,89 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
   }
   function waitForSelectedBatter(dismissedName, suggestedName, existingNames, done, started){
     var elapsed=Date.now()-started;
-    if (elapsed>120000) return; // wait for operator selection; do not show an unselected profile
-    getJson("sc/"+encodeURIComponent(matchId)).then(function(latest){
-      if (!latest) { phaseTimers.push(setTimeout(function(){waitForSelectedBatter(dismissedName,suggestedName,existingNames,done,started);},700)); return; }
-      var bt=battingTeamOf(latest, latest.current_inning||1), rows=bt&&bt.e.sc.batting||[];
+    if (elapsed>120000) { wicketSequenceActive=false; return; }
+    // Poll the live match feed: the scorer's selected batter appears here
+    // before the scorecard batting table is necessarily refreshed.
+    getJson(encodeURIComponent(matchId)).then(function(latest){
+      if (!latest) { phaseTimers.push(setTimeout(function(){waitForSelectedBatter(dismissedName,suggestedName,existingNames,done,started);},1500)); return; }
+      var live=latest.batsmen||{}, pair=[live.sb,live.nsb].filter(function(x){return x&&x.name;});
       var want=normPlayer(suggestedName||"");
-      var chosen=rows.find(function(x){
-        var nm=normPlayer(x.name||""), how=String(x.how_to_out_short_name||x.how_to_out||"");
-        return nm && nm!==normPlayer(dismissedName||"") && existingNames.indexOf(nm)<0 && (!want || nm===want) && !how;
+      var chosen=pair.find(function(x){
+        var nm=normPlayer(x.name||"");
+        return nm && nm!==normPlayer(dismissedName||"") &&
+          (want ? nm===want : existingNames.indexOf(nm)<0);
       });
-      if (chosen){ cardUntil=Date.now()+4000; done(latest,chosen); return; }
-      phaseTimers.push(setTimeout(function(){waitForSelectedBatter(dismissedName,suggestedName,existingNames,done,started);},700));
+      if(!chosen){
+        var bt=battingTeamOf(latest,latest.current_inning||1), rows=bt&&bt.e.sc.batting||[];
+        chosen=rows.find(function(x){
+          var nm=normPlayer(x.name||""), how=String(x.how_to_out_short_name||x.how_to_out||"");
+          return nm && nm!==normPlayer(dismissedName||"") && !how &&
+            (want ? nm===want : existingNames.indexOf(nm)<0);
+        });
+      }
+      if (chosen){ done(latest,chosen); return; }
+      phaseTimers.push(setTimeout(function(){waitForSelectedBatter(dismissedName,suggestedName,existingNames,done,started);},1500));
     });
   }
   function triggerCard(reason, d){
     var start=Date.now(); clearPhases();
     var cur=pick(d).cur, isWicket=/^Wicket/i.test(reason);
-    cardUntil=start+(isWicket?6000:5000);
-    Promise.all([getJson("sc/"+encodeURIComponent(matchId)),cur>=2&&!isWicket?getJson("cm/"+encodeURIComponent(matchId)):Promise.resolve(null)]).then(function(res){
+    if (theme!=="broadcast") wicketSequenceActive=isWicket;
+    var overAtTrigger=Math.floor(parseFloat((pick(d).batInn||{}).overs_played||0)||0);
+    var needsWormData=!isWicket && theme!=="broadcast" && overAtTrigger>0 && overAtTrigger%5===0;
+    // Keep the phase alive while scorecard/commentary requests are in flight.
+    cardUntil=start+(isWicket?(2000+2*wicketProfileDuration+1000):30000);
+    Promise.all([getJson("sc/"+encodeURIComponent(matchId)),needsWormData?getJson("cm/"+encodeURIComponent(matchId)):Promise.resolve(null)]).then(function(res){
       var full=res[0],cm=res[1]; if(!full)return;
       var delayBase=isWicket?2000:0;
       var at=function(ms,fn){phaseTimers.push(setTimeout(function(){if(Date.now()<cardUntil)fn();},Math.max(0,start+delayBase+ms-Date.now())));};
       if(isWicket){
         var bt=battingTeamOf(full,cur), rows=bt&&bt.e.sc.batting||[];
-        var existingNames=rows.map(function(x){return normPlayer(x.name||"");});
+        var livePair=[d.batsmen&&d.batsmen.sb,d.batsmen&&d.batsmen.nsb].filter(function(x){return x&&x.name;});
+        var existingNames=livePair.map(function(x){return normPlayer(x.name||"");});
         var dismissed=rows.slice().reverse().find(function(pl){var h=String(pl.how_to_out_short_name||pl.how_to_out||"");return h&&!/not out/i.test(h);});
+        if(!dismissed && livePair.length) dismissed=livePair[0];
         var waiting=bt&&bt.e.sc.to_be_bat||[], suggested=waiting[0];
         if(typeof suggested==='object') suggested=suggested.name;
         at(0,function(){
           showWicketProfile(full,d,reason,"out");
-          cardUntil=Date.now()+4000;
-          // After exactly 4 seconds hide the dismissed batter card, then wait
-          // for the operator to select the incoming batter.
+          cardUntil=Date.now()+wicketProfileDuration;
+          // Keep the dismissed profile visible for five seconds, then wait
+          // for the scorer's newly selected batter in the live match feed.
           phaseTimers.push(setTimeout(function(){
             hideWicketProfile();
-            waitForSelectedBatter(dismissed&&dismissed.name,suggested,existingNames,function(latest){
-              showWicketProfile(latest,d,reason,"incoming");
-              cardUntil=Date.now()+4000;
+            waitForSelectedBatter(dismissed&&dismissed.name,suggested,existingNames,function(latest,chosen){
+              showWicketProfile(latest,d,reason,"incoming",chosen);
+              cardUntil=Date.now()+wicketProfileDuration;
             },Date.now());
-          },4000));
+          },wicketProfileDuration));
         });
         return;
       }
-      // All end-of-over tables use the same 7-second display window.
-      // On every third over in innings 2, each of the three panels
-      // stays visible for 7 seconds, with consistent entrance/exit effects.
-      var overTableMs=7000;
-      cardUntil=start+overTableMs;
-      at(0,function(){renderFullCard(full,reason,cur);});
-      if(cur>=2&&cm){var co=Math.floor(parseFloat((pick(d).batInn||{}).overs_played||0)||0);if(co>=3&&co%3===0){at(overTableMs,function(){renderScorecard(full,reason,true,true);});at(overTableMs*2,function(){renderWorm(full,cm,reason);});cardUntil=start+overTableMs*3;}}
+      // Preserve Broadcast's existing end-of-over card behavior.
+      if(theme==="broadcast"){
+        cardUntil=start+7000;
+        at(0,function(){renderFullCard(full,reason,cur);});
+        return;
+      }
+      // Classic/Dark rotation: short over recap every over, full batting +
+      // bowling card every 3 overs, and worm graph every 5 overs.
+      // Milestone cards run sequentially after the five-second over recap.
+      var overSummaryMs=5000, milestoneCardMs=7000;
+      var co=overAtTrigger;
+      var showBatBowl=(co>0 && co%3===0);
+      var showWorm=(co>0 && co%5===0 && !!cm && wormSeries(full,cm).length>0);
+      var nextAt=overSummaryMs;
+      var totalMs=overSummaryMs+(showBatBowl?milestoneCardMs:0)+(showWorm?milestoneCardMs:0);
+      cardUntil=start+totalMs;
+      at(0,function(){renderOverSummary(d,reason,cur);});
+      if(showBatBowl){
+        at(nextAt,function(){renderFullCard(full,reason,cur);});
+        nextAt+=milestoneCardMs;
+      }
+      if(showWorm){
+        at(nextAt,function(){renderWorm(full,cm,reason);});
+      }
     });
   }
 
@@ -2576,38 +3456,34 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       });
   }
 
+  var ticking=false, hasRendered=false;
   function tick(){
-    fetch(apiBase+encodeURIComponent(matchId),{cache:"no-store"})
-      .then(function(r){ return r.json(); })
+    if (ticking) return;                     // previous poll still running: skip, never stack requests
+    ticking=true;
+    fetchJson(apiBase+encodeURIComponent(matchId),10000)
       .then(function(j){
         // No scorecard yet (camera runs before scoring starts): friendly
         // message only — never the upstream "We faced an issue…" error.
-        if (!(j && j.status && j.data)) { showMsg("Scoring of this match is yet to begin"); return; }
+        // Once a frame has been drawn, a bad/empty reply just keeps that frame.
+        if (!(j && j.status && j.data)) { if (!hasRendered) showMsg("Scoring of this match is yet to begin"); return; }
         var d=j.data;
         if (debugCard){ render(d); showDebugCard(d); return; }
-        if (isEnded(d)) { enterScorecard(d); return; }
+        if (isEnded(d)) { enterScorecard(d); if (!cardShown) render(d); return; }
         updateInningsBreak(d);
         if (!breakMode) detectBoundary(d);
         var reason = (!breakMode && autoCard) ? detectTriggers(d) : null;
-        if (reason) {
-          if (/^End of over/.test(reason)) {
-            // Two-second pause before the over graphic enters.
-            if (pendingOverCardTimer) clearTimeout(pendingOverCardTimer);
-            pendingOverCardTimer = setTimeout(function(){
-              pendingOverCardTimer = null;
-              triggerCard(reason, d);
-            }, 0);
-          } else {
-            if (pendingOverCardTimer) { clearTimeout(pendingOverCardTimer); pendingOverCardTimer=null; }
-            triggerCard(reason, d);
-          }
-        }
+        if (reason) triggerCard(reason, d);
         if (!breakMode) {
           render(d);
-          if (Date.now() >= cardUntil){ clearPhases(); hideScorecardAnimated(); }
+          if (Date.now() >= cardUntil && !wicketSequenceActive){ clearPhases(); hideScorecardAnimated(); }
         }
       })
-      .catch(function(e){ showMsg(String(e)); });
+      .catch(function(e){
+        // never paint a raw JS/network error on the live stream
+        if (window.console) console.error("ticker:", e);
+        if (!hasRendered) showMsg("Waiting for match data…");
+      })
+      .then(function(){ ticking=false; });
   }
   function loadJson(u){ return fetch(u,{cache:"force-cache"})
     .then(function(r){ return r.ok ? r.json() : {}; }).catch(function(){ return {}; }); }
