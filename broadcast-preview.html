@@ -2327,6 +2327,155 @@
     #scorecard .over-summary-balls .ball{min-width:29px;height:30px;padding:0 5px;font-size:13px;}
   }
 
+
+  /* Broadcast theme: match the supplied full-width IPL score strip reference. */
+  body.theme-broadcast #bar{
+    left:0;right:0;bottom:0;height:150px;border-radius:0;overflow:hidden;
+    display:flex;align-items:stretch;gap:0;padding:0;box-sizing:border-box;
+    background:linear-gradient(180deg,#080d14 0%,#030609 100%);
+    color:#f4f6fb;border:0;border-top:3px solid #d9ad2a;
+    box-shadow:0 -5px 18px rgba(0,0,0,.42);backdrop-filter:none;
+  }
+  body.theme-broadcast #bar:after{
+    content:"";position:absolute;left:6.2%;right:6.2%;bottom:0;height:3px;
+    background:#d9ad2a;pointer-events:none;
+  }
+  body.theme-broadcast #bar .logo{
+    width:7.1%;flex:0 0 7.1%;height:100%;box-sizing:border-box;
+    background:linear-gradient(145deg,#102746,#07162b);
+    border:0;position:relative;clip-path:none;
+  }
+  body.theme-broadcast #bar .logo:first-child{
+    clip-path:polygon(0 0,100% 0,100% 100%,0 100%);
+  }
+  body.theme-broadcast #bar .logo:last-child{
+    clip-path:polygon(0 0,100% 0,100% 100%,0 100%);
+  }
+  body.theme-broadcast #bar .logo:after{display:none;}
+  body.theme-broadcast #bar .logo img,
+  body.theme-broadcast #bar .logo .ini{
+    width:58px;height:58px;box-sizing:border-box;border:3px solid #e7bb35;
+    border-radius:50%;box-shadow:0 1px 8px #000;background:#f4f5f7;
+    color:#14243c;font-size:20px;font-weight:900;
+  }
+  body.theme-broadcast #bar .players{
+    display:flex;flex:1 1 0;min-width:0;max-width:none;width:auto;height:100%;
+    box-sizing:border-box;padding:12px 18px;gap:9px;justify-content:center;
+    flex-direction:column;background:#050a11;overflow:hidden;color:#fff;
+  }
+  body.theme-broadcast #bar .players.right{align-items:flex-start;text-align:left;}
+  body.theme-broadcast #bar .players .prow{
+    display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;
+    align-items:start;gap:2px;width:100%;min-width:0;max-width:100%;
+    white-space:nowrap;line-height:1.12;
+  }
+  body.theme-broadcast #bar .players .strike{display:none;}
+  body.theme-broadcast #bar .players .prow .nm{
+    display:block;width:100%;font-size:clamp(15px,1.25vw,21px);
+    line-height:1.12;color:#f2f4f8;font-weight:800;overflow:hidden;
+    text-overflow:ellipsis;white-space:nowrap;
+  }
+  body.theme-broadcast #bar .players .prow .rb{
+    display:block;font-size:clamp(16px,1.35vw,23px);line-height:1.12;
+    color:#f2c83f;font-weight:900;font-variant-numeric:tabular-nums;
+  }
+  body.theme-broadcast #bar .players .prow .rb small{
+    color:#f2c83f;font-size:.78em;font-weight:800;margin-left:5px;
+  }
+  body.theme-broadcast #bar .center{
+    flex:0 0 35%;width:35%;min-width:0;height:100%;padding:7px 0 0;
+    box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr);
+    grid-template-rows:minmax(0,1fr) 55px;gap:0;align-items:stretch;
+  }
+  body.theme-broadcast #bar .ctop{display:none;}
+  body.theme-broadcast #bar .pill{
+    grid-column:1;grid-row:1;width:100%;height:100%;min-width:0;
+    display:flex;align-items:stretch;border:2px solid #dcb12f;
+    border-radius:12px;overflow:hidden;background:#102747;box-shadow:none;
+  }
+  body.theme-broadcast #bar .pill .sc.broadcast-scorebox{
+    width:100%;padding:4px 12px;box-sizing:border-box;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:3px;background:linear-gradient(110deg,#112b4c,#10223d);
+  }
+  body.theme-broadcast #bar .broadcast-teamline{
+    color:#f0c33c;font-size:clamp(13px,1.1vw,18px);font-weight:900;
+    letter-spacing:.55px;text-transform:uppercase;line-height:1.1;
+    max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  body.theme-broadcast #bar .broadcast-scoreline{
+    display:flex;align-items:center;justify-content:center;gap:18px;
+    width:100%;white-space:nowrap;
+  }
+  body.theme-broadcast #bar .broadcast-scoreline .score{
+    color:#f7f8fb;font-size:clamp(26px,2.2vw,37px);font-weight:900;
+    line-height:1;font-variant-numeric:tabular-nums;
+  }
+  body.theme-broadcast #bar .broadcast-scoreline .broadcast-sep{
+    color:#f7f8fb;font-size:22px;font-weight:900;
+  }
+  body.theme-broadcast #bar .broadcast-scoreline .ov{
+    color:#f7f8fb;font-size:clamp(21px,1.8vw,30px);font-weight:900;
+    line-height:1;font-variant-numeric:tabular-nums;
+  }
+  body.theme-broadcast #bar .csub{
+    grid-column:1;grid-row:2;min-width:0;width:100%;height:55px;margin:0;
+    padding:0 14px;box-sizing:border-box;display:flex;align-items:center;
+    justify-content:space-between;gap:12px;border:0;border-radius:0;
+    background:#080f1c;color:#f4f6fb;white-space:nowrap;overflow:hidden;
+    font-size:clamp(11px,.95vw,15px);letter-spacing:.3px;
+  }
+  body.theme-broadcast #bar .broadcast-target{
+    flex:0 0 auto;color:#f6f7fa;font-size:clamp(13px,1.05vw,18px);
+    font-weight:900;letter-spacing:.35px;
+  }
+  body.theme-broadcast #bar .broadcast-last-label{
+    flex:0 0 auto;color:#c8d0dc;font-size:clamp(10px,.8vw,13px);
+    font-weight:800;letter-spacing:.4px;
+  }
+  body.theme-broadcast #bar .ticker-timeline{
+    display:flex;align-items:center;min-width:0;overflow:hidden;
+  }
+  body.theme-broadcast #bar .ticker-balls{display:inline-flex;align-items:center;gap:5px;min-width:0;}
+  body.theme-broadcast #bar .ticker-balls .ball{
+    min-width:31px;height:27px;padding:0 5px;border-radius:4px;
+    font-size:14px;font-weight:900;background:#1b2c43;color:#f5f7fb;
+    border:0;box-shadow:none;
+  }
+  body.theme-broadcast #bar .ticker-balls .ball.four{background:#1763a8;}
+  body.theme-broadcast #bar .ticker-balls .ball.six{background:#9a6a16;}
+  body.theme-broadcast #bar .ticker-balls .ball.wkt{background:#b51f31;}
+  body.theme-broadcast #bar .ticker-balls .ball.dot{background:#243449;color:#c4cfdd;}
+  @media(max-width:900px){
+    body.theme-broadcast #bar{height:124px;}
+    body.theme-broadcast #bar .logo{width:8%;flex-basis:8%;}
+    body.theme-broadcast #bar .logo img,body.theme-broadcast #bar .logo .ini{width:46px;height:46px;}
+    body.theme-broadcast #bar .players{padding:8px 9px;gap:7px;}
+    body.theme-broadcast #bar .center{flex-basis:36%;width:36%;grid-template-rows:minmax(0,1fr) 46px;padding-top:5px;}
+    body.theme-broadcast #bar .csub{height:46px;padding:0 7px;gap:6px;}
+    body.theme-broadcast #bar .ticker-balls{gap:3px;}
+    body.theme-broadcast #bar .ticker-balls .ball{min-width:22px;height:22px;font-size:11px;}
+    body.theme-broadcast #bar .broadcast-scoreline{gap:8px;}
+  }
+  @media(max-width:560px){
+    body.theme-broadcast #bar{height:108px;}
+    body.theme-broadcast #bar .logo{width:11%;flex-basis:11%;}
+    body.theme-broadcast #bar .players{padding:6px 5px;gap:5px;}
+    body.theme-broadcast #bar .players .prow .nm{font-size:10px;}
+    body.theme-broadcast #bar .players .prow .rb{font-size:12px;}
+    body.theme-broadcast #bar .center{flex-basis:34%;width:34%;grid-template-rows:minmax(0,1fr) 40px;padding-top:4px;}
+    body.theme-broadcast #bar .broadcast-teamline{font-size:10px;}
+    body.theme-broadcast #bar .broadcast-scoreline{gap:4px;}
+    body.theme-broadcast #bar .broadcast-scoreline .score{font-size:17px;}
+    body.theme-broadcast #bar .broadcast-scoreline .ov{font-size:13px;}
+    body.theme-broadcast #bar .broadcast-scoreline .broadcast-sep{font-size:12px;}
+    body.theme-broadcast #bar .csub{height:40px;padding:0 3px;gap:4px;}
+    body.theme-broadcast #bar .broadcast-target{font-size:9px;}
+    body.theme-broadcast #bar .broadcast-last-label{font-size:8px;}
+    body.theme-broadcast #bar .ticker-balls{gap:2px;}
+    body.theme-broadcast #bar .ticker-balls .ball{min-width:14px;height:17px;font-size:8px;padding:0 2px;}
+  }
+
 </style>
 </head>
 <body>
@@ -2336,9 +2485,9 @@
     <div class="center">
       <div class="ctop" id="ctop"></div>
       <div class="pill" id="pill"></div>
+      <div class="csub" id="csub"></div>
     </div>
     <div class="players right" id="bowl"></div>
-    <div class="csub" id="csub"></div>
     <div class="logo" id="logoR"></div>
   </div>
   <div id="scorecard"></div>
@@ -2558,7 +2707,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     var bw=(d.bowlers||{}).sb;
     // toss done but batters/bowler not yet picked in the scoring app
     var notStarted = !(sb&&sb.name) && !(bw&&bw.name);
-    var bowlHtml = bowlRow(bw);
+    var bowlHtml = bowlRow(bw) + (theme==="broadcast" ? bowlRow((d.bowlers||{}).nsb) : "");
     $("bat").innerHTML = batHtml || '<div class="prow"><span class="nm">Batting details unavailable</span></div>';
     $("bowl").innerHTML = bowlHtml || '<div class="prow"><span class="nm">Bowling details unavailable</span></div>';
     $("bat").classList.add("show-players");
@@ -2572,6 +2721,12 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       var bowlLabel=(p.bowT&&(p.bowT.short_name||p.bowT.name))||"BOWL";
       $("pill").innerHTML =
         '<div class="sc classic-scorebox"><div class="classic-teamline"><span class="classic-bat-team">'+esc(batLabel)+'</span><b>VS</b><span class="classic-bowl-team">'+esc(bowlLabel)+'</span></div><div class="classic-scoreline"><span class="score">'+score+'</span><span class="ov">'+ov+' OV</span></div></div>';
+    } else if (theme==="broadcast") {
+      var broadcastTeam=(p.batT&&(p.batT.name||p.batT.short_name))||"LIVE MATCH";
+      $("pill").innerHTML =
+        '<div class="sc broadcast-scorebox"><div class="broadcast-teamline">'+esc(broadcastTeam)+'</div>' +
+        '<div class="broadcast-scoreline"><span class="score">'+(bi.total_run!=null?bi.total_run:0)+'/'+(bi.total_wicket!=null?bi.total_wicket:0)+'</span>' +
+        '<span class="broadcast-sep">•</span><span class="ov">'+esc(ov)+' OV</span></div></div>';
     } else {
       $("pill").innerHTML =
         '<div class="sc"><span class="score">'+score+'</span><span class="ov">'+esc(ov)+' ov</span></div>';
@@ -2721,10 +2876,27 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     }
     var maxOversForSide=getMaxOvers(d);
     if(!isFinite(maxOversForSide)||maxOversForSide<=0)maxOversForSide=20;
-    $("bowl").innerHTML = bowlRow(bw);
-    sub.innerHTML = '<span class="ticker-stat">'+target+'</span><span class="ticker-stat chase-requirements">' +
-      (sub.classList.contains('chase') ? '<span class="need-line">'+secondary+'</span><span class="rrr-line">RRR '+esc(chaseSnapshot.rrr)+'</span>' : secondary) + '</span>' +
-      '<span class="ticker-timeline"><b>TIMELINE</b><span class="ticker-balls">'+(timeline || '<i class="no-balls">Waiting for ball data</i>')+'</span></span>';
+    $("bowl").innerHTML = bowlRow(bw) + (theme==="broadcast" ? bowlRow((d.bowlers||{}).nsb) : "");
+    if (theme==="broadcast") {
+      var targetValue = p.cur>=2 && chaseSnapshot ? chaseSnapshot.target :
+        numVal(ms,['target','target_run','innings_target']);
+      var lastSix = String(d.recent_over||"").split("|").join(" ").trim().split(/\\s+/).filter(Boolean).slice(-6);
+      var lastSixHtml = lastSix.map(function(t){
+        var u=t.toUpperCase(), cls="ball";
+        if(u.indexOf("W")>=0 && u.indexOf("WD")<0) cls+=" wkt";
+        else if(u==="4") cls+=" four";
+        else if(u==="6") cls+=" six";
+        else if(u==="0") cls+=" dot";
+        return '<span class="'+cls+'">'+esc(t)+'</span>';
+      }).join("");
+      sub.innerHTML = '<span class="ticker-stat broadcast-target">TARGET '+(targetValue==null?'—':esc(targetValue))+'</span>' +
+        '<span class="broadcast-last-label">LAST 6 BALLS</span>' +
+        '<span class="ticker-timeline"><span class="ticker-balls">'+(lastSixHtml||'<i class="no-balls">—</i>')+'</span></span>';
+    } else {
+      sub.innerHTML = '<span class="ticker-stat">'+target+'</span><span class="ticker-stat chase-requirements">' +
+        (sub.classList.contains('chase') ? '<span class="need-line">'+secondary+'</span><span class="rrr-line">RRR '+esc(chaseSnapshot.rrr)+'</span>' : secondary) + '</span>' +
+        '<span class="ticker-timeline"><b>TIMELINE</b><span class="ticker-balls">'+(timeline || '<i class="no-balls">Waiting for ball data</i>')+'</span></span>';
+    }
     bar.classList.add("show");
     hasRendered=true;
   }
