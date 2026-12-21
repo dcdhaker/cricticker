@@ -3558,16 +3558,16 @@
     box-shadow:0 0 9px #ff334f99,inset 0 0 0 1px #ffffff40!important;
   }
   body.theme-broadcast #scorecard.show{
-    animation:tvCardIn .78s cubic-bezier(.18,.78,.22,1) both!important;
+    animation:tvCardIn .95s cubic-bezier(.18,.78,.22,1) both!important;
   }
   body.theme-broadcast #scorecard.hide{
-    animation:tvCardOut .62s cubic-bezier(.4,0,.8,.2) both!important;
+    animation:tvCardOut .72s cubic-bezier(.4,0,.8,.2) both!important;
   }
   body.theme-broadcast #scorecard.show .sc-head .t,
   body.theme-broadcast #scorecard.show .sc-head .r,
   body.theme-broadcast #scorecard.show .opening-pair-title,
   body.theme-broadcast #scorecard.show .pf-kicker{
-    animation-duration:.55s!important;
+    animation-duration:.68s!important;
   }
   body.theme-broadcast #scorecard.show .sc-card > :not(.sc-head),
   body.theme-broadcast #scorecard.show .opening-player,
@@ -3577,10 +3577,23 @@
   body.theme-broadcast #scorecard.show .pf-detail,
   body.theme-broadcast #scorecard.show .pf-score,
   body.theme-broadcast #scorecard.show .profile-stats{
-    animation-duration:.62s!important;
+    animation-duration:.82s!important;
   }
 
 
+  /* Broadcast wicket profiles: stronger player-card reveal and a longer readable hold. */
+  body.theme-broadcast #scorecard.show .player-feature{
+    animation:broadcastPlayerCardIn .9s cubic-bezier(.16,.82,.24,1) both;
+    transform-origin:50% 60%;
+  }
+  body.theme-broadcast #scorecard.show .player-feature:before{
+    animation-duration:1.65s!important;
+  }
+  @keyframes broadcastPlayerCardIn{
+    0%{opacity:0;transform:translate3d(0,30px,0) scale(.94);filter:blur(8px)}
+    68%{opacity:1;transform:translate3d(0,-4px,0) scale(1.015);filter:blur(0)}
+    100%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
+  }
   /* Broadcast-only layout correction: reclaim timeline space and keep batter names fixed. */
   body.theme-broadcast #bar>.csub .chase-requirements{
     position:relative!important;left:-4px!important;
@@ -4777,7 +4790,8 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
   }
   // Classic and Dark: each wicket profile (dismissed + incoming) gets
   // its own independent five-second display window.
-  var wicketProfileDuration = theme==="broadcast" ? 5500 : 5000;
+  var wicketProfileDuration = theme==="broadcast" ? 7600 : 5000;
+  var scorecardAnimationMs = theme==="broadcast" ? 720 : 560;
   function showWicketProfile(full,d,banner,phase,selectedPlayer){
     var el=$("scorecard");
     if (wicketProfileHideTimer){ clearTimeout(wicketProfileHideTimer); wicketProfileHideTimer=null; }
@@ -4806,7 +4820,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
         void el.offsetWidth;
         el.classList.add("show");
         scorecardSwapTimer=null;
-      },560);
+      },scorecardAnimationMs);
     }else{
       el.classList.remove("show");
       void el.offsetWidth;
@@ -4824,7 +4838,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     scorecardHideTimer=setTimeout(function(){
       if(el.classList.contains("hide")) el.classList.remove("show","splash","hide");
       scorecardHideTimer=null;
-    },560);
+    },scorecardAnimationMs);
   }
   function renderWicketProfiles(full, d, banner, phase, selectedPlayer){
     var p=pick(d), bt=battingTeamOf(full, p.cur);
