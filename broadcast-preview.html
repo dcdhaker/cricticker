@@ -2919,6 +2919,23 @@
     body.theme-broadcast #bar .broadcast-timeline .ball{min-width:11px!important;height:13px!important;font-size:7px!important;padding:0 1px!important;}
   }
 
+
+
+  /* Broadcast timeline: pin the newest ball to the right edge.
+     As each new ball arrives, the existing balls move left naturally. */
+  body.theme-broadcast #bar .broadcast-timeline{
+    justify-content:flex-end!important;
+    direction:ltr!important;
+  }
+  body.theme-broadcast #bar .broadcast-timeline .ticker-balls{
+    display:inline-flex!important;
+    justify-content:flex-end!important;
+    flex-direction:row!important;
+    direction:ltr!important;
+    margin-left:auto!important;
+    overflow:hidden!important;
+  }
+
 </style>
 </head>
 <body>
