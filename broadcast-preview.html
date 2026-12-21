@@ -2810,7 +2810,12 @@
   body.theme-broadcast #bar .broadcast-metric.target b{color:#ffe18a;font-size:1.12em;}
   /* Keep the full chase rate labels and values on one horizontal line. */
   body.theme-broadcast #bar .broadcast-metric.chase-rate{flex-direction:row!important;flex-wrap:nowrap!important;justify-content:center!important;gap:3px!important;white-space:nowrap!important;font-size:clamp(6px,.68vw,10px)!important;}
-  body.theme-broadcast #bar .broadcast-metric.chase-rate{position:relative!important;left:-4px!important;}
+  /* Keep rotating Target/Need and RRR/CRR labels aligned from the left edge. */
+  body.theme-broadcast #bar .broadcast-metric.chase-primary,
+  body.theme-broadcast #bar .broadcast-metric.chase-rate{
+    justify-content:flex-start!important;text-align:left!important;
+  }
+  body.theme-broadcast #bar .broadcast-metric.chase-rate{position:static!important;left:auto!important;}
   body.theme-broadcast #bar .broadcast-metric.chase-rate b{display:inline!important;flex:0 0 auto!important;max-width:none!important;white-space:nowrap!important;}
   @media(max-width:700px){body.theme-broadcast #bar .broadcast-metric.chase-rate{font-size:5.5px!important;gap:2px!important;letter-spacing:-.15px!important;}}
   body.theme-broadcast #bar .broadcast-divider{height:15px;width:1px;flex:0 0 1px;background:#52677d;}
@@ -3586,7 +3591,7 @@
   body.theme-broadcast #bar>.csub .rrr-line{
     position:relative!important;left:-4px!important;
   }
-  body.theme-broadcast #bar>#bat{gap:6px!important;}
+  body.theme-broadcast #bar>#bat{gap:3px!important;}
   body.theme-broadcast #bar>#bat .prow{
     position:relative!important;transform:none!important;
   }
@@ -3605,7 +3610,7 @@
     transform:none!important;
   }
   body.theme-broadcast #bar>#bat .prow .rb{margin-left:17px!important;}
-  body.theme-broadcast #bar .broadcast-scoreline{top:2px!important;}
+  body.theme-broadcast #bar .broadcast-scoreline{top:4px!important;}
   body.theme-broadcast #bar>#bowl .prow{transform:translateY(4px)!important;}
 
 </style>
