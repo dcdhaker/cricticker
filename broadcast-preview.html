@@ -3160,21 +3160,6 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     return '<div class="prow bowler-stack"><span class="nm">'+esc(b.name)+'</span>'
       + '<span class="rb">'+figs+'<small> • '+(b.overs!=null?b.overs:0)+' OV</small></span></div>';
   }
-  function ballsHtml(recent){
-    if (!recent) return "";
-    var segs = String(recent).split("|");
-    // last segment = current over; keep every delivery (wides/no-balls make it >6)
-    var over = segs[segs.length-1].trim().split(/\s+/).filter(Boolean);
-    return '<div class="balls">' + over.map(function(t){
-      var u = t.toUpperCase(), cls="ball";
-      if (u.indexOf("W")>=0 && u.indexOf("WD")<0) cls+=" wkt";
-      else if (u==="4") cls+=" four";
-      else if (u==="6") cls+=" six";
-      else if (u==="0") cls+=" dot";
-      return '<span class="'+cls+'">'+esc(t)+'</span>';
-    }).join("") + '</div>';
-  }
-
   // "Toss: Apex Blues opt to field" -> "Apex Blues won the toss and selected bowling"
   function tossLine(d){
     var t=String(d.toss_details||"").replace(/^toss:\s*/i,"").trim();
@@ -3188,42 +3173,12 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
   function normPlayer(s){
     return norm(String(s||"").replace(/\((?:c|wk|c\s*&\s*wk)\)/gi," "));
   }
-  // A newly selected bowler hasn't bowled yet when the most recent ball in the
-  // commentary feed ("<bowler> to <batsman>, ...") was bowled by someone else —
-  // the ball strip would still be the previous bowler's over.
-  function overNotStarted(d, bw){
-    if (!bw || !bw.name || (bw.balls||0)!==0) return false;
-    var last=(d.commentary&&d.commentary[0])||{};
-    var m=String(last.commentary||"").match(/^(.*?)\s+to\s+/);
-    if (!m) return false;
-    return normPlayer(m[1])!==normPlayer(bw.name);
-  }
-
   function pick(d){
     var cur = d.current_inning || 1;
     function lastInn(t){ return (t.innings&&t.innings.length)?t.innings[t.innings.length-1]:{}; }
     var a=d.team_a, b=d.team_b, aInn=lastInn(a), bInn=lastInn(b);
     if (bInn.inning===cur) return {cur:cur, batT:b, bowT:a, batInn:bInn};
     return {cur:cur, batT:a, bowT:b, batInn:aInn};
-  }
-
-  // Show team names until the first delivery of the over; then keep players
-  // visible for the remainder of that over.
-  var sideOverKey = null;
-  var sideShowPlayers = false;
-  function updateSideViews(d, p){
-    var inn = p.batInn || {};
-    var overValue = parseFloat(inn.overs_played || 0) || 0;
-    var completedOvers = Math.floor(overValue);
-    var ballInOver = Math.round((overValue - completedOvers) * 10);
-    var overKey = String(p.cur) + ":" + String(completedOvers);
-    if (sideOverKey !== overKey){
-      sideOverKey = overKey;
-      sideShowPlayers = false;
-    }
-    if (ballInOver > 0) sideShowPlayers = true;
-    $("bat").classList.toggle("show-players", sideShowPlayers);
-    $("bowl").classList.toggle("show-players", sideShowPlayers);
   }
 
   function render(d){
@@ -4101,10 +4056,6 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     el.innerHTML='<div class="player-feature '+(isOut?'out':'incoming')+'"><div class="pf-kicker">'+(isOut?'WICKET • PLAYER DISMISSED':'NEXT BATTER')+'</div><div class="pf-name">'+esc(name)+'</div><div class="pf-team">'+esc(team&&team.name||"")+'</div><div class="pf-detail">'+esc(sub)+'</div>'+stats+'<div class="pf-score">'+(inn.total_run||0)+'/'+(inn.total_wicket||0)+' <small>('+esc(inn.overs_played||0)+' ov)</small></div></div>';
     replayCardEntrance(el);
     fitCard();
-  }
-  function pickFromFullInning(full){
-    var cur=full.current_inning||1;
-    return cur;
   }
   function waitForSelectedBatter(dismissedName, suggestedName, existingNames, done, started){
     var elapsed=Date.now()-started;
