@@ -3309,6 +3309,24 @@
     box-sizing:border-box!important;
   }
 
+
+  /* Broadcast score header: team name followed by score on the same line. */
+  body.theme-broadcast #bar .pill .broadcast-scorebox{
+    display:flex!important;flex-direction:row!important;
+    flex-wrap:nowrap!important;align-items:center!important;
+    justify-content:center!important;gap:10px!important;
+  }
+  body.theme-broadcast #bar .pill .broadcast-teamline{
+    order:1!important;display:block!important;width:auto!important;
+    flex:0 1 auto!important;text-align:right!important;
+    white-space:nowrap!important;
+  }
+  body.theme-broadcast #bar .pill .broadcast-scoreline{
+    order:2!important;display:flex!important;width:auto!important;
+    flex:0 0 auto!important;justify-content:flex-start!important;
+    white-space:nowrap!important;
+  }
+
 </style>
 </head>
 <body>
