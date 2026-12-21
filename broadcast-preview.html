@@ -3432,6 +3432,8 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
 
   var $ = function(id){ return document.getElementById(id); };
   var bar = $("bar");
+  // Classic and Dark keep the original sibling placement; Broadcast owns csub inside .center.
+  if (theme !== "broadcast") bar.insertBefore($("csub"), $("logoR"));
 
   // ?bg=<hex> recolours only the DARK theme bar; Broadcast has its own fixed palette.
   function applyBg(hex){
