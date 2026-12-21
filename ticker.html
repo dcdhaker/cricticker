@@ -2345,6 +2345,15 @@
   <div id="broadcastFX" aria-live="polite"></div>
 
 <script>
+/* Route Broadcast requests to the maintained Broadcast preview implementation.
+   Classic and Dark continue using this ticker file unchanged. */
+(function(){
+  var params = new URLSearchParams(location.search);
+  var requested = (params.get("theme") || "classic").toLowerCase().replace(/[^a-z]/g,"");
+  if (requested === "broadcast") {
+    location.replace("broadcast-preview.html" + location.search + location.hash);
+  }
+})();
 (function(){
   // ---- one-time config: your deployed Cloudflare Worker proxy ----------
 var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
