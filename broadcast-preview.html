@@ -4949,10 +4949,11 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     var overAtTrigger=Math.floor(parseFloat((pick(d).batInn||{}).overs_played||0)||0);
     var needsWormData=!isWicket && overAtTrigger>5 && overAtTrigger%3===0;
     // Keep the phase alive while scorecard/commentary requests are in flight.
-    cardUntil=start+(isWicket?(2000+2*wicketProfileDuration+1000):30000);
+    cardUntil=start+(isWicket?((theme==="broadcast"?5700:2000)+2*wicketProfileDuration+scorecardAnimationMs+1500):30000);
     Promise.all([getJson("sc/"+encodeURIComponent(matchId)),needsWormData?getJson("cm/"+encodeURIComponent(matchId)):Promise.resolve(null)]).then(function(res){
       var full=res[0],cm=res[1]; if(!full)return;
-      var delayBase=isWicket?2000:0;
+      // Wait until the 4/6/W overlay has completely disappeared before showing the dismissed-player table.
+      var delayBase=isWicket?(theme==="broadcast"?5700:2000):0;
       var at=function(ms,fn){phaseTimers.push(setTimeout(function(){if(Date.now()<cardUntil)fn();},Math.max(0,start+delayBase+ms-Date.now())));};
       if(isWicket){
         var bt=battingTeamOf(full,cur), rows=bt&&bt.e.sc.batting||[];
@@ -4969,10 +4970,14 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
           // for the scorer's newly selected batter in the live match feed.
           phaseTimers.push(setTimeout(function(){
             hideWicketProfile();
-            waitForSelectedBatter(dismissed&&dismissed.name,suggested,existingNames,function(latest,chosen){
-              showWicketProfile(latest,d,reason,"incoming",chosen);
-              cardUntil=Date.now()+wicketProfileDuration;
-            },Date.now());
+            // Start looking for the next batter only after the dismissed
+            // player's complete hide animation has finished.
+            phaseTimers.push(setTimeout(function(){
+              waitForSelectedBatter(dismissed&&dismissed.name,suggested,existingNames,function(latest,chosen){
+                showWicketProfile(latest,d,reason,"incoming",chosen);
+                cardUntil=Date.now()+wicketProfileDuration;
+              },Date.now());
+            },scorecardAnimationMs+100));
           },wicketProfileDuration));
         });
         return;
