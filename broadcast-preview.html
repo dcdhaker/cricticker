@@ -4296,7 +4296,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     return d.status==="past" ||
       /won by|match tied|tied|drawn|abandoned|no result/i.test(ms.ticker_summary||ms.summary||"");
   }
-  var cardShown=false, matchEndTimer=null, matchEndPhase=0, matchEndFull=null, matchEndResult="";
+  var cardShown=false, matchEndTimer=null, matchEndStartTimer=null, matchEndPhase=0, matchEndFull=null, matchEndResult="";
   function matchEndTeams(full){
     return [full.team_a,full.team_b].filter(function(t){return t&&t.innings&&t.innings.length;})
       .sort(function(a,b){return ((a.innings[0].inning)||9)-((b.innings[0].inning)||9);});
@@ -4378,14 +4378,21 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
   var cardFetching=false;
   function enterScorecard(d){
     if (cardShown || cardFetching) return;
-    cardFetching=true;matchEndData=d;document.body.classList.add("match-end");
+    cardFetching=true;matchEndData=d;
     matchEndResult=(d.match_summary||{}).ticker_summary||(d.match_summary||{}).summary||"";
     getJson("sc/"+encodeURIComponent(matchId)).then(function(full){
       cardFetching=false;
       // fetch failed: keep the live bar up and simply retry on the next tick
       if(!full)return;
-      cardShown=true;bar.classList.remove("show");
-      matchEndFull=full;matchEndPhase=0;showMatchEndPhase();
+      cardShown=true;
+      matchEndFull=full;matchEndPhase=0;
+      if(matchEndStartTimer)clearTimeout(matchEndStartTimer);
+      matchEndStartTimer=setTimeout(function(){
+        matchEndStartTimer=null;
+        document.body.classList.add("match-end");
+        bar.classList.remove("show");
+        showMatchEndPhase();
+      },15000);
     });
   }
   // Shrink the card so it fits between the top of the frame and the live bar
@@ -4757,7 +4764,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     cardUntil=Date.now()+5000;
     openingPairTimer=setTimeout(function(){openingPairTimer=null;hideScorecardAnimated();},5000);
   }
-  var breakLoading=false, latestInn=null;
+  var breakLoading=false, breakStartTimer=null, latestInn=null;
   function updateInningsBreak(d){
     var cur=parseInt(d.current_inning||1,10)||1;
     var previousInn=latestInn;
@@ -4768,6 +4775,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       // If the page is opened after the 2nd innings has already begun, do not replay it.
       if (previousInn!==null && previousInn<2) showOpeningPair(d);
       breakMode=false; document.body.classList.remove("innings-break"); breakFull=null; breakData=null;
+      if(breakStartTimer){clearTimeout(breakStartTimer);breakStartTimer=null;}
       if (breakTimer){clearTimeout(breakTimer);breakTimer=null;}
       if (fxTimer){clearTimeout(fxTimer);fxTimer=null;}
       $("broadcastFX").classList.remove("show");
@@ -4782,10 +4790,15 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       getJson("sc/"+encodeURIComponent(matchId)).then(function(full){
         breakLoading=false;
         if (!full || breakMode || latestInn>=2) return;
-        breakMode=true; document.body.classList.add("innings-break"); breakPhase=0; breakData=d;
-        $("broadcastFX").classList.remove("show");
-        document.body.classList.remove("fx-active");
-        breakFull=full; showBreakPhase(d);
+        if(breakStartTimer)clearTimeout(breakStartTimer);
+        breakStartTimer=setTimeout(function(){
+          breakStartTimer=null;
+          if(latestInn>=2 || breakMode)return;
+          breakMode=true; document.body.classList.add("innings-break"); breakPhase=0; breakData=d;
+          $("broadcastFX").classList.remove("show");
+          document.body.classList.remove("fx-active");
+          breakFull=full; showBreakPhase(d);
+        },15000);
       });
     }
     if (breakMode) breakData=d;
