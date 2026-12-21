@@ -3335,12 +3335,22 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       },0);
       stats.push('LAST OVER '+(lastOverTokens.length?lastOverRuns+' RUNS':'DATA PENDING'));
     }
-    // Count team boundaries from the complete current-innings batting card;
-    // if that is not present yet, use the live batter objects (4s + 6s).
-    var boundaryRows=batList.length?batList:activePair;
-    var boundaries=boundaryRows.reduce(function(n,x){
-      return n+(numVal(x,['4s','fours','four'])||0)+(numVal(x,['6s','sixes','six'])||0);
+    // Innings-wide boundary totals: prefer explicit innings totals, otherwise
+    // sum every batter in the full innings card (never just the two live batters).
+    var inningsFours=numVal(bi,['total_fours','total_four','fours','four_count','total_4s']);
+    var inningsSixes=numVal(bi,['total_sixes','total_six','sixes','six_count','total_6s']);
+    var boundaryRows=batList;
+    if(!boundaryRows.length && p.batT && Array.isArray(p.batT.scorecard)){
+      var boundarySc=p.batT.scorecard.filter(function(x){return x.inning===p.cur;})[0];
+      if(boundarySc) boundaryRows=boundarySc.batting||boundarySc.batsmen||[];
+    }
+    if(inningsFours===null) inningsFours=boundaryRows.reduce(function(n,x){
+      return n+(numVal(x,['4s','fours','four','total_fours','total_four','four_count'])||0);
     },0);
+    if(inningsSixes===null) inningsSixes=boundaryRows.reduce(function(n,x){
+      return n+(numVal(x,['6s','sixes','six','total_sixes','total_six','six_count'])||0);
+    },0);
+    var boundaries=inningsFours+inningsSixes;
     stats.push('BOUNDARIES '+boundaries);
     target=stats[tickerRotationIndex%stats.length];
     var secondary=p.cur>=2 && ms.rrr ? 'REQUIRED RR '+esc(ms.rrr) : 'OVERS '+esc(ov);
@@ -3413,9 +3423,10 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
           if(u==='WD'||u==='NB'||u==='WIDE'||u==='NOBALL') return sum+1;
           return sum;
         },0);
-        var boundaryRows=batList.length?batList:activePair;
-        var totalFours=boundaryRows.reduce(function(n,x){return n+(numVal(x,['4s','fours','four'])||0);},0);
-        var totalSixes=boundaryRows.reduce(function(n,x){return n+(numVal(x,['6s','sixes','six'])||0);},0);
+        // Use innings-level totals where supplied; otherwise add the figures
+        // for every batter in this innings' complete scorecard.
+        var totalFours=inningsFours;
+        var totalSixes=inningsSixes;
         var firstPairs=[
           ['<span class="broadcast-metric">CURRENT RUN RATE <b>'+rr+'</b></span>',
            '<span class="broadcast-metric">PROJECTED SCORE <b>'+projected+'</b></span>'],
