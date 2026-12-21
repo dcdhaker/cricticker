@@ -3907,7 +3907,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     if (breakPhase===0 || breakPhase===2 || breakPhase===4) breakTeamCard(breakFull, breakData||d);
     else if (breakPhase===1 || breakPhase===3 || breakPhase===5) breakChaseCard(breakFull, breakData||d);
     else if (breakPhase===6){ breakInfoCard(breakFull, breakData||d); duration=13000; }
-    else { breakPerformersCard(breakFull); duration=8000; }
+    else { breakPerformersCard(breakFull); duration=13000; }
     breakPhase=(breakPhase+1)%8;
     if (breakTimer) clearTimeout(breakTimer);
     breakTimer=setTimeout(function(){ if (breakMode) showBreakPhase(breakData||d); },duration);
