@@ -2785,6 +2785,54 @@
     body.theme-broadcast #bar .ticker-balls .ball{min-width:12px!important;height:14px!important;font-size:8px!important;padding:0 2px!important;}
   }
 
+
+  /* Broadcast: place CRR/Projected strip directly under the main score,
+     starting at the exact left edge of the score panel. */
+  body.theme-broadcast #bar>.center{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:minmax(0,1fr) 25px!important;
+    align-items:stretch!important;
+    justify-items:stretch!important;
+    padding:0!important;
+    min-width:0!important;
+    overflow:hidden!important;
+  }
+  body.theme-broadcast #bar>.center>.ctop{display:none!important;}
+  body.theme-broadcast #bar>.center>.pill{
+    grid-column:1!important;grid-row:1!important;
+    width:100%!important;max-width:none!important;
+    min-width:0!important;justify-content:stretch!important;
+    margin:0!important;border-radius:0!important;
+  }
+  body.theme-broadcast #bar>.center>.csub{
+    position:static!important;left:auto!important;right:auto!important;
+    top:auto!important;bottom:auto!important;
+    grid-column:1!important;grid-row:2!important;
+    width:100%!important;max-width:none!important;min-width:0!important;
+    height:25px!important;min-height:25px!important;
+    margin:0!important;padding:0 8px!important;
+    display:flex!important;flex-direction:row!important;
+    align-items:center!important;justify-content:flex-start!important;
+    text-align:left!important;overflow:hidden!important;
+    border-radius:0!important;white-space:nowrap!important;
+    box-sizing:border-box!important;
+  }
+  body.theme-broadcast #bar .broadcast-stats{
+    flex:0 0 auto!important;justify-content:flex-start!important;
+    margin:0!important;padding:0!important;text-align:left!important;
+  }
+  body.theme-broadcast #bar .broadcast-timeline{
+    flex:1 1 auto!important;min-width:0!important;
+    justify-content:flex-start!important;margin-left:4px!important;
+  }
+  @media(max-width:700px){
+    body.theme-broadcast #bar>.center{grid-template-rows:minmax(0,1fr) 24px!important;}
+    body.theme-broadcast #bar>.center>.csub{height:24px!important;min-height:24px!important;padding:0 3px!important;}
+    body.theme-broadcast #bar .broadcast-stats{font-size:7px!important;gap:2px!important;}
+    body.theme-broadcast #bar .broadcast-timeline .ball{min-width:12px!important;height:14px!important;font-size:8px!important;}
+  }
+
 </style>
 </head>
 <body>
