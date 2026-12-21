@@ -3661,10 +3661,8 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       $("pill").innerHTML =
         '<div class="sc classic-scorebox"><div class="classic-teamline"><span class="classic-bat-team">'+esc(batLabel)+'</span><b>VS</b><span class="classic-bowl-team">'+esc(bowlLabel)+'</span></div><div class="classic-scoreline"><span class="score">'+score+'</span><span class="ov">'+ov+' OV</span></div></div>';
     } else if (theme==="broadcast") {
-      var broadcastTeam=((p.batT&&(p.batT.short_name||p.batT.name||p.batT.team_name))||"LIVE MATCH").replace(/^TEAM\s+/i,"");
       $("pill").innerHTML =
-        '<div class="sc broadcast-scorebox"><div class="broadcast-teamline">'+esc(broadcastTeam)+'</div>' +
-        '<div class="broadcast-scoreline"><span class="score">'+(bi.total_run!=null?bi.total_run:0)+'/'+(bi.total_wicket!=null?bi.total_wicket:0)+'</span>' +
+        '<div class="sc broadcast-scorebox"><div class="broadcast-scoreline"><span class="score">'+(bi.total_run!=null?bi.total_run:0)+'/'+(bi.total_wicket!=null?bi.total_wicket:0)+'</span>' +
         '<span class="broadcast-sep">•</span><span class="ov">'+esc(ov)+' Over</span></div></div>';
     } else {
       $("pill").innerHTML =
