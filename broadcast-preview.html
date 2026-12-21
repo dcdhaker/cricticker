@@ -3327,6 +3327,22 @@
     white-space:nowrap!important;
   }
 
+
+  /* Broadcast fine vertical alignment: lift both batter names, score header,
+     and bowler panel by two pixels without changing typography. */
+  body.theme-broadcast #bar>.players#bat .prow:nth-child(1) .nm{
+    transform:translateY(-2px)!important;
+  }
+  body.theme-broadcast #bar>.players#bat .prow:nth-child(2) .nm{
+    transform:translateY(-6px)!important;
+  }
+  body.theme-broadcast #bar .pill .broadcast-scorebox{
+    transform:translateY(-2px)!important;
+  }
+  body.theme-broadcast #bar>#bowl{
+    transform:translateY(-2px)!important;
+  }
+
 </style>
 </head>
 <body>
