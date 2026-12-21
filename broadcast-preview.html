@@ -2510,11 +2510,11 @@
     margin:0!important;padding:0 14px!important;box-sizing:border-box!important;
     border:0!important;border-radius:0!important;background:#080f1c!important;
     color:#f4f6fb!important;overflow:hidden!important;white-space:nowrap!important;
-    font-size:clamp(11px,.95vw,15px)!important;letter-spacing:.3px!important;
+    font-size:clamp(9px,.78vw,13px)!important;letter-spacing:.15px!important;
   }
   body.theme-broadcast #bar .broadcast-target{
     flex:0 0 auto!important;color:#f6f7fa!important;
-    font-size:clamp(13px,1.05vw,18px)!important;font-weight:900!important;
+    font-size:clamp(11px,.9vw,16px)!important;font-weight:900!important;
   }
   body.theme-broadcast #bar .broadcast-last-label{
     flex:0 0 auto!important;color:#c8d0dc!important;
@@ -3432,8 +3432,8 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
         chaseSnapshot={target:chaseTarget,need:needRuns,balls:ballsLeft,rrr:(typeof ms.rrr==='number'||(ms.rrr&&String(ms.rrr).trim()))?String(ms.rrr):requiredRate.toFixed(2)};
         chaseRefreshBucket=ballBucket;
       }
-      target='TARGET '+chaseSnapshot.target;
-      secondary='NEED '+chaseSnapshot.need+' IN '+chaseSnapshot.balls+' BALLS';
+      target='TARGET '+chaseSnapshot.target+' RUNS';
+      secondary='NEED '+chaseSnapshot.need+' RUNS IN '+chaseSnapshot.balls+' BALLS';
       sub.classList.add('chase');
     } else {
       chaseRefreshBucket=-1; chaseSnapshot=null;
