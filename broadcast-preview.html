@@ -4256,7 +4256,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       +'<div class="sc-note me-kicker">MATCH RESULT</div><div class="me-result">'+logoTag+'<div><small>WINNER</small><strong>'+esc(winner||"RESULT")+'</strong><span>'+esc(result)+'</span></div></div>'
       +(mom?'<div class="me-mom"><small>PLAYER OF THE MATCH</small><b>'+esc(mom)+'</b></div>':'')
       +'<div class="break-footer">MATCH COMPLETED</div></div>';
-    var el=$("scorecard");el.classList.add("splash");if(theme!=="broadcast")el.classList.add("show");el.innerHTML=html;replayCardEntrance(el);fitCard();
+    var el=$("scorecard");el.classList.add("splash");if(theme!=="broadcast")el.classList.add("show");replayCardEntrance(el,html);fitCard();
   }
   function matchEndScorecard(full){
     var teams=matchEndTeams(full), rows=teams.map(function(t){
@@ -4264,7 +4264,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       return '<div class="me-score-row"><b>'+esc(t.name||"Team")+'</b><strong>'+score+'</strong><span>'+esc(inn.overs_played||0)+' ov</span></div>';
     }).join('');
     var html='<div class="sc-card me-card"><div class="sc-head"><span class="t">'+esc(full.tournament_name||"")+'</span><span class="r">MATCH SUMMARY</span></div><div class="sc-note">FULL SCORECARD</div><div class="me-score-table"><div class="me-score-head"><span>TEAM</span><span>SCORE</span><span>OVERS</span></div>'+rows+'</div><div class="break-footer">BOTH INNINGS • FINAL SCORES</div></div>';
-    var el=$("scorecard");el.classList.add("splash");if(theme!=="broadcast")el.classList.add("show");el.innerHTML=html;replayCardEntrance(el);fitCard();
+    var el=$("scorecard");el.classList.add("splash");if(theme!=="broadcast")el.classList.add("show");replayCardEntrance(el,html);fitCard();
   }
   function matchEndPerformers(full){
     var bats=[],bowls=[];
@@ -4277,7 +4277,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     var html='<div class="sc-card me-card"><div class="sc-head"><span class="t">'+esc(full.tournament_name||"")+'</span><span class="r">MATCH HIGHLIGHTS</span></div><div class="sc-note">TOP PERFORMERS</div><div class="me-performers">'
       +'<div><small>BEST BATTER</small><b>'+esc(b?b.name:"Unavailable")+'</b><strong>'+(b?(b.runs||0)+' <small>('+ (b.balls||0)+' balls)</small>':'—')+'</strong></div>'
       +'<div><small>BEST BOWLER</small><b>'+esc(w?w.name:"Unavailable")+'</b><strong>'+(w?(w.wickets||0)+'/'+(w.runs||0)+' <small>('+esc(w.overs||0)+' ov)</small>':'—')+'</strong></div></div><div class="break-footer">KEY PERFORMANCES</div></div>';
-    var el=$("scorecard");el.classList.add("splash");if(theme!=="broadcast")el.classList.add("show");el.innerHTML=html;replayCardEntrance(el);fitCard();
+    var el=$("scorecard");el.classList.add("splash");if(theme!=="broadcast")el.classList.add("show");replayCardEntrance(el,html);fitCard();
   }
   function matchEndStats(full){
     var fours=0,sixes=0,extras=0,wickets=0,partnership=0;
@@ -4292,7 +4292,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     });
     var cells=[['FOURS',fours],['SIXES',sixes],['EXTRAS',extras],['WICKETS',wickets],['HIGHEST PARTNERSHIP',partnership||'—']];
     var html='<div class="sc-card me-card"><div class="sc-head"><span class="t">'+esc(full.tournament_name||"")+'</span><span class="r">MATCH NUMBERS</span></div><div class="sc-note">MATCH STATISTICS</div><div class="me-stat-grid">'+cells.map(function(c){return '<div><small>'+c[0]+'</small><b>'+c[1]+'</b></div>';}).join('')+'</div><div class="break-footer">MATCH AT A GLANCE</div></div>';
-    var el=$("scorecard");el.classList.add("splash");if(theme!=="broadcast")el.classList.add("show");el.innerHTML=html;replayCardEntrance(el);fitCard();
+    var el=$("scorecard");el.classList.add("splash");if(theme!=="broadcast")el.classList.add("show");replayCardEntrance(el,html);fitCard();
   }
   function showMatchEndPhase(){
     if(!matchEndFull)return;
@@ -4373,8 +4373,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     var res= banner? '<div class="'+(isNote?"sc-note":"sc-result")+'">'+esc(banner)+'</div>':'';
     var el=$("scorecard");
     el.classList.toggle("splash", !!isSplash);
-    el.innerHTML='<div class="sc-card">'+head+res+teams.map(inningsBlock).join('')+'</div>';
-    replayCardEntrance(el);
+    replayCardEntrance(el,'<div class="sc-card">'+head+res+teams.map(inningsBlock).join('')+'</div>');
     fitCard();
   }
 
@@ -4412,12 +4411,11 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     }).join("");
     var el=$("scorecard");
     el.classList.add("splash");
-    el.innerHTML='<div class="sc-card over-summary-card"><div class="sc-head"><span class="t">'+esc(d.tournament_name||"")+'</span><span class="r">OVER '+completed+'</span></div>'
+    replayCardEntrance(el,'<div class="sc-card over-summary-card"><div class="sc-head"><span class="t">'+esc(d.tournament_name||"")+'</span><span class="r">OVER '+completed+'</span></div>'
       +'<div class="sc-note">'+esc(banner||"END OF OVER")+'</div>'
       +'<div class="sc-tm">'+logoTag+'<span class="nm">'+esc(p.batT&&p.batT.name||"")+'</span><span class="tot">'+total+'</span></div>'
       +'<div class="over-summary-stats"><span><b>OVER RUNS</b><strong>'+runs+'</strong></span><span><b>WICKETS</b><strong>'+wickets+'</strong></span><span><b>OVERS</b><strong>'+esc(inn.overs_played||completed)+'</strong></span></div>'
-      +'<div class="over-summary-balls">'+(ballHtml||'<span>Ball details unavailable</span>')+'</div></div>';
-    replayCardEntrance(el);
+      +'<div class="over-summary-balls">'+(ballHtml||'<span>Ball details unavailable</span>')+'</div></div>');
     fitCard();
   }
 
@@ -4462,11 +4460,10 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     var res= banner? '<div class="sc-note">'+esc(banner)+'</div>':'';
     var el=$("scorecard");
     el.classList.add("splash");
-    el.innerHTML='<div class="sc-card">'+head+res
+    replayCardEntrance(el,'<div class="sc-card">'+head+res
       +'<div class="sc-sec"><div class="sc-tm">'+logoTag+'<span class="nm">'+esc(bt.team.name)
       +'</span><span class="tot">'+total+'</span></div>'+batHead+batRows+xtr+ytbHtml+'</div>'
-      +'<div class="sc-sec">'+bowlHead+bowlRows+'</div></div>';
-    replayCardEntrance(el);
+      +'<div class="sc-sec">'+bowlHead+bowlRows+'</div></div>');
     fitCard();
   }
 
@@ -4546,9 +4543,8 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     var res= banner? '<div class="sc-note">'+esc(banner)+'</div>':'';
     var el=$("scorecard");
     el.classList.add("splash");
-    el.innerHTML='<div class="sc-card">'+head+res+'<div class="sc-worm"><div class="lg">'+legend+'</div>'
-      +'<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg">'+g+'</svg></div></div>';
-    replayCardEntrance(el);
+    replayCardEntrance(el,'<div class="sc-card">'+head+res+'<div class="sc-worm"><div class="lg">'+legend+'</div>'
+      +'<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg">'+g+'</svg></div></div>');
     fitCard();
     return true;
   }
@@ -4629,7 +4625,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       +'<div class="break-extra-grid"><div><small>OVERS</small><b>'+esc(overs)+' / '+max+'</b></div><div><small>RUN RATE</small><b>'+rr+'</b></div>'
       +'<div><small>WICKETS</small><b>'+wk+'</b></div><div><small>TARGET</small><b>'+(runs+1)+'</b></div></div>'
       +'<div class="break-footer">THE SECOND INNINGS WILL BEGIN SHORTLY</div></div>';
-    var el=$("scorecard"); el.classList.add("splash"); if(theme!=="broadcast")el.classList.add("show"); el.innerHTML=html; replayCardEntrance(el); fitCard();
+    var el=$("scorecard"); el.classList.add("splash"); if(theme!=="broadcast")el.classList.add("show"); replayCardEntrance(el,html); fitCard();
   }
   function breakPerformersCard(full){
     var first=battingTeamOf(full,1), team=first?first.team:null, sc=first?first.e.sc:{};
@@ -4641,7 +4637,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     var html='<div class="sc-card break-extra-card"><div class="sc-head"><span class="t">'+esc(full.tournament_name||"")+'</span><span class="r">FIRST INNINGS HIGHLIGHTS</span></div>'
       +'<div class="sc-note">TOP PERFORMERS</div><div class="break-performers-grid">'+batting+bowling+'</div>'
       +'<div class="break-footer">'+esc(team&&team.name?team.name:"FIRST INNINGS")+' • KEY PERFORMANCES</div></div>';
-    var el=$("scorecard"); el.classList.add("splash"); if(theme!=="broadcast")el.classList.add("show"); el.innerHTML=html; replayCardEntrance(el); fitCard();
+    var el=$("scorecard"); el.classList.add("splash"); if(theme!=="broadcast")el.classList.add("show"); replayCardEntrance(el,html); fitCard();
   }
   function showBreakPhase(d){
     if (!breakFull) return;
@@ -4811,13 +4807,25 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
   // full card 10s, both-teams summary 5s, worm graph for whatever is left
   // (cardsecs=15 -> no time left, worm skipped).
 
-  function replayCardEntrance(el){
+  function replayCardEntrance(el, nextHtml){
     if(!el) return;
     if(scorecardHideTimer){clearTimeout(scorecardHideTimer);scorecardHideTimer=null;}
     if(scorecardSwapTimer){clearTimeout(scorecardSwapTimer);scorecardSwapTimer=null;}
+    if(theme==="broadcast" && el.classList.contains("show")){
+      el.classList.remove("hide");
+      el.classList.add("hide");
+      scorecardSwapTimer=setTimeout(function(){
+        if(nextHtml!=null) el.innerHTML=nextHtml;
+        el.classList.remove("show","hide");
+        void el.offsetWidth;
+        el.classList.add("show");
+        scorecardSwapTimer=null;
+      },scorecardAnimationMs);
+      return;
+    }
+    if(nextHtml!=null) el.innerHTML=nextHtml;
     el.classList.remove("hide");
     if(el.classList.contains("show")){
-      // Animate the outgoing table, then reliably restart the incoming animation.
       el.classList.add("hide");
       scorecardSwapTimer=setTimeout(function(){
         el.classList.remove("show","hide");
