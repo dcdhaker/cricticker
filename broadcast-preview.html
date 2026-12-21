@@ -2919,16 +2919,6 @@
     body.theme-broadcast #bar .broadcast-timeline .ball{min-width:11px!important;height:13px!important;font-size:7px!important;padding:0 1px!important;}
   }
 
-
-  /* Broadcast two-at-a-time stats rotation */
-  body.theme-broadcast #bar .broadcast-stats-swap{
-    animation:broadcastStatsSwap .42s ease both!important;
-  }
-  @keyframes broadcastStatsSwap{
-    from{opacity:0;transform:translateY(4px);}
-    to{opacity:1;transform:translateY(0);}
-  }
-
 </style>
 </head>
 <body>
@@ -3017,7 +3007,6 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
   // wicket / end-of-over auto-scorecard state
   var seenInn=null, baseWkt=0, baseOver=0, cardUntil=0;
   var tickerRotationIndex=0, tickerRotationAt=Date.now();
-  var broadcastRotationIndex=0, broadcastRotationAt=Date.now();
   var chaseRefreshBucket=-1, chaseSnapshot=null;
   function abbr(name, short){
     if (short && short.trim()) return short.trim().toUpperCase();
@@ -3346,7 +3335,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       var maxOvers=getMaxOvers(d);
       if(!isFinite(maxOvers)||maxOvers<=0)maxOvers=20;
       var projected=Math.round((parseFloat(rr)||0)*maxOvers);
-      var metrics=[];
+      var info=[];
       if(p.cur>=2){
         var firstInn=(p.bowT&&p.bowT.innings&&p.bowT.innings[0])||{};
         var chaseTarget=numVal(ms,['target','target_run','innings_target']);
@@ -3358,15 +3347,15 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
         if(ballsLeft===null) ballsLeft=Math.max(0,totalBalls-legalBalls);
         var rrr=ballsLeft>0?(needRuns*6/ballsLeft):0;
         if(ms.rrr!=null && ms.rrr!=="") rrr=parseFloat(ms.rrr)||rrr;
-        metrics.push('<span class="broadcast-metric target">TARGET <b>'+chaseTarget+'</b></span>');
-        metrics.push('<span class="broadcast-metric">NEED <b>'+needRuns+' - '+ballsLeft+'</b></span>');
-        metrics.push('<span class="broadcast-metric">RRR <b>'+rrr.toFixed(2)+'</b></span>');
-        metrics.push('<span class="broadcast-metric">CRR <b>'+rr+'</b></span>');
+        info.push('<span class="broadcast-metric target">TARGET <b>'+chaseTarget+'</b></span>');
+        info.push('<span class="broadcast-metric">NEED <b>'+needRuns+' / '+ballsLeft+'</b></span>');
+        info.push('<span class="broadcast-metric">RRR <b>'+rrr.toFixed(2)+'</b></span>');
+        info.push('<span class="broadcast-metric">CRR <b>'+rr+'</b></span>');
         sub.classList.add('chase');
       } else {
         chaseRefreshBucket=-1; chaseSnapshot=null;
-        metrics.push('<span class="broadcast-metric">CRR <b>'+rr+'</b></span>');
-        metrics.push('<span class="broadcast-metric">PROJECTED <b>'+projected+'</b></span>');
+        info.push('<span class="broadcast-metric">CRR <b>'+rr+'</b></span>');
+        info.push('<span class="broadcast-metric">PROJECTED <b>'+projected+'</b></span>');
       }
 
       // Most recent completed over: if the current over is in progress,
@@ -3384,28 +3373,17 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
         if(u==='WD'||u==='NB'||u==='WIDE'||u==='NOBALL') return sum+1;
         return sum;
       },0);
-      metrics.push('<span class="broadcast-metric">LAST OVER <b>'+(completedOverTokens.length?lastOverRuns:'—')+'</b></span>');
-      metrics.push('<span class="broadcast-metric">PARTNERSHIP <b>'+partnership+' - '+balls+'</b></span>');
+      info.push('<span class="broadcast-metric">LAST OVER <b>'+(completedOverTokens.length?lastOverRuns:'—')+'</b></span>');
+      info.push('<span class="broadcast-metric">PARTNERSHIP <b>'+partnership+' - '+balls+'</b></span>');
 
       // Innings boundary totals are the sum of fours and sixes for every batter.
       var boundaryRows=batList.length?batList:activePair;
       var totalFours=boundaryRows.reduce(function(n,x){return n+(numVal(x,['4s','fours','four'])||0);},0);
       var totalSixes=boundaryRows.reduce(function(n,x){return n+(numVal(x,['6s','sixes','six'])||0);},0);
-      metrics.push('<span class="broadcast-metric">BOUNDARIES <b>4 - '+totalFours+', 6 - '+totalSixes+'</b></span>');
+      info.push('<span class="broadcast-metric">BOUNDARIES <b>4 - '+totalFours+' &nbsp;|&nbsp; 6 - '+totalSixes+'</b></span>');
 
-      // Rotate two metrics at a time; overlapping pairs ensure every metric
-      // appears in a pair, even when an innings has an odd number of metrics.
-      var pairs=[];
-      for(var pi=0;pi<metrics.length;pi++) pairs.push([metrics[pi],metrics[(pi+1)%metrics.length]]);
-      var now=Date.now();
-      if(now-broadcastRotationAt>=5000){
-        var elapsed=Math.floor((now-broadcastRotationAt)/5000);
-        broadcastRotationIndex=(broadcastRotationIndex+elapsed)%pairs.length;
-        broadcastRotationAt+=elapsed*5000;
-      }
-      var activePairHtml=pairs[broadcastRotationIndex%pairs.length];
       var overTimeline=timeline || '<span class="ball dot">·</span>';
-      sub.innerHTML='<span class="broadcast-stats broadcast-stats-swap">'+activePairHtml.join('<span class="broadcast-divider"></span>')+
+      sub.innerHTML='<span class="broadcast-stats">'+info.join('<span class="broadcast-divider"></span>')+
         '</span><span class="broadcast-timeline"><span class="ticker-balls">'+overTimeline+'</span></span>';
     } else {
       sub.innerHTML = '<span class="ticker-stat">'+target+'</span><span class="ticker-stat chase-requirements">' +
