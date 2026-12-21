@@ -3849,6 +3849,56 @@
     flex:1 1 0!important;width:auto!important;min-width:0!important;
     max-width:none!important;overflow:hidden!important;
   }
+
+  /* Broadcast lower strip: size each rotating stat tab to its full label,
+     while reserving a separate flexible lane for the over-ball sequence.
+     Applies to every pair in both innings (including RRR / CRR). */
+  body.theme-broadcast #bar>.center>.csub{
+    display:flex!important;flex-direction:row!important;align-items:center!important;
+    justify-content:flex-start!important;gap:clamp(3px,.35vw,7px)!important;
+    min-width:0!important;overflow:hidden!important;box-sizing:border-box!important;
+  }
+  body.theme-broadcast #bar>.center>.csub>.broadcast-stats{
+    display:grid!important;grid-template-columns:max-content max-content!important;
+    grid-auto-flow:column!important;align-items:center!important;justify-content:start!important;
+    flex:0 1 auto!important;width:max-content!important;max-width:72%!important;
+    min-width:0!important;gap:clamp(6px,.55vw,11px)!important;
+    overflow:visible!important;white-space:nowrap!important;
+    transform:none!important;
+  }
+  body.theme-broadcast #bar>.center>.csub .broadcast-metric{
+    display:inline-flex!important;flex:0 0 auto!important;
+    flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;
+    width:max-content!important;min-width:max-content!important;max-width:none!important;
+    gap:3px!important;padding:0!important;margin:0!important;
+    white-space:nowrap!important;overflow:visible!important;text-align:left!important;
+    font-size:clamp(6px,.58vw,9px)!important;line-height:1.1!important;
+  }
+  body.theme-broadcast #bar>.center>.csub .broadcast-metric b{
+    display:inline!important;flex:0 0 auto!important;width:auto!important;
+    max-width:none!important;white-space:nowrap!important;font-size:1em!important;
+  }
+  body.theme-broadcast #bar>.center>.csub .broadcast-timeline{
+    display:flex!important;flex:1 1 0!important;width:auto!important;
+    min-width:0!important;max-width:none!important;margin:0!important;
+    overflow:hidden!important;padding-left:clamp(3px,.35vw,7px)!important;
+    box-sizing:border-box!important;
+  }
+  body.theme-broadcast #bar>.center>.csub .broadcast-timeline .ticker-balls{
+    min-width:0!important;max-width:100%!important;overflow:hidden!important;
+  }
+  @media(max-width:700px){
+    body.theme-broadcast #bar>.center>.csub>.broadcast-stats{
+      max-width:76%!important;gap:3px!important;
+    }
+    body.theme-broadcast #bar>.center>.csub .broadcast-metric{
+      font-size:clamp(5px,1.35vw,7px)!important;gap:1px!important;
+    }
+    body.theme-broadcast #bar>.center>.csub .broadcast-timeline{
+      padding-left:2px!important;
+    }
+  }
+
 </style>
 </head>
 <body>
