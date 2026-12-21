@@ -2928,7 +2928,8 @@
     from{opacity:0;transform:translateY(4px);}
     to{opacity:1;transform:translateY(0);}
   }
-\n</style>
+
+</style>
 </head>
 <body>
   <div id="bar">
@@ -3015,7 +3016,8 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
 
   // wicket / end-of-over auto-scorecard state
   var seenInn=null, baseWkt=0, baseOver=0, cardUntil=0;
-  var tickerRotationIndex=0, tickerRotationAt=Date.now();\n  var broadcastRotationIndex=0, broadcastRotationAt=Date.now();
+  var tickerRotationIndex=0, tickerRotationAt=Date.now();
+  var broadcastRotationIndex=0, broadcastRotationAt=Date.now();
   var chaseRefreshBucket=-1, chaseSnapshot=null;
   function abbr(name, short){
     if (short && short.trim()) return short.trim().toUpperCase();
