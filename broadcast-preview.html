@@ -3367,6 +3367,15 @@
   body.theme-broadcast #bar .pill .broadcast-scoreline .broadcast-sep{
     position:relative!important;top:-3px!important;
   }
+  /* Keep the batting-team label readable before the score in the narrow center panel. */
+  body.theme-broadcast #bar .pill .broadcast-teamline{
+    flex:0 1 32%!important;max-width:32%!important;min-width:0!important;
+    overflow:hidden!important;text-overflow:ellipsis!important;
+    white-space:nowrap!important;text-align:right!important;
+  }
+  body.theme-broadcast #bar .pill .broadcast-scoreline{
+    flex:0 0 auto!important;min-width:0!important;
+  }
   body.theme-broadcast #bar>.players#bat .prow{
     display:flex!important;align-items:center!important;gap:20px!important;
   }
@@ -3528,6 +3537,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
   // wicket / end-of-over auto-scorecard state
   var seenInn=null, baseWkt=0, baseOver=0, cardUntil=0;
   var tickerRotationIndex=0, tickerRotationAt=Date.now(), tickerRotationInning=null;
+  var boundaryScorecardCache=null, boundaryScorecardAt=0, boundaryScorecardLoading=false;
   var chaseRefreshBucket=-1, chaseSnapshot=null;
   function abbr(name, short){
     if (short && short.trim()) return short.trim().toUpperCase();
@@ -3611,12 +3621,22 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     var cur = d.current_inning || 1;
     function lastInn(t){ return (t.innings&&t.innings.length)?t.innings[t.innings.length-1]:{}; }
     var a=d.team_a, b=d.team_b, aInn=lastInn(a), bInn=lastInn(b);
-    if (bInn.inning===cur) return {cur:cur, batT:b, bowT:a, batInn:bInn};
+    if (Number(bInn.inning)===Number(cur)) return {cur:cur, batT:b, bowT:a, batInn:bInn};
     return {cur:cur, batT:a, bowT:b, batInn:aInn};
   }
 
   function render(d){
     var p = pick(d);
+    // Refresh the complete innings scorecard periodically so boundary totals
+    // include dismissed batters as well as the two currently active batters.
+    if(!boundaryScorecardLoading && Date.now()-boundaryScorecardAt>10000){
+      boundaryScorecardLoading=true;
+      boundaryScorecardAt=Date.now();
+      getJson("sc/"+encodeURIComponent(matchId)).then(function(full){
+        boundaryScorecardLoading=false;
+        if(full) boundaryScorecardCache=full;
+      });
+    }
     setLogo("logoL", p.batT, "a");
     setLogo("logoR", p.bowT, "b");
 
@@ -3641,7 +3661,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       $("pill").innerHTML =
         '<div class="sc classic-scorebox"><div class="classic-teamline"><span class="classic-bat-team">'+esc(batLabel)+'</span><b>VS</b><span class="classic-bowl-team">'+esc(bowlLabel)+'</span></div><div class="classic-scoreline"><span class="score">'+score+'</span><span class="ov">'+ov+' OV</span></div></div>';
     } else if (theme==="broadcast") {
-      var broadcastTeam=(p.batT&&(p.batT.name||p.batT.short_name))||"LIVE MATCH";
+      var broadcastTeam=(p.batT&&(p.batT.short_name||p.batT.name||p.batT.team_name))||"LIVE MATCH";
       $("pill").innerHTML =
         '<div class="sc broadcast-scorebox"><div class="broadcast-teamline">'+esc(broadcastTeam)+'</div>' +
         '<div class="broadcast-scoreline"><span class="score">'+(bi.total_run!=null?bi.total_run:0)+'/'+(bi.total_wicket!=null?bi.total_wicket:0)+'</span>' +
@@ -3780,8 +3800,15 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     var inningsFours=numVal(bi,['total_fours','total_four','fours','four_count','total_4s']);
     var inningsSixes=numVal(bi,['total_sixes','total_six','sixes','six_count','total_6s']);
     var boundaryRows=batList;
+    if(boundaryScorecardCache){
+      var fullBoundary=battingTeamOf(boundaryScorecardCache,p.cur);
+      if(fullBoundary && fullBoundary.e && fullBoundary.e.sc){
+        var fullRows=fullBoundary.e.sc.batting||fullBoundary.e.sc.batsmen||[];
+        if(fullRows.length) boundaryRows=fullRows;
+      }
+    }
     if(!boundaryRows.length && p.batT && Array.isArray(p.batT.scorecard)){
-      var boundarySc=p.batT.scorecard.filter(function(x){return x.inning===p.cur;})[0];
+      var boundarySc=p.batT.scorecard.filter(function(x){return Number(x.inning)===Number(p.cur);})[0];
       if(boundarySc) boundaryRows=boundarySc.batting||boundarySc.batsmen||[];
     }
     if(inningsFours===null) inningsFours=boundaryRows.reduce(function(n,x){
