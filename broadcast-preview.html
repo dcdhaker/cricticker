@@ -3452,6 +3452,40 @@
     margin-left:10px!important;
   }
 
+  /* Broadcast-only: team name gets its own tab; score stays in a separate box. */
+  body.theme-broadcast #bar .pill{
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:24px minmax(0,1fr)!important;
+    gap:3px!important;overflow:visible!important;
+  }
+  body.theme-broadcast #bar .pill .broadcast-teamtab{
+    grid-column:1!important;grid-row:1!important;justify-self:center!important;
+    align-self:stretch!important;display:flex!important;align-items:center!important;
+    justify-content:center!important;width:auto!important;max-width:92%!important;
+    min-width:0!important;padding:0 12px!important;box-sizing:border-box!important;
+    border:1px solid var(--broadcast-gold)!important;border-radius:7px 7px 2px 2px!important;
+    background:#173858!important;color:var(--broadcast-gold)!important;
+    font-size:clamp(10px,.78vw,14px)!important;font-weight:900!important;
+    line-height:1!important;letter-spacing:.45px!important;text-transform:uppercase!important;
+    white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+  }
+  body.theme-broadcast #bar .pill .broadcast-scorebox{
+    grid-column:1!important;grid-row:2!important;width:100%!important;height:100%!important;
+    min-width:0!important;display:flex!important;flex-direction:row!important;
+    align-items:center!important;justify-content:center!important;gap:0!important;
+    padding:2px 8px!important;box-sizing:border-box!important;
+    border:2px solid var(--broadcast-gold)!important;border-radius:9px!important;
+    background:#102947!important;transform:none!important;
+  }
+  body.theme-broadcast #bar .pill .broadcast-scoreline{
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    width:100%!important;min-width:0!important;gap:clamp(5px,.6vw,10px)!important;
+    margin:0!important;position:relative!important;top:-2px!important;
+    white-space:nowrap!important;
+  }
+  body.theme-broadcast #bar .pill .broadcast-teamline{display:none!important;}
+
+
 </style>
 </head>
 <body>
@@ -3668,7 +3702,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     } else if (theme==="broadcast") {
       var broadcastTeam=(p.batT&&(p.batT.name||p.batT.short_name||p.batT.team_name))||"";
       $("pill").innerHTML =
-        '<div class="sc broadcast-scorebox"><div class="broadcast-teamline">'+esc(broadcastTeam)+'</div><div class="broadcast-scoreline"><span class="score">'+(bi.total_run!=null?bi.total_run:0)+'/'+(bi.total_wicket!=null?bi.total_wicket:0)+'</span>' +
+        '<div class="broadcast-teamtab">'+esc(broadcastTeam)+'</div><div class="sc broadcast-scorebox"><div class="broadcast-scoreline"><span class="score">'+(bi.total_run!=null?bi.total_run:0)+'/'+(bi.total_wicket!=null?bi.total_wicket:0)+'</span>' +
         '<span class="broadcast-sep">•</span><span class="ov">'+esc(ov)+' Over</span></div></div>';
     } else {
       $("pill").innerHTML =
