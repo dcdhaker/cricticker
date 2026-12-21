@@ -3801,21 +3801,28 @@
   body.theme-broadcast #bar>#bat .prow .nm{
     padding-left:0!important;margin:0!important;
   }
-  /* Stadium backdrops: modern daytime for Broadcast, night stadium for Classic/Dark.
-     Reused for both innings break and the match-end presentation. */
-  body.theme-broadcast.innings-break #bar{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;}
-  body.theme-broadcast.innings-break #scorecard .sc-card{max-height:none!important;overflow:visible!important;width:min(1180px,92vw)!important;}
-  body.theme-broadcast.innings-break #scorecard,
-  body.theme-broadcast.match-end #scorecard{
-    background-image:linear-gradient(180deg,rgba(5,14,27,.38),rgba(5,14,27,.68)),url("https://commons.wikimedia.org/wiki/Special:FilePath/Morning_Cricket_Ground.jpg?width=1920")!important;
-    background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important;background-attachment:fixed!important;background-color:#071426!important;
+  /* Stadium backdrop is a separate fixed layer, so scorecard show/hide animations
+     affect only the table and never fade or move the background. */
+  body.innings-break #bar{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;}
+  body.innings-break #scorecard .sc-card{max-height:none!important;overflow:visible!important;width:min(1180px,92vw)!important;}
+  body.innings-break #scorecard,
+  body.match-end #scorecard{z-index:1000!important;background:transparent!important;}
+  body.innings-break::before,
+  body.match-end::before{
+    content:"";position:fixed;inset:0;z-index:999;pointer-events:none;
+    background-size:cover;background-position:center center;background-repeat:no-repeat;
   }
-  body.theme-classic.innings-break #scorecard,
-  body.theme-dark.innings-break #scorecard,
-  body.theme-classic.match-end #scorecard,
-  body.theme-dark.match-end #scorecard{
-    background-image:linear-gradient(180deg,rgba(2,7,18,.42),rgba(2,7,18,.76)),url("https://commons.wikimedia.org/wiki/Special:FilePath/Rajiv_Gandhi_International_Cricket_Stadium.jpg?width=1920")!important;
-    background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important;background-attachment:fixed!important;background-color:#050b15!important;
+  body.theme-broadcast.innings-break::before,
+  body.theme-broadcast.match-end::before{
+    background-image:linear-gradient(180deg,rgba(5,14,27,.38),rgba(5,14,27,.68)),url("https://commons.wikimedia.org/wiki/Special:FilePath/Morning_Cricket_Ground.jpg?width=1920");
+    background-color:#071426;
+  }
+  body.theme-classic.innings-break::before,
+  body.theme-dark.innings-break::before,
+  body.theme-classic.match-end::before,
+  body.theme-dark.match-end::before{
+    background-image:linear-gradient(180deg,rgba(2,7,18,.42),rgba(2,7,18,.76)),url("https://commons.wikimedia.org/wiki/Special:FilePath/Rajiv_Gandhi_International_Cricket_Stadium.jpg?width=1920");
+    background-color:#050b15;
   }
 
   /* Final Broadcast chase-rate fit: reserve intrinsic width for both complete labels;
