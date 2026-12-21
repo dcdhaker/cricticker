@@ -3516,6 +3516,64 @@
   }
 
 
+
+  /* Broadcast-only finishing touches: aligned batter rows, subtle vertical offsets,
+     clearer ball outcomes, and smoother/longer scorecard transitions. */
+  body.theme-broadcast #bar .players .prow .strike-slot{
+    display:inline-flex!important;flex:0 0 18px!important;width:18px!important;
+    min-width:18px!important;align-items:center!important;justify-content:flex-start!important;
+    margin:0!important;
+  }
+  body.theme-broadcast #bar .players .prow .strike{
+    display:inline-block!important;margin:0!important;line-height:1!important;
+    transform:translateY(0)!important;
+  }
+  body.theme-broadcast #bar .players .prow .nm{margin-left:4px!important;}
+  body.theme-broadcast #bar>#bat .prow,
+  body.theme-broadcast #bar>#bowl .prow{transform:translateY(2px)!important;}
+  body.theme-broadcast #bar .broadcast-scoreline{top:0!important;}
+  body.theme-broadcast #bar .broadcast-timeline .ball{
+    min-width:22px!important;height:22px!important;font-size:12px!important;
+    border-width:1px!important;transition:transform .22s ease,box-shadow .22s ease!important;
+  }
+  body.theme-broadcast #bar .broadcast-timeline .ball.four{
+    background:linear-gradient(145deg,#2389e6,#12549a)!important;
+    color:#fff!important;border:1px solid #8bcaff!important;
+    box-shadow:0 0 7px #2389e688,inset 0 0 0 1px #ffffff30!important;
+  }
+  body.theme-broadcast #bar .broadcast-timeline .ball.six{
+    background:linear-gradient(145deg,#ffc94d,#a96508)!important;
+    color:#171006!important;border:1px solid #ffe49a!important;
+    box-shadow:0 0 9px #ffbd3d99,inset 0 0 0 1px #ffffff45!important;
+  }
+  body.theme-broadcast #bar .broadcast-timeline .ball.wkt{
+    background:linear-gradient(145deg,#ff5267,#971126)!important;
+    color:#fff!important;border:1px solid #ffb0b9!important;
+    box-shadow:0 0 9px #ff334f99,inset 0 0 0 1px #ffffff40!important;
+  }
+  body.theme-broadcast #scorecard.show{
+    animation:tvCardIn .78s cubic-bezier(.18,.78,.22,1) both!important;
+  }
+  body.theme-broadcast #scorecard.hide{
+    animation:tvCardOut .62s cubic-bezier(.4,0,.8,.2) both!important;
+  }
+  body.theme-broadcast #scorecard.show .sc-head .t,
+  body.theme-broadcast #scorecard.show .sc-head .r,
+  body.theme-broadcast #scorecard.show .opening-pair-title,
+  body.theme-broadcast #scorecard.show .pf-kicker{
+    animation-duration:.55s!important;
+  }
+  body.theme-broadcast #scorecard.show .sc-card > :not(.sc-head),
+  body.theme-broadcast #scorecard.show .opening-player,
+  body.theme-broadcast #scorecard.show .opening-pair-foot,
+  body.theme-broadcast #scorecard.show .pf-name,
+  body.theme-broadcast #scorecard.show .pf-team,
+  body.theme-broadcast #scorecard.show .pf-detail,
+  body.theme-broadcast #scorecard.show .pf-score,
+  body.theme-broadcast #scorecard.show .profile-stats{
+    animation-duration:.62s!important;
+  }
+
 </style>
 </head>
 <body>
@@ -3662,7 +3720,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
   function batRow(p, striker){
     if (!p || !p.name) return "";
     return '<div class="prow'+(striker?'':' dim')+'">'
-      + (striker?'<span class="strike">▶</span>':'')
+      + '<span class="strike-slot">'+(striker?'<span class="strike">▶</span>':'')+'</span>'
       + '<span class="nm">'+fitName(p.name)+'</span>'
       + '<span class="rb">'+(p.runs||0)+'<small>('+(p.balls||0)+')</small></span></div>';
   }
@@ -4581,7 +4639,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
   }
   // Classic and Dark: each wicket profile (dismissed + incoming) gets
   // its own independent five-second display window.
-  var wicketProfileDuration = theme==="broadcast" ? 4000 : 5000;
+  var wicketProfileDuration = theme==="broadcast" ? 5500 : 5000;
   function showWicketProfile(full,d,banner,phase,selectedPlayer){
     var el=$("scorecard");
     if (wicketProfileHideTimer){ clearTimeout(wicketProfileHideTimer); wicketProfileHideTimer=null; }
@@ -4610,7 +4668,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
         void el.offsetWidth;
         el.classList.add("show");
         scorecardSwapTimer=null;
-      },420);
+      },560);
     }else{
       el.classList.remove("show");
       void el.offsetWidth;
@@ -4628,7 +4686,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     scorecardHideTimer=setTimeout(function(){
       if(el.classList.contains("hide")) el.classList.remove("show","splash","hide");
       scorecardHideTimer=null;
-    },430);
+    },560);
   }
   function renderWicketProfiles(full, d, banner, phase, selectedPlayer){
     var p=pick(d), bt=battingTeamOf(full, p.cur);
@@ -4719,7 +4777,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       }
       // Preserve Broadcast's existing end-of-over card behavior.
       if(theme==="broadcast"){
-        cardUntil=start+7000;
+        cardUntil=start+9000;
         at(0,function(){renderFullCard(full,reason,cur);});
         return;
       }
