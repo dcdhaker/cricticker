@@ -2941,6 +2941,56 @@
     body.theme-broadcast #bar .broadcast-timeline{max-width:52%!important;}
   }
 
+  /* Final Broadcast strip fit: give stats and timeline fixed, non-overlapping lanes. */
+  body.theme-broadcast #bar>.center>.csub{
+    display:flex!important;align-items:stretch!important;justify-content:stretch!important;
+    gap:0!important;padding:1px 5px!important;box-sizing:border-box!important;
+    overflow:hidden!important;min-width:0!important;
+  }
+  body.theme-broadcast #bar .broadcast-stats{
+    display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+    align-items:center!important;justify-content:stretch!important;
+    flex:0 0 64%!important;width:64%!important;max-width:64%!important;min-width:0!important;
+    gap:3px!important;overflow:hidden!important;white-space:normal!important;
+  }
+  body.theme-broadcast #bar .broadcast-metric{
+    display:flex!important;flex-direction:column!important;align-items:center!important;
+    justify-content:center!important;gap:1px!important;min-width:0!important;width:100%!important;
+    white-space:normal!important;text-align:center!important;line-height:1.05!important;
+    font-size:clamp(7px,.62vw,10px)!important;overflow:hidden!important;
+  }
+  body.theme-broadcast #bar .broadcast-metric b{
+    display:block!important;font-size:1.12em!important;line-height:1!important;
+    white-space:nowrap!important;max-width:100%!important;
+  }
+  body.theme-broadcast #bar .broadcast-timeline{
+    display:flex!important;align-items:center!important;justify-content:flex-end!important;
+    flex:1 1 36%!important;width:36%!important;max-width:36%!important;min-width:0!important;
+    margin:0!important;padding-left:5px!important;box-sizing:border-box!important;
+    overflow:hidden!important;border-left:1px solid #526174!important;
+  }
+  body.theme-broadcast #bar .broadcast-timeline .ticker-balls{
+    display:flex!important;align-items:center!important;justify-content:flex-end!important;
+    flex-direction:row!important;min-width:0!important;max-width:100%!important;
+    gap:2px!important;margin-left:auto!important;overflow:hidden!important;
+  }
+  body.theme-broadcast #bar .broadcast-timeline .ball{
+    flex:0 0 auto!important;min-width:16px!important;width:auto!important;
+    height:17px!important;padding:0 3px!important;font-size:9px!important;
+  }
+  @container broadcast-center (max-width:420px){
+    body.theme-broadcast #bar .broadcast-stats{flex-basis:68%!important;width:68%!important;max-width:68%!important;gap:2px!important;}
+    body.theme-broadcast #bar .broadcast-metric{font-size:7px!important;}
+    body.theme-broadcast #bar .broadcast-timeline{flex-basis:32%!important;width:32%!important;max-width:32%!important;padding-left:3px!important;}
+    body.theme-broadcast #bar .broadcast-timeline .ball{min-width:13px!important;height:15px!important;font-size:8px!important;padding:0 2px!important;}
+  }
+  @container broadcast-center (max-width:300px){
+    body.theme-broadcast #bar .broadcast-stats{flex-basis:72%!important;width:72%!important;max-width:72%!important;}
+    body.theme-broadcast #bar .broadcast-metric{font-size:6px!important;}
+    body.theme-broadcast #bar .broadcast-timeline{flex-basis:28%!important;width:28%!important;max-width:28%!important;}
+    body.theme-broadcast #bar .broadcast-timeline .ball{min-width:11px!important;height:13px!important;font-size:7px!important;padding:0 1px!important;}
+  }
+
   /* Broadcast timeline: pin the newest ball to the right edge.
      As each new ball arrives, the existing balls move left naturally. */
   body.theme-broadcast #bar .broadcast-timeline{
