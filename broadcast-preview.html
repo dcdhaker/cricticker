@@ -3602,6 +3602,32 @@
     68%{opacity:1;transform:translate3d(0,-4px,0) scale(1.015);filter:blur(0)}
     100%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
   }
+
+  /* Shared show/hide timing and staged reveal for Classic, Dark and Broadcast. */
+  #scorecard.show{animation:tvCardIn 1.9s cubic-bezier(.18,.78,.22,1) both!important;}
+  #scorecard.hide{animation:tvCardOut 1.44s cubic-bezier(.4,0,.8,.2) both!important;}
+  #scorecard.show .sc-head .t,
+  #scorecard.show .sc-head .r,
+  #scorecard.show .opening-pair-title,
+  #scorecard.show .pf-kicker{animation:broadcastHeadingIn 1.36s cubic-bezier(.2,.75,.25,1) .12s both!important;}
+  #scorecard.show .sc-card > :not(.sc-head),
+  #scorecard.show .opening-player,
+  #scorecard.show .opening-pair-foot,
+  #scorecard.show .pf-name,
+  #scorecard.show .pf-team,
+  #scorecard.show .pf-detail,
+  #scorecard.show .pf-score,
+  #scorecard.show .profile-stats{
+    animation:broadcastDetailsIn 1.64s cubic-bezier(.2,.75,.25,1) .30s both!important;
+  }
+  #scorecard.show .opening-player:nth-child(2){animation-delay:.40s!important;}
+  #scorecard.show .opening-player:nth-child(3){animation-delay:.50s!important;}
+  #scorecard.show .sc-card > .sc-sec:nth-of-type(2){animation-delay:.38s!important;}
+  #scorecard.show .sc-card > .sc-sec:nth-of-type(3){animation-delay:.46s!important;}
+  #scorecard.show .sc-card > .sc-note + *{animation-delay:.38s!important;}
+  #scorecard.show .player-feature{animation:broadcastPlayerCardIn 1.8s cubic-bezier(.16,.82,.24,1) both!important;transform-origin:50% 60%;}
+  #scorecard.show .player-feature:before{animation-duration:3.3s!important;}
+
   /* Broadcast-only layout correction: reclaim timeline space and keep batter names fixed. */
   body.theme-broadcast #bar>.csub .chase-requirements{
     position:relative!important;left:-4px!important;
@@ -4802,7 +4828,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
   // Classic and Dark: each wicket profile (dismissed + incoming) gets
   // its own independent five-second display window.
   var wicketProfileDuration = theme==="broadcast" ? 7600 : 5000;
-  var scorecardAnimationMs = theme==="broadcast" ? 2000 : 560;
+  var scorecardAnimationMs = 2000;
   function showWicketProfile(full,d,banner,phase,selectedPlayer){
     var el=$("scorecard");
     if (wicketProfileHideTimer){ clearTimeout(wicketProfileHideTimer); wicketProfileHideTimer=null; }
@@ -4920,7 +4946,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     var cur=pick(d).cur, isWicket=/^Wicket/i.test(reason);
     if (theme!=="broadcast") wicketSequenceActive=isWicket;
     var overAtTrigger=Math.floor(parseFloat((pick(d).batInn||{}).overs_played||0)||0);
-    var needsWormData=!isWicket && theme!=="broadcast" && overAtTrigger>0 && overAtTrigger%5===0;
+    var needsWormData=!isWicket && overAtTrigger>5 && overAtTrigger%3===0;
     // Keep the phase alive while scorecard/commentary requests are in flight.
     cardUntil=start+(isWicket?(2000+2*wicketProfileDuration+1000):30000);
     Promise.all([getJson("sc/"+encodeURIComponent(matchId)),needsWormData?getJson("cm/"+encodeURIComponent(matchId)):Promise.resolve(null)]).then(function(res){
@@ -4950,19 +4976,12 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
         });
         return;
       }
-      // Preserve Broadcast's existing end-of-over card behavior.
-      if(theme==="broadcast"){
-        cardUntil=start+9000;
-        at(0,function(){renderFullCard(full,reason,cur);});
-        return;
-      }
-      // Classic/Dark rotation: short over recap every over, full batting +
-      // bowling card every 3 overs, and worm graph every 5 overs.
-      // Milestone cards run sequentially after the five-second over recap.
+      // All themes share one end-of-over sequence: recap, milestone scorecard,
+      // then worm graph after the fifth over at every third over thereafter.
       var overSummaryMs=5000, milestoneCardMs=7000;
       var co=overAtTrigger;
       var showBatBowl=(co>0 && co%3===0);
-      var showWorm=(co>0 && co%5===0 && !!cm && wormSeries(full,cm).length>0);
+      var showWorm=(co>5 && co%3===0 && !!cm && wormSeries(full,cm).length>0);
       var nextAt=overSummaryMs;
       var totalMs=overSummaryMs+(showBatBowl?milestoneCardMs:0)+(showWorm?milestoneCardMs:0);
       cardUntil=start+totalMs;
