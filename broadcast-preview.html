@@ -3941,7 +3941,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       var batLabel=(p.batT&&(p.batT.short_name||p.batT.name))||"BAT";
       var bowlLabel=(p.bowT&&(p.bowT.short_name||p.bowT.name))||"BOWL";
       $("pill").innerHTML =
-        '<div class="sc classic-scorebox"><div class="classic-teamline"><span class="classic-bat-team">'+esc(batLabel)+'</span><b>VS</b><span class="classic-bowl-team">'+esc(bowlLabel)+'</span></div><div class="classic-scoreline"><span class="score">'+score+'</span><span class="ov">'+ov+' OV</span></div></div>';
+        '<div class="sc classic-scorebox"><div class="classic-teamline"><span class="classic-bat-team">'+esc(batLabel)+'</span><b>VS</b><span class="classic-bowl-team">'+esc(bowlLabel)+'</span></div><div class="classic-scoreline"><span class="score">'+score+'</span><span class="ov">'+ov+' Over</span></div></div>';
     } else if (theme==="broadcast") {
       var broadcastTeam=(p.batT&&(p.batT.name||p.batT.short_name||p.batT.team_name))||"";
       $("pill").innerHTML =
