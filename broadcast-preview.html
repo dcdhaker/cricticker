@@ -2742,6 +2742,11 @@
     grid-row:2!important;gap:clamp(7px,.8vw,14px)!important;
     font-size:clamp(9px,.65vw,12px)!important;padding:0 8px!important;
   }
+  body.theme-broadcast #bar .csub{justify-content:flex-start!important;text-align:left!important;}
+  body.theme-broadcast #bar .broadcast-stats{display:inline-flex;align-items:center;justify-content:flex-start;gap:clamp(5px,.55vw,10px);flex:0 0 auto;min-width:0;white-space:nowrap;}
+  body.theme-broadcast #bar .broadcast-timeline{display:inline-flex;align-items:center;justify-content:flex-end;gap:0;min-width:0;flex:1 1 auto;margin-left:auto;overflow:hidden;white-space:nowrap;}
+  body.theme-broadcast #bar .broadcast-timeline>b{display:none!important;}
+  body.theme-broadcast #bar .broadcast-timeline .ticker-balls{display:inline-flex;align-items:center;justify-content:flex-end;min-width:0;max-width:100%;overflow:hidden;}
   body.theme-broadcast #bar .broadcast-metric{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;}
   body.theme-broadcast #bar .broadcast-metric b{color:#f5c94b;font-weight:950;}
   body.theme-broadcast #bar .broadcast-metric.target b{color:#ffe18a;font-size:1.12em;}
@@ -3198,9 +3203,9 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
         info.push('<span class="broadcast-metric">CRR <b>'+rr+'</b></span>');
         info.push('<span class="broadcast-metric">PROJECTED <b>'+projected+'</b></span>');
       }
-      var overTimeline=timeline || '<i class="no-balls">Waiting for ball data</i>';
-      sub.innerHTML=info.join('<span class="broadcast-divider"></span>')+
-        '<span class="broadcast-divider"></span><span class="broadcast-timeline"><b>THIS OVER</b><span class="ticker-balls">'+overTimeline+'</span></span>';
+      var overTimeline=timeline || '<i class="no-balls">—</i>';
+      sub.innerHTML='<span class="broadcast-stats">'+info.join('<span class="broadcast-divider"></span>')+
+        '</span><span class="broadcast-timeline"><span class="ticker-balls">'+overTimeline+'</span></span>';
     } else {
       sub.innerHTML = '<span class="ticker-stat">'+target+'</span><span class="ticker-stat chase-requirements">' +
         (sub.classList.contains('chase') ? '<span class="need-line">'+secondary+'</span><span class="rrr-line">RRR '+esc(chaseSnapshot.rrr)+'</span>' : secondary) + '</span>' +
