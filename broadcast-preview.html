@@ -3966,11 +3966,23 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     breakTimer=setTimeout(function(){ if (breakMode) showBreakPhase(breakData||d); },duration);
   }
   var openingPairShown=false, openingPairTimer=null;
+  var openingPairStorageKey="cricticker-opening-pair-"+String(matchId);
+  function openingPairAlreadyShown(){
+    try{return sessionStorage.getItem(openingPairStorageKey)==="1";}catch(e){return false;}
+  }
+  function markOpeningPairShown(){
+    try{sessionStorage.setItem(openingPairStorageKey,"1");}catch(e){}
+  }
+  function clearOpeningPairShown(){
+    try{sessionStorage.removeItem(openingPairStorageKey);}catch(e){}
+  }
   function showOpeningPair(d){
-    if(openingPairShown || openingPairTimer) return;
+    if(!document.body.classList.contains("theme-broadcast")) return;
+    if(openingPairShown || openingPairTimer || openingPairAlreadyShown()) return;
     var pair=d&&d.batsmen||{}, striker=pair.sb, nonStriker=pair.nsb;
     if(!striker||!striker.name||!nonStriker||!nonStriker.name) return;
     openingPairShown=true;
+    markOpeningPairShown();
     var team=pick(d).batT, teamName=team&&team.name||"BATTING TEAM";
     function playerCard(p,label){
       var detail=[p.batting_style,p.role].filter(Boolean).join(" • ");
@@ -3989,7 +4001,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
   function updateInningsBreak(d){
     var cur=parseInt(d.current_inning||1,10)||1;
     latestInn=cur;
-    if (cur<2){ openingPairShown=false; if(openingPairTimer){clearTimeout(openingPairTimer);openingPairTimer=null;} }
+    if (cur<2){ openingPairShown=false; clearOpeningPairShown(); if(openingPairTimer){clearTimeout(openingPairTimer);openingPairTimer=null;} }
     if (cur>=2){
       showOpeningPair(d);
       breakMode=false; document.body.classList.remove("innings-break"); breakFull=null; breakData=null;
