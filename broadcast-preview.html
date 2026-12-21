@@ -3980,9 +3980,9 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
   function matchEndScorecard(full){
     var teams=matchEndTeams(full), rows=teams.map(function(t){
       var inn=matchEndInn(t), score=(inn.total_run!=null?inn.total_run:0)+'/'+(inn.total_wicket!=null?inn.total_wicket:0);
-      return '<div class="me-score-row"><b>'+esc(t.name||"—")+'</b><strong>'+score+'</strong><span>'+esc(inn.overs_played||0)+' ov</span></div>';
+      return '<div class="me-score-row"><b>'+esc(t.name||"Team")+'</b><strong>'+score+'</strong><span>'+esc(inn.overs_played||0)+' ov</span></div>';
     }).join('');
-    var html='<div class="sc-card me-card"><div class="sc-head"><span class="t">'+esc(full.tournament_name||"")+'</span><span class="r">MATCH SUMMARY</span></div><div class="sc-note">FULL SCORECARD</div><div class="me-score-table"><div class="me-score-head"><span></span><span>SCORE</span><span>OVERS</span></div>'+rows+'</div><div class="break-footer">BOTH INNINGS • FINAL SCORES</div></div>';
+    var html='<div class="sc-card me-card"><div class="sc-head"><span class="t">'+esc(full.tournament_name||"")+'</span><span class="r">MATCH SUMMARY</span></div><div class="sc-note">FULL SCORECARD</div><div class="me-score-table"><div class="me-score-head"><span>TEAM</span><span>SCORE</span><span>OVERS</span></div>'+rows+'</div><div class="break-footer">BOTH INNINGS • FINAL SCORES</div></div>';
     var el=$("scorecard");el.classList.add("show","splash");el.innerHTML=html;replayCardEntrance(el);fitCard();
   }
   function matchEndPerformers(full){
@@ -4306,7 +4306,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
   function breakTeamCard(full, d){
     var p=pick(d), bt=battingTeamOf(full, 1);
     if (!bt){ showMsg("First innings details are not available yet"); return; }
-    renderFullCard(full, "FIRST INNINGS • DETAILS", 1);
+    renderFullCard(full, "FIRST INNINGS • TEAM DETAILS", 1);
     var el=$("scorecard"); el.classList.add("show","splash");
     fitCard();
   }
@@ -4391,7 +4391,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     if(!striker||!striker.name||!nonStriker||!nonStriker.name) return;
     openingPairShown=true;
     markOpeningPairShown();
-    var team=pick(d).batT, teamName=team&&team.name||"BATTING";
+    var team=pick(d).batT, teamName=team&&team.name||"BATTING TEAM";
     function playerCard(p,label){
       var detail=[p.batting_style,p.role].filter(Boolean).join(" • ");
       return '<div class="opening-player"><small>'+label+'</small><strong>'+esc(p.name)+'</strong><span>'+(detail?esc(detail):"READY TO BAT")+'</span></div>';
