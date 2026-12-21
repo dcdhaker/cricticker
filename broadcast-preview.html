@@ -2754,6 +2754,7 @@
   body.theme-broadcast #bar .broadcast-timeline .ball.dot{background:#243449!important;color:#c4cfdd!important;}
   body.theme-broadcast #bar .broadcast-metric{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;}
   body.theme-broadcast #bar .broadcast-metric b{color:#f5c94b;font-weight:950;}
+  body.theme-broadcast #bar .broadcast-unit{font-size:.68em;font-weight:750;opacity:.82;letter-spacing:0;}
   body.theme-broadcast #bar .broadcast-metric.target b{color:#ffe18a;font-size:1.12em;}
   body.theme-broadcast #bar .broadcast-divider{height:15px;width:1px;flex:0 0 1px;background:#52677d;}
   body.theme-broadcast #bar .broadcast-timeline{display:inline-flex;align-items:center;gap:7px;min-width:0;white-space:nowrap;}
@@ -3357,7 +3358,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
         var rrr=ballsLeft>0?(needRuns*6/ballsLeft):0;
         if(ms.rrr!=null && ms.rrr!=="") rrr=parseFloat(ms.rrr)||rrr;
         metrics.push('<span class="broadcast-metric target">TARGET <b>'+chaseTarget+'</b></span>');
-        metrics.push('<span class="broadcast-metric">NEED <b>'+needRuns+' - '+ballsLeft+'</b></span>');
+        metrics.push('<span class="broadcast-metric">NEED <b><span>'+needRuns+'</span><span class="broadcast-unit"> Runs</span> - <span>'+ballsLeft+'</span><span class="broadcast-unit"> Balls</span></b></span>');
         metrics.push('<span class="broadcast-metric">RRR <b>'+rrr.toFixed(2)+'</b></span>');
         metrics.push('<span class="broadcast-metric">CRR <b>'+rr+'</b></span>');
         sub.classList.add('chase');
@@ -3383,7 +3384,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
         return sum;
       },0);
       metrics.push('<span class="broadcast-metric">LAST OVER <b>'+(completedOverTokens.length?lastOverRuns:'—')+'</b></span>');
-      metrics.push('<span class="broadcast-metric">PARTNERSHIP <b>'+partnership+' - '+balls+'</b></span>');
+      metrics.push('<span class="broadcast-metric">PARTNERSHIP <b><span>'+partnership+'</span><span class="broadcast-unit"> Runs</span> - <span>'+balls+'</span><span class="broadcast-unit"> Balls</span></b></span>');
 
       // Innings boundary totals are the sum of fours and sixes for every batter.
       var boundaryRows=batList.length?batList:activePair;
