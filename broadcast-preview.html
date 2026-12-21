@@ -3146,6 +3146,79 @@
     }
   }
 
+
+  /* Broadcast final fit: shorter lower-third, lifted score and compact batter figures. */
+  body.theme-broadcast #bar{
+    height:64px!important;min-height:64px!important;max-height:64px!important;
+    overflow:hidden!important;
+  }
+  body.theme-broadcast #bar>.logo,
+  body.theme-broadcast #bar>.players,
+  body.theme-broadcast #bar>.center{
+    height:64px!important;min-height:64px!important;max-height:64px!important;
+    box-sizing:border-box!important;overflow:hidden!important;
+  }
+  body.theme-broadcast #bar>.center{
+    padding-top:0!important;padding-bottom:0!important;
+    grid-template-rows:36px 26px!important;
+  }
+  body.theme-broadcast #bar .pill .broadcast-scorebox{
+    transform:translateY(-2px)!important;
+    padding:1px 8px!important;gap:1px!important;
+  }
+  body.theme-broadcast #bar .pill .broadcast-teamline{
+    line-height:1!important;font-size:clamp(10px,.72vw,14px)!important;
+  }
+  body.theme-broadcast #bar .pill .broadcast-scoreline{
+    gap:clamp(7px,1vw,16px)!important;
+  }
+  body.theme-broadcast #bar .pill .broadcast-scoreline .score{
+    font-size:clamp(23px,1.65vw,32px)!important;line-height:.95!important;
+  }
+  body.theme-broadcast #bar .pill .broadcast-scoreline .ov{
+    font-size:clamp(12px,.88vw,18px)!important;line-height:1!important;
+  }
+  body.theme-broadcast #bar>.players#bat .prow{
+    display:flex!important;align-items:center!important;justify-content:flex-start!important;
+    gap:3px!important;min-width:0!important;overflow:hidden!important;
+  }
+  body.theme-broadcast #bar>.players#bat .prow .nm{
+    flex:0 1 auto!important;width:auto!important;max-width:calc(100% - 48px)!important;
+    min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;
+    white-space:nowrap!important;transform:translateY(-1px)!important;
+  }
+  body.theme-broadcast #bar>.players#bat .prow .rb{
+    flex:0 0 auto!important;margin:0 0 0 2px!important;
+    white-space:nowrap!important;line-height:1!important;
+  }
+  /* Eliminate the stubborn hairline on either edge of the ball timeline. */
+  body.theme-broadcast #bar .broadcast-timeline,
+  body.theme-broadcast #bar .broadcast-timeline *,
+  body.theme-broadcast #bar .broadcast-timeline::before,
+  body.theme-broadcast #bar .broadcast-timeline::after,
+  body.theme-broadcast #bar .broadcast-stats,
+  body.theme-broadcast #bar .broadcast-stats::before,
+  body.theme-broadcast #bar .broadcast-stats::after{
+    border-left:0!important;border-right:0!important;outline:0!important;
+    box-shadow:none!important;
+  }
+  body.theme-broadcast #bar .broadcast-timeline .ticker-balls{
+    border:0!important;outline:0!important;box-shadow:none!important;
+  }
+  @media(max-width:700px){
+    body.theme-broadcast #bar{height:62px!important;min-height:62px!important;max-height:62px!important;}
+    body.theme-broadcast #bar>.logo,
+    body.theme-broadcast #bar>.players,
+    body.theme-broadcast #bar>.center{
+      height:62px!important;min-height:62px!important;max-height:62px!important;
+    }
+    body.theme-broadcast #bar>.center{grid-template-rows:35px 25px!important;}
+    body.theme-broadcast #bar .pill .broadcast-scoreline .score{font-size:clamp(18px,5vw,25px)!important;}
+    body.theme-broadcast #bar .pill .broadcast-scoreline .ov{font-size:clamp(10px,2.8vw,14px)!important;}
+    body.theme-broadcast #bar>.players#bat .prow .nm{max-width:calc(100% - 39px)!important;font-size:clamp(8px,1.5vw,11px)!important;}
+    body.theme-broadcast #bar>.players#bat .prow .rb{font-size:9px!important;}
+  }
+
 </style>
 </head>
 <body>
@@ -3351,7 +3424,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       $("pill").innerHTML =
         '<div class="sc broadcast-scorebox"><div class="broadcast-teamline">'+esc(broadcastTeam)+'</div>' +
         '<div class="broadcast-scoreline"><span class="score">'+(bi.total_run!=null?bi.total_run:0)+'/'+(bi.total_wicket!=null?bi.total_wicket:0)+'</span>' +
-        '<span class="broadcast-sep">•</span><span class="ov">'+esc(ov)+' OV</span></div></div>';
+        '<span class="broadcast-sep">•</span><span class="ov">'+esc(ov)+' Over</span></div></div>';
     } else {
       $("pill").innerHTML =
         '<div class="sc"><span class="score">'+score+'</span><span class="ov">'+esc(ov)+' ov</span></div>';
