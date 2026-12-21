@@ -3782,11 +3782,20 @@
   body.theme-broadcast #bar>#bat .prow .nm{
     padding-left:0!important;margin:0!important;
   }
-  /* Broadcast innings-break refinements */
+  /* Stadium backdrops: modern daytime for Broadcast, night stadium for Classic/Dark.
+     Reused for both innings break and the match-end presentation. */
   body.theme-broadcast.innings-break #bar{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;}
   body.theme-broadcast.innings-break #scorecard .sc-card{max-height:none!important;overflow:visible!important;width:min(1180px,92vw)!important;}
-  body.theme-broadcast.innings-break #scorecard{
-    background-image:linear-gradient(180deg,rgba(3,8,18,.52),rgba(2,6,14,.78)),url("https://commons.wikimedia.org/wiki/Special:FilePath/Barsapara_Cricket_Stadium_match_under_floodlights.jpg?width=1920")!important;
+  body.theme-broadcast.innings-break #scorecard,
+  body.theme-broadcast.match-end #scorecard{
+    background-image:linear-gradient(180deg,rgba(5,14,27,.38),rgba(5,14,27,.68)),url("https://commons.wikimedia.org/wiki/Special:FilePath/Morning_Cricket_Ground.jpg?width=1920")!important;
+    background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important;background-attachment:fixed!important;background-color:#071426!important;
+  }
+  body.theme-classic.innings-break #scorecard,
+  body.theme-dark.innings-break #scorecard,
+  body.theme-classic.match-end #scorecard,
+  body.theme-dark.match-end #scorecard{
+    background-image:linear-gradient(180deg,rgba(2,7,18,.42),rgba(2,7,18,.76)),url("https://commons.wikimedia.org/wiki/Special:FilePath/Rajiv_Gandhi_International_Cricket_Stadium.jpg?width=1920")!important;
     background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important;background-attachment:fixed!important;background-color:#050b15!important;
   }
 </style>
@@ -4369,7 +4378,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
   var cardFetching=false;
   function enterScorecard(d){
     if (cardShown || cardFetching) return;
-    cardFetching=true;matchEndData=d;
+    cardFetching=true;matchEndData=d;document.body.classList.add("match-end");
     matchEndResult=(d.match_summary||{}).ticker_summary||(d.match_summary||{}).summary||"";
     getJson("sc/"+encodeURIComponent(matchId)).then(function(full){
       cardFetching=false;
