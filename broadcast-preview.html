@@ -2723,6 +2723,53 @@
   body.theme-broadcast #bar>#bowl .prow{width:100%!important;overflow:visible!important;gap:12px!important;}
   body.theme-broadcast #bar>#bowl .prow .nm{overflow:visible!important;text-overflow:clip!important;white-space:nowrap!important;flex:1 1 auto!important;}
   body.theme-broadcast #bar>#bowl .prow .rb{flex:0 0 auto!important;white-space:nowrap!important;}
+
+  /* Broadcast refinement: compact bar, single active bowler, clean live metrics */
+  body.theme-broadcast #bar{height:68px!important;min-height:68px!important;}
+  body.theme-broadcast #bar>.players.right{
+    flex:0 0 23%!important;width:23%!important;max-width:23%!important;
+    padding:0 10px 0 8px!important;justify-content:center!important;
+  }
+  body.theme-broadcast #bar>.center{
+    flex:1 1 38%!important;width:38%!important;max-width:38%!important;
+    grid-template-rows:39px 27px!important;
+  }
+  body.theme-broadcast #bar .pill .broadcast-scorebox{padding:3px 10px!important;gap:2px!important;}
+  body.theme-broadcast #bar .pill .broadcast-teamline{font-size:clamp(11px,.78vw,15px)!important;}
+  body.theme-broadcast #bar .pill .broadcast-scoreline .score{font-size:clamp(25px,1.7vw,34px)!important;}
+  body.theme-broadcast #bar .pill .broadcast-scoreline .ov{font-size:clamp(16px,1.1vw,22px)!important;}
+  body.theme-broadcast #bar .csub{
+    grid-row:2!important;gap:clamp(7px,.8vw,14px)!important;
+    font-size:clamp(9px,.65vw,12px)!important;padding:0 8px!important;
+  }
+  body.theme-broadcast #bar .broadcast-metric{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;}
+  body.theme-broadcast #bar .broadcast-metric b{color:#f5c94b;font-weight:950;}
+  body.theme-broadcast #bar .broadcast-metric.target b{color:#ffe18a;font-size:1.12em;}
+  body.theme-broadcast #bar .broadcast-divider{height:15px;width:1px;flex:0 0 1px;background:#52677d;}
+  body.theme-broadcast #bar .broadcast-timeline{display:inline-flex;align-items:center;gap:7px;min-width:0;white-space:nowrap;}
+  body.theme-broadcast #bar .broadcast-timeline>b{font-size:.86em;color:#9fb2c7;letter-spacing:.5px;}
+  body.theme-broadcast #bar .ticker-balls{gap:3px!important;}
+  body.theme-broadcast #bar .ticker-balls .ball{min-width:17px!important;height:17px!important;font-size:10px!important;}
+  body.theme-broadcast #bar .players.right .bowler-stack{align-items:flex-end!important;flex-direction:column!important;gap:3px!important;}
+  body.theme-broadcast #bar .players.right .bowler-stack .nm{font-size:clamp(11px,.82vw,14px)!important;font-weight:850!important;}
+  body.theme-broadcast #bar .players.right .bowler-stack .rb{font-size:clamp(12px,.92vw,16px)!important;}
+  @media(max-width:1100px){
+    body.theme-broadcast #bar{height:76px!important;min-height:76px!important;}
+    body.theme-broadcast #bar>.players.right{flex-basis:23%!important;width:23%!important;max-width:23%!important;padding-right:7px!important;}
+    body.theme-broadcast #bar .center{grid-template-rows:43px 31px!important;}
+    body.theme-broadcast #bar .broadcast-timeline>b{display:none;}
+    body.theme-broadcast #bar .broadcast-metric{gap:2px;}
+  }
+  @media(max-width:700px){
+    body.theme-broadcast #bar{height:78px!important;min-height:78px!important;}
+    body.theme-broadcast #bar>.players.right{flex-basis:22%!important;width:22%!important;max-width:22%!important;padding:0 4px!important;}
+    body.theme-broadcast #bar .center{grid-template-rows:46px 32px!important;}
+    body.theme-broadcast #bar .broadcast-metric{font-size:8px!important;}
+    body.theme-broadcast #bar .broadcast-divider{height:11px;}
+    body.theme-broadcast #bar .broadcast-timeline{gap:2px;}
+    body.theme-broadcast #bar .ticker-balls .ball{min-width:12px!important;height:14px!important;font-size:8px!important;padding:0 2px!important;}
+  }
+
 </style>
 </head>
 <body>
@@ -2954,7 +3001,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     var bw=(d.bowlers||{}).sb;
     // toss done but batters/bowler not yet picked in the scoring app
     var notStarted = !(sb&&sb.name) && !(bw&&bw.name);
-    var bowlHtml = bowlRow(bw) + (theme==="broadcast" ? bowlRow((d.bowlers||{}).nsb) : "");
+    var bowlHtml = bowlRow(bw);
     $("bat").innerHTML = batHtml || '<div class="prow"><span class="nm">Batting details unavailable</span></div>';
     $("bowl").innerHTML = bowlHtml || '<div class="prow"><span class="nm">Bowling details unavailable</span></div>';
     $("bat").classList.add("show-players");
@@ -3123,26 +3170,37 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     }
     var maxOversForSide=getMaxOvers(d);
     if(!isFinite(maxOversForSide)||maxOversForSide<=0)maxOversForSide=20;
-    $("bowl").innerHTML = bowlRow(bw) + (theme==="broadcast" ? bowlRow((d.bowlers||{}).nsb) : "");
+    $("bowl").innerHTML = bowlRow(bw) || '<div class="prow"><span class="nm">Bowling details unavailable</span></div>';
     if (theme==="broadcast") {
-      // A target is meaningful only while chasing (second innings).
-      var targetValue = p.cur>=2
-        ? (chaseSnapshot ? chaseSnapshot.target : numVal(ms,['target','target_run','innings_target']))
-        : null;
-      var lastSix = String(d.recent_over||"").split("|").join(" ").trim().split(/\\s+/).filter(Boolean).slice(-6);
-      var lastSixHtml = lastSix.map(function(t){
-        var u=t.toUpperCase(), cls="ball";
-        if(u.indexOf("W")>=0 && u.indexOf("WD")<0) cls+=" wkt";
-        else if(u==="4") cls+=" four";
-        else if(u==="6") cls+=" six";
-        else if(u==="0") cls+=" dot";
-        return '<span class="'+cls+'">'+esc(t)+'</span>';
-      }).join("");
-      sub.innerHTML = (p.cur>=2 && targetValue!=null
-        ? '<span class="ticker-stat broadcast-target">TARGET '+esc(targetValue)+'</span>'
-        : '') +
-        '<span class="broadcast-last-label">LAST 6 BALLS</span>' +
-        '<span class="ticker-timeline"><span class="ticker-balls">'+(lastSixHtml||'<i class="no-balls">—</i>')+'</span></span>';
+      var currentRuns=parseInt(bi.total_run||0,10)||0;
+      var maxOvers=getMaxOvers(d);
+      if(!isFinite(maxOvers)||maxOvers<=0)maxOvers=20;
+      var projected=Math.round((parseFloat(rr)||0)*maxOvers);
+      var info=[];
+      if(p.cur>=2){
+        var firstInn=(p.bowT&&p.bowT.innings&&p.bowT.innings[0])||{};
+        var chaseTarget=numVal(ms,['target','target_run','innings_target']);
+        if(chaseTarget===null) chaseTarget=(numVal(firstInn,['total_run','runs','score'])||0)+1;
+        var legalBalls=oversToBalls(ov), totalBalls=Math.round(maxOvers*6);
+        var needRuns=numVal(ms,['required_run','runs_required']);
+        if(needRuns===null) needRuns=Math.max(0,chaseTarget-currentRuns);
+        var ballsLeft=numVal(ms,['required_ball','balls_remaining','remaining_balls']);
+        if(ballsLeft===null) ballsLeft=Math.max(0,totalBalls-legalBalls);
+        var rrr=ballsLeft>0?(needRuns*6/ballsLeft):0;
+        if(ms.rrr!=null && ms.rrr!=="") rrr=parseFloat(ms.rrr)||rrr;
+        info.push('<span class="broadcast-metric target">TARGET <b>'+chaseTarget+'</b></span>');
+        info.push('<span class="broadcast-metric">NEED <b>'+needRuns+'</b> IN <b>'+ballsLeft+'</b> BALLS</span>');
+        info.push('<span class="broadcast-metric">RRR <b>'+rrr.toFixed(2)+'</b></span>');
+        info.push('<span class="broadcast-metric">CRR <b>'+rr+'</b></span>');
+        sub.classList.add('chase');
+      } else {
+        chaseRefreshBucket=-1; chaseSnapshot=null;
+        info.push('<span class="broadcast-metric">CRR <b>'+rr+'</b></span>');
+        info.push('<span class="broadcast-metric">PROJECTED <b>'+projected+'</b></span>');
+      }
+      var overTimeline=timeline || '<i class="no-balls">Waiting for ball data</i>';
+      sub.innerHTML=info.join('<span class="broadcast-divider"></span>')+
+        '<span class="broadcast-divider"></span><span class="broadcast-timeline"><b>THIS OVER</b><span class="ticker-balls">'+overTimeline+'</span></span>';
     } else {
       sub.innerHTML = '<span class="ticker-stat">'+target+'</span><span class="ticker-stat chase-requirements">' +
         (sub.classList.contains('chase') ? '<span class="need-line">'+secondary+'</span><span class="rrr-line">RRR '+esc(chaseSnapshot.rrr)+'</span>' : secondary) + '</span>' +
