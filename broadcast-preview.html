@@ -3675,6 +3675,20 @@
     min-width:0!important;max-width:36%!important;overflow:hidden!important;
   }
 
+
+  /* Broadcast: align rotating Current Run Rate / Projected Score and other
+     paired stats to the same left edge as Target / Need Runs. */
+  body.theme-broadcast #bar .broadcast-stats{
+    width:100%!important;min-width:0!important;
+    justify-content:flex-start!important;align-items:center!important;
+    text-align:left!important;
+  }
+  body.theme-broadcast #bar .broadcast-stats .broadcast-metric{
+    display:inline-flex!important;flex:0 1 auto!important;
+    justify-content:flex-start!important;align-items:center!important;
+    text-align:left!important;margin:0!important;
+    padding:0!important;white-space:nowrap!important;
+  }
 </style>
 </head>
 <body>
