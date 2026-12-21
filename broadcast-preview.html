@@ -2742,11 +2742,16 @@
     grid-row:2!important;gap:clamp(7px,.8vw,14px)!important;
     font-size:clamp(9px,.65vw,12px)!important;padding:0 8px!important;
   }
-  body.theme-broadcast #bar .csub{justify-content:flex-start!important;text-align:left!important;}
+  body.theme-broadcast #bar>.csub{left:272px!important;right:88px!important;bottom:0!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:clamp(8px,.8vw,14px)!important;text-align:left!important;padding:0 10px!important;overflow:hidden!important;}
   body.theme-broadcast #bar .broadcast-stats{display:inline-flex;align-items:center;justify-content:flex-start;gap:clamp(5px,.55vw,10px);flex:0 0 auto;min-width:0;white-space:nowrap;}
-  body.theme-broadcast #bar .broadcast-timeline{display:inline-flex;align-items:center;justify-content:flex-end;gap:0;min-width:0;flex:1 1 auto;margin-left:auto;overflow:hidden;white-space:nowrap;}
+  body.theme-broadcast #bar .broadcast-timeline{display:inline-flex;align-items:center;justify-content:flex-start;gap:0;min-width:0;flex:1 1 auto;margin-left:0;overflow:hidden;white-space:nowrap;}
   body.theme-broadcast #bar .broadcast-timeline>b{display:none!important;}
-  body.theme-broadcast #bar .broadcast-timeline .ticker-balls{display:inline-flex;align-items:center;justify-content:flex-end;min-width:0;max-width:100%;overflow:hidden;}
+  body.theme-broadcast #bar .broadcast-timeline .ticker-balls{display:inline-flex!important;align-items:center;justify-content:flex-start;gap:4px!important;min-width:0;max-width:100%;overflow:hidden;}
+  body.theme-broadcast #bar .broadcast-timeline .ball{display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;min-width:20px!important;height:20px!important;padding:0 4px!important;border-radius:3px!important;background:#26394f!important;color:#fff!important;font-size:11px!important;font-weight:900!important;}
+  body.theme-broadcast #bar .broadcast-timeline .ball.four{background:#1763a8!important;}
+  body.theme-broadcast #bar .broadcast-timeline .ball.six{background:#9a6a16!important;}
+  body.theme-broadcast #bar .broadcast-timeline .ball.wkt{background:#b51f31!important;}
+  body.theme-broadcast #bar .broadcast-timeline .ball.dot{background:#243449!important;color:#c4cfdd!important;}
   body.theme-broadcast #bar .broadcast-metric{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;}
   body.theme-broadcast #bar .broadcast-metric b{color:#f5c94b;font-weight:950;}
   body.theme-broadcast #bar .broadcast-metric.target b{color:#ffe18a;font-size:1.12em;}
@@ -2758,6 +2763,11 @@
   body.theme-broadcast #bar .players.right .bowler-stack{align-items:flex-end!important;flex-direction:column!important;gap:3px!important;}
   body.theme-broadcast #bar .players.right .bowler-stack .nm{font-size:clamp(11px,.82vw,14px)!important;font-weight:850!important;}
   body.theme-broadcast #bar .players.right .bowler-stack .rb{font-size:clamp(12px,.92vw,16px)!important;}
+  @media(max-width:700px){
+    body.theme-broadcast #bar>.csub{left:160px!important;right:48px!important;gap:4px!important;padding:0 4px!important;}
+    body.theme-broadcast #bar .broadcast-stats{gap:3px!important;font-size:8px!important;}
+    body.theme-broadcast #bar .broadcast-timeline .ball{min-width:13px!important;height:15px!important;font-size:8px!important;padding:0 2px!important;}
+  }
   @media(max-width:1100px){
     body.theme-broadcast #bar{height:76px!important;min-height:76px!important;}
     body.theme-broadcast #bar>.players.right{flex-basis:23%!important;width:23%!important;max-width:23%!important;padding-right:7px!important;}
@@ -3056,7 +3066,17 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     }
     var rrBalls = oversToBalls(ov);
     var rr = rrBalls>0 ? (parseFloat(bi.total_run||0)*6/rrBalls).toFixed(2) : "0.00";
-    var timeline = ballsHtml(d.recent_over).replace(/<div class="balls">/,'').replace(/<\/div>$/,'');
+    var recentTokens=[];
+    if(Array.isArray(d.recent_over)){
+      recentTokens=d.recent_over.map(function(x){return String(x&&typeof x==="object"?(x.ball_text||x.ball||x.runs||""):x).trim();}).filter(Boolean);
+    } else {
+      var recentText=String(d.recent_over||"").split("|").pop().trim();
+      recentTokens=recentText.split(/\s+/).filter(Boolean);
+    }
+    var timeline = recentTokens.map(function(t){
+      var u=String(t).toUpperCase(), cls=u.indexOf("W")>=0&&u.indexOf("WD")<0?"wkt":(u==="4"?"four":(u==="6"?"six":(u==="0"?"dot":"")));
+      return '<span class="ball '+cls+'">'+esc(t)+'</span>';
+    }).join("");
     if (!timeline && Array.isArray(d.commentary)) {
       timeline = d.commentary.slice(0,8).reverse().map(function(b){
         var raw = b.ball_text || b.ball_label || b.ball || b.over_ball || "";
@@ -3203,7 +3223,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
         info.push('<span class="broadcast-metric">CRR <b>'+rr+'</b></span>');
         info.push('<span class="broadcast-metric">PROJECTED <b>'+projected+'</b></span>');
       }
-      var overTimeline=timeline || '<i class="no-balls">—</i>';
+      var overTimeline=timeline || '<span class="ball dot">·</span>';
       sub.innerHTML='<span class="broadcast-stats">'+info.join('<span class="broadcast-divider"></span>')+
         '</span><span class="broadcast-timeline"><span class="ticker-balls">'+overTimeline+'</span></span>';
     } else {
