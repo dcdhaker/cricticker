@@ -3613,6 +3613,24 @@
   body.theme-broadcast #bar .broadcast-scoreline{top:4px!important;}
   body.theme-broadcast #bar>#bowl .prow{transform:translateY(4px)!important;}
 
+
+  /* Broadcast final fix: center the score cleanly inside its framed tab. */
+  body.theme-broadcast #bar .pill .broadcast-scorebox{
+    height:100%!important;min-height:0!important;padding:0 8px!important;
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    box-sizing:border-box!important;
+  }
+  body.theme-broadcast #bar .pill .broadcast-scoreline{
+    position:static!important;top:auto!important;transform:none!important;
+    margin:0!important;align-self:center!important;line-height:1.08!important;
+  }
+  /* Broadcast tables keep their own card artwork; never show the innings-break
+     stadium wallpaper across the full screen behind any table. */
+  body.theme-broadcast #scorecard{
+    background-image:none!important;
+    background-color:rgba(3,9,18,.72)!important;
+    background-attachment:scroll!important;
+  }
 </style>
 </head>
 <body>
