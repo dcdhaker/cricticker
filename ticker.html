@@ -2351,7 +2351,7 @@
   var params = new URLSearchParams(location.search);
   var requested = (params.get("theme") || "classic").toLowerCase().replace(/[^a-z]/g,"");
   if (requested === "broadcast") {
-    location.replace("broadcast-preview.html" + location.search + location.hash);
+    location.replace("broadcast-preview.html" + location.search + (location.search ? "&" : "?") + "cb=20261221b" + location.hash);
   }
 })();
 (function(){
