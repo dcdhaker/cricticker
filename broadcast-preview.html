@@ -4609,8 +4609,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       +'<div><small>FIRST INNINGS SCORE</small><b>'+esc(score)+' ('+esc(firstInn.overs_played||0)+' ov)</b></div>'
       +'<div><small>OVERS AVAILABLE</small><b>'+max+'</b></div><div><small>REQUIRED RUN RATE</small><b>'+rr+'</b></div></div>'
       +'<div class="break-footer">'+esc(teamName)+' • THE CHASE STARTS NEXT</div></div>';
-    var el=$("scorecard"); el.classList.add("splash"); if(theme!=="broadcast")el.classList.add("show"); el.innerHTML=html;
-    replayCardEntrance(el); fitCard();
+    var el=$("scorecard"); el.classList.add("splash"); replayCardEntrance(el,html); fitCard();
   }
   function breakInfoCard(full, d){
     var first=battingTeamOf(full,1), team=first?first.team:null, inn=first?first.e.inn:{};
