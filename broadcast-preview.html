@@ -3412,12 +3412,12 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
         var totalFours=boundaryRows.reduce(function(n,x){return n+(numVal(x,['4s','fours','four'])||0);},0);
         var totalSixes=boundaryRows.reduce(function(n,x){return n+(numVal(x,['6s','sixes','six'])||0);},0);
         var firstPairs=[
-          ['<span class="broadcast-metric">CRR <b>'+rr+'</b></span>',
-           '<span class="broadcast-metric">PROJECTED <b>'+projected+'</b></span>'],
+          ['<span class="broadcast-metric">CURRENT RUN RATE <b>'+rr+'</b></span>',
+           '<span class="broadcast-metric">PROJECTED SCORE <b>'+projected+'</b></span>'],
           ['<span class="broadcast-metric">LAST OVER <b>'+(completedOverTokens.length?lastOverRuns:'—')+'</b></span>',
            '<span class="broadcast-metric">PARTNERSHIP <b>'+partnership+' - '+balls+'</b></span>'],
-          ['<span class="broadcast-metric">4s <b>'+totalFours+'</b></span>',
-           '<span class="broadcast-metric">6s <b>'+totalSixes+'</b></span>']
+          ['<span class="broadcast-metric">TOTAL BOUNDARIES <b>'+(totalFours+totalSixes)+'</b></span>',
+           '<span class="broadcast-metric">4 - '+totalFours+', 6 - '+totalSixes+'</span>']
         ];
         info=firstPairs[pairIndex];
       }
