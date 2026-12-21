@@ -3093,7 +3093,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
 
   // wicket / end-of-over auto-scorecard state
   var seenInn=null, baseWkt=0, baseOver=0, cardUntil=0;
-  var tickerRotationIndex=0, tickerRotationAt=Date.now();
+  var tickerRotationIndex=0, tickerRotationAt=Date.now(), tickerRotationInning=null;
   var chaseRefreshBucket=-1, chaseSnapshot=null;
   function abbr(name, short){
     if (short && short.trim()) return short.trim().toUpperCase();
@@ -3312,10 +3312,16 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     }
     if(partnership===null) partnership=0;
     if(balls===null) balls=0;
-    if (Date.now()-tickerRotationAt >= 10000){
-      var steps=Math.floor((Date.now()-tickerRotationAt)/10000);
+    // Give every rotating ticker table 15 seconds, and restart at TARGET
+    // when the match moves into the chase innings.
+    if(tickerRotationInning!==p.cur){
+      tickerRotationInning=p.cur;
+      tickerRotationIndex=0;
+      tickerRotationAt=Date.now();
+    } else if (Date.now()-tickerRotationAt >= 15000){
+      var steps=Math.floor((Date.now()-tickerRotationAt)/15000);
       tickerRotationIndex=(tickerRotationIndex+steps)%(p.cur>=2?2:3);
-      tickerRotationAt+=steps*10000;
+      tickerRotationAt+=steps*15000;
     }
     // Build meaningful, non-duplicated live metrics. The last-over figure is
     // taken from the most recent completed segment of recent_over (when present).
@@ -3392,19 +3398,23 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       if(p.cur>=2){
         // Find the actual first-innings total from the team batting first.
         // Do not assume innings[0] is always the first innings in feed order.
-        var firstInn={};
+        // Chase target is always first-innings total + 1. Find innings 1
+        // on the team that batted first, with feed-order fallback.
+        var firstInn={}, firstSc={}, firstInnScore=null;
         if(p.bowT && Array.isArray(p.bowT.innings)){
           firstInn=p.bowT.innings.filter(function(x){return Number(x.inning)===1;})[0]||p.bowT.innings[0]||{};
+          firstInnScore=numVal(firstInn,['total_run','total_runs','totalRun','runs','score','total']);
         }
-        var firstInnScore=numVal(firstInn,['total_run','runs','score','total_runs']);
         if(firstInnScore===null && p.bowT && Array.isArray(p.bowT.scorecard)){
-          var firstSc=p.bowT.scorecard.filter(function(x){return Number(x.inning)===1;})[0]||{};
-          firstInnScore=numVal(firstSc,['total_run','runs','score','total_runs']);
-          if(firstInnScore===null && firstSc.innings) firstInnScore=numVal(firstSc.innings,['total_run','runs','score','total_runs']);
+          firstSc=p.bowT.scorecard.filter(function(x){return Number(x.inning)===1;})[0]||p.bowT.scorecard[0]||{};
+          firstInnScore=numVal(firstSc,['total_run','total_runs','totalRun','runs','score','total']);
+          if(firstInnScore===null && firstSc.innings) firstInnScore=numVal(firstSc.innings,['total_run','total_runs','totalRun','runs','score','total']);
+          if(firstInnScore===null && Array.isArray(firstSc.batting)){
+            firstInnScore=firstSc.batting.reduce(function(n,x){return n+(numVal(x,['runs','run'])||0);},0);
+          }
         }
-        var chaseTarget=numVal(ms,['target','target_run','innings_target']);
-        if(chaseTarget===null && firstInnScore!==null) chaseTarget=firstInnScore+1;
-        if(chaseTarget===null) chaseTarget=0;
+        var feedTarget=numVal(ms,['target','target_run','innings_target']);
+        var chaseTarget=firstInnScore!==null?firstInnScore+1:(feedTarget!==null?feedTarget:0);
         var legalBalls=oversToBalls(ov), totalBalls=Math.round(maxOvers*6);
         var needRuns=numVal(ms,['required_run','runs_required']);
         if(needRuns===null) needRuns=Math.max(0,chaseTarget-currentRuns);
@@ -3893,10 +3903,10 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
   }
   function showBreakPhase(d){
     if (!breakFull) return;
-    var duration=10000; // each table remains visible for a full ten seconds
+    var duration=15000; // each break table remains visible for fifteen seconds
     if (breakPhase===0 || breakPhase===2 || breakPhase===4) breakTeamCard(breakFull, breakData||d);
     else if (breakPhase===1 || breakPhase===3 || breakPhase===5) breakChaseCard(breakFull, breakData||d);
-    else if (breakPhase===6){ breakInfoCard(breakFull, breakData||d); duration=8000; }
+    else if (breakPhase===6){ breakInfoCard(breakFull, breakData||d); duration=13000; }
     else { breakPerformersCard(breakFull); duration=8000; }
     breakPhase=(breakPhase+1)%8;
     if (breakTimer) clearTimeout(breakTimer);
