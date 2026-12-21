@@ -606,6 +606,7 @@
     overflow:hidden;
   }
   #broadcastFX.show{opacity:1;visibility:visible;}
+  body.theme-broadcast #broadcastFX{inset:0!important;}
   /* V26: hide any scorecard/table underneath a ball-event transition. */
   body.fx-active #scorecard{visibility:hidden !important;}
 
@@ -613,14 +614,14 @@
   body.theme-broadcast #broadcastFX .fx-title{
     position:relative;display:flex;align-items:center;justify-content:center;
     width:100%;height:100%;padding:0;margin:0;
-    font-family:Arial Black,Impact,sans-serif;font-size:clamp(210px,43vw,620px);
+    font-family:Arial Black,Impact,sans-serif;font-size:clamp(260px,60vw,1000px);
     font-weight:1000;font-style:normal;line-height:.82;letter-spacing:-.075em;
     color:#ff2929;-webkit-text-stroke:3px #ffe1d0;
     background:linear-gradient(155deg,#fff8e8 0%,#ffb0a0 8%,#ff2727 22%,#a90012 48%,#ff4a31 65%,#68000b 82%,#ffb69b 100%);
     -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
     filter:drop-shadow(0 7px 0 #4d0008) drop-shadow(0 17px 0 #210006) drop-shadow(0 0 26px rgba(255,25,35,.8));
     transform-origin:center center;
-    animation:fxT20Impact 4.2s cubic-bezier(.18,.78,.18,1) both;
+    animation:fxT20Impact 5.8s cubic-bezier(.18,.78,.18,1) both;
     will-change:transform,opacity;
   }
   body.theme-broadcast #broadcastFX .fx-title:before{content:none;}
@@ -631,11 +632,11 @@
     text-shadow:none;
   }
   @keyframes fxT20Impact{
-    0%{opacity:0;transform:perspective(900px) rotateX(68deg) rotateY(-34deg) rotateZ(-24deg) scale(.16);}
-    18%{opacity:1;transform:perspective(900px) rotateX(18deg) rotateY(12deg) rotateZ(7deg) scale(1.08);}
-    31%{opacity:1;transform:perspective(900px) rotateX(0) rotateY(0) rotateZ(0) scale(1);}
-    69%{opacity:1;transform:perspective(900px) rotateX(0) rotateY(0) rotateZ(0) scale(1);}
-    100%{opacity:0;transform:perspective(900px) rotateX(-8deg) rotateY(5deg) rotateZ(8deg) scale(6.8);}
+    0%{opacity:0;transform:perspective(1200px) rotateX(72deg) rotateY(-42deg) rotateZ(-32deg) scale(.08);}
+    24%{opacity:1;transform:perspective(1200px) rotateX(24deg) rotateY(16deg) rotateZ(10deg) scale(1.12);}
+    38%{opacity:1;transform:perspective(1200px) rotateX(0) rotateY(0) rotateZ(0) scale(1);}
+    66%{opacity:1;transform:perspective(1200px) rotateX(0) rotateY(0) rotateZ(0) scale(1);}
+    100%{opacity:0;transform:perspective(1200px) rotateX(-5deg) rotateY(4deg) rotateZ(5deg) scale(14);}
   }
   #broadcastFX .fx-panel{
     width:min(82vw,1000px); box-sizing:border-box; padding:28px 42px;
@@ -4576,7 +4577,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
   function fxBall(kind){
     var n=kind==="four"?"4":kind==="six"?"6":"W";
     if(theme==="broadcast"){
-      fxShow(kind,'<div class="fx-title" aria-hidden="true">'+n+'</div>',4200);
+      fxShow(kind,'<div class="fx-title" aria-hidden="true">'+n+'</div>',5800);
       return;
     }
     var word=kind==="four"?"FOUR":kind==="six"?"SIX":"WICKET";
