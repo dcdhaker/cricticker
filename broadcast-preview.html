@@ -3624,9 +3624,8 @@
     position:static!important;top:auto!important;transform:none!important;
     margin:0!important;align-self:center!important;line-height:1.08!important;
   }
-  /* Broadcast tables keep their own card artwork; never show the innings-break
-     stadium wallpaper across the full screen behind any table. */
-  body.theme-broadcast #scorecard{
+  /* Broadcast: keep the full-screen stadium backdrop only during innings break. */
+  body.theme-broadcast:not(.innings-break) #scorecard{
     background-image:none!important;
     background-color:rgba(3,9,18,.72)!important;
     background-attachment:scroll!important;
