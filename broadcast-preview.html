@@ -3817,6 +3817,31 @@
     background-image:linear-gradient(180deg,rgba(2,7,18,.42),rgba(2,7,18,.76)),url("https://commons.wikimedia.org/wiki/Special:FilePath/Rajiv_Gandhi_International_Cricket_Stadium.jpg?width=1920")!important;
     background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important;background-attachment:fixed!important;background-color:#050b15!important;
   }
+
+  /* Final Broadcast chase-rate fit: reserve intrinsic width for both complete labels;
+     timeline yields space instead of squeezing or clipping the words. */
+  body.theme-broadcast #bar>.csub{
+    display:flex!important;flex-direction:row!important;align-items:center!important;
+    gap:6px!important;overflow:hidden!important;
+  }
+  body.theme-broadcast #bar>.csub .broadcast-stats{
+    display:inline-flex!important;flex:0 0 max-content!important;
+    width:max-content!important;max-width:none!important;min-width:max-content!important;
+    gap:7px!important;overflow:visible!important;transform:translateX(-4px)!important;
+  }
+  body.theme-broadcast #bar>.csub .broadcast-stats .broadcast-metric.chase-rate{
+    display:inline-flex!important;flex:0 0 auto!important;width:max-content!important;
+    max-width:none!important;min-width:max-content!important;
+    font-size:8px!important;letter-spacing:-.15px!important;gap:2px!important;
+    white-space:nowrap!important;overflow:visible!important;
+  }
+  body.theme-broadcast #bar>.csub .broadcast-stats .broadcast-metric.chase-rate b{
+    flex:0 0 auto!important;white-space:nowrap!important;
+  }
+  body.theme-broadcast #bar>.csub .broadcast-timeline{
+    flex:1 1 0!important;width:auto!important;min-width:0!important;
+    max-width:none!important;overflow:hidden!important;
+  }
 </style>
 </head>
 <body>
