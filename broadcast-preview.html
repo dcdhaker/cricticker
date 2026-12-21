@@ -3390,9 +3390,21 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       var info=[];
       var pairIndex=tickerRotationIndex%(p.cur>=2?2:3);
       if(p.cur>=2){
-        var firstInn=(p.bowT&&p.bowT.innings&&p.bowT.innings[0])||{};
+        // Find the actual first-innings total from the team batting first.
+        // Do not assume innings[0] is always the first innings in feed order.
+        var firstInn={};
+        if(p.bowT && Array.isArray(p.bowT.innings)){
+          firstInn=p.bowT.innings.filter(function(x){return Number(x.inning)===1;})[0]||p.bowT.innings[0]||{};
+        }
+        var firstInnScore=numVal(firstInn,['total_run','runs','score','total_runs']);
+        if(firstInnScore===null && p.bowT && Array.isArray(p.bowT.scorecard)){
+          var firstSc=p.bowT.scorecard.filter(function(x){return Number(x.inning)===1;})[0]||{};
+          firstInnScore=numVal(firstSc,['total_run','runs','score','total_runs']);
+          if(firstInnScore===null && firstSc.innings) firstInnScore=numVal(firstSc.innings,['total_run','runs','score','total_runs']);
+        }
         var chaseTarget=numVal(ms,['target','target_run','innings_target']);
-        if(chaseTarget===null) chaseTarget=(numVal(firstInn,['total_run','runs','score'])||0)+1;
+        if(chaseTarget===null && firstInnScore!==null) chaseTarget=firstInnScore+1;
+        if(chaseTarget===null) chaseTarget=0;
         var legalBalls=oversToBalls(ov), totalBalls=Math.round(maxOvers*6);
         var needRuns=numVal(ms,['required_run','runs_required']);
         if(needRuns===null) needRuns=Math.max(0,chaseTarget-currentRuns);
