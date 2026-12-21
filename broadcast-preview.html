@@ -609,27 +609,34 @@
   /* V26: hide any scorecard/table underneath a ball-event transition. */
   body.fx-active #scorecard{visibility:hidden !important;}
 
-  #broadcastFX .fx-title{
-    position:relative; display:flex; align-items:center; justify-content:center;
-    gap:clamp(12px,3vw,38px); padding:12px clamp(20px,5vw,70px);
-    font-weight:1000; font-style:italic; letter-spacing:-.04em;
-    font-size:clamp(82px,18vw,230px); line-height:1;
-    color:#fff; -webkit-text-stroke:2px rgba(255,255,255,.85);
-    text-shadow:0 5px 0 rgba(0,0,0,.5),0 0 18px currentColor,0 0 55px currentColor;
-    animation:fxIn .55s cubic-bezier(.16,.85,.25,1.15) both;
+  /* Broadcast-only T20 impact glyph: one character, red metallic 3D finish. */
+  body.theme-broadcast #broadcastFX .fx-title{
+    position:relative;display:flex;align-items:center;justify-content:center;
+    width:100%;height:100%;padding:0;margin:0;
+    font-family:Arial Black,Impact,sans-serif;font-size:clamp(210px,43vw,620px);
+    font-weight:1000;font-style:normal;line-height:.82;letter-spacing:-.075em;
+    color:#ff2929;-webkit-text-stroke:3px #ffe1d0;
+    background:linear-gradient(155deg,#fff8e8 0%,#ffb0a0 8%,#ff2727 22%,#a90012 48%,#ff4a31 65%,#68000b 82%,#ffb69b 100%);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 7px 0 #4d0008) drop-shadow(0 17px 0 #210006) drop-shadow(0 0 26px rgba(255,25,35,.8));
+    transform-origin:center center;
+    animation:fxT20Impact 4.2s cubic-bezier(.18,.78,.18,1) both;
+    will-change:transform,opacity;
   }
-  #broadcastFX .fx-title:before{
-    content:""; position:absolute; z-index:-1; inset:13% -8%;
-    transform:skewX(-13deg);
-    background:linear-gradient(90deg,transparent,rgba(3,12,27,.76),rgba(3,12,27,.76),transparent);
-    border-top:3px solid currentColor;border-bottom:3px solid currentColor;
-    box-shadow:0 0 30px currentColor;
+  body.theme-broadcast #broadcastFX .fx-title:before{content:none;}
+  body.theme-broadcast #broadcastFX.four .fx-title,
+  body.theme-broadcast #broadcastFX.six .fx-title,
+  body.theme-broadcast #broadcastFX.wicket .fx-title{
+    color:#ff2929;-webkit-text-stroke-color:#ffe1d0;
+    text-shadow:none;
   }
-  #broadcastFX .fx-num{font-size:1.35em;}
-  #broadcastFX .fx-word{font-size:.55em;letter-spacing:.015em;}
-  #broadcastFX.four .fx-title{color:#ffd45b;-webkit-text-stroke-color:#fff;text-shadow:0 5px #81510b,0 0 24px #f4bd31,0 0 65px #fff0a6;}
-  #broadcastFX.six .fx-title{color:#c9a2ff;-webkit-text-stroke-color:#fff;text-shadow:0 5px #402080,0 0 24px #8b54ff,0 0 65px #d6b7ff;}
-  #broadcastFX.wicket .fx-title{color:#ff5362;-webkit-text-stroke-color:#fff;text-shadow:0 5px #740b1b,0 0 24px #ff203e,0 0 65px #ff8993;}
+  @keyframes fxT20Impact{
+    0%{opacity:0;transform:perspective(900px) rotateX(68deg) rotateY(-34deg) rotateZ(-24deg) scale(.16);}
+    18%{opacity:1;transform:perspective(900px) rotateX(18deg) rotateY(12deg) rotateZ(7deg) scale(1.08);}
+    31%{opacity:1;transform:perspective(900px) rotateX(0) rotateY(0) rotateZ(0) scale(1);}
+    69%{opacity:1;transform:perspective(900px) rotateX(0) rotateY(0) rotateZ(0) scale(1);}
+    100%{opacity:0;transform:perspective(900px) rotateX(-8deg) rotateY(5deg) rotateZ(8deg) scale(6.8);}
+  }
   #broadcastFX .fx-panel{
     width:min(82vw,1000px); box-sizing:border-box; padding:28px 42px;
     color:#fff; text-align:center; border-top:3px solid #f1c447;border-bottom:3px solid #f1c447;
@@ -4568,6 +4575,10 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
   }
   function fxBall(kind){
     var n=kind==="four"?"4":kind==="six"?"6":"W";
+    if(theme==="broadcast"){
+      fxShow(kind,'<div class="fx-title" aria-hidden="true">'+n+'</div>',4200);
+      return;
+    }
     var word=kind==="four"?"FOUR":kind==="six"?"SIX":"WICKET";
     fxShow(kind,'<div class="fx-title"><span class="fx-num">'+n+'</span><span class="fx-word">'+word+'</span></div>',4200);
   }
