@@ -3216,7 +3216,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     var figs = (b.wickets||0)+'-'+(b.runs||0);
     // Keep the bowler's complete name and put it on its own line above figures.
     return '<div class="prow bowler-stack"><span class="nm">'+esc(b.name)+'</span>'
-      + '<span class="rb">'+figs+'<small> • '+(b.overs!=null?b.overs:0)+' OV</small></span></div>';
+      + '<span class="rb">'+figs+'<small> • '+(b.overs!=null?b.overs:0)+' Over</small></span></div>';
   }
   // "Toss: Apex Blues opt to field" -> "Apex Blues won the toss and selected bowling"
   function tossLine(d){
