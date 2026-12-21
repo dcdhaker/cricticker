@@ -3574,6 +3574,31 @@
     animation-duration:.62s!important;
   }
 
+
+  /* Broadcast-only layout correction: reclaim timeline space and keep batter names fixed. */
+  body.theme-broadcast #bar>.csub .chase-requirements{
+    position:relative!important;left:-4px!important;
+  }
+  body.theme-broadcast #bar>#bat{gap:10px!important;}
+  body.theme-broadcast #bar>#bat .prow{
+    position:relative!important;transform:none!important;
+  }
+  body.theme-broadcast #bar>#bat .prow .strike-slot{
+    position:absolute!important;left:0!important;top:0!important;
+    display:block!important;width:18px!important;min-width:18px!important;height:1.2em!important;
+    margin:0!important;overflow:visible!important;
+  }
+  body.theme-broadcast #bar>#bat .prow .strike{
+    display:inline-block!important;position:absolute!important;left:0!important;top:0!important;
+    margin:0!important;line-height:1!important;
+    transition:transform .24s ease!important;
+  }
+  body.theme-broadcast #bar>#bat .prow .nm{
+    margin:0!important;padding-left:22px!important;box-sizing:border-box!important;
+    transform:none!important;
+  }
+  body.theme-broadcast #bar>#bat .prow .rb{margin-left:22px!important;}
+
 </style>
 </head>
 <body>
@@ -4860,7 +4885,3 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
 </body>
 </html>
 
-
-/* Broadcast-only fine alignment: lower score and bowler details by 2px. */
-body.theme-broadcast #bar .pill .broadcast-scoreline{top:2px!important;}
-body.theme-broadcast #bar>#bowl .prow{transform:translateY(4px)!important;}
