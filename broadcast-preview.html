@@ -4880,14 +4880,13 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     var cur=parseInt(d.current_inning||1,10)||1;
     var previousInn=latestInn;
     latestInn=cur;
-    if (cur<2){ openingPairShown=false; clearOpeningPairShown(); if(openingPairTimer){clearTimeout(openingPairTimer);openingPairTimer=null;} }
     if (cur>=2){
-      // Broadcast keeps its opening-pair graphic; every theme keeps the break
-      // sequence running until both opening batters are selected in the live feed.
+      // Finish the innings-break sequence once both openers are selected.
+      // The opening-pair graphic is only for the actual 1st-to-2nd innings
+      // transition; never replay it on page load, refresh, or stale feed data.
       if (openingBattersSelected(d)){
         stopInningsBreak();
-        // Show Broadcast's opening-pair graphic only after both names are present.
-        showOpeningPair(d);
+        if (previousInn===1) showOpeningPair(d);
         return;
       }
       if (breakMode) breakData=d;
