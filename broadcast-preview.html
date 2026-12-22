@@ -979,6 +979,21 @@
     .player-feature{padding:20px 14px}.profile-stats{gap:14px}}
 
 
+  /* Classic and Dark: keep the batting-team label beside the live score,
+     and reserve enough room for the complete word "Over". */
+  body.theme-classic #bar .classic-scoreline .teamtag,
+  body.theme-dark #bar .pill .sc .teamtag{
+    color:var(--sc-ov)!important;font-size:clamp(10px,.78vw,13px)!important;
+    font-weight:900!important;white-space:nowrap!important;flex:0 1 auto!important;
+    min-width:0!important;max-width:34%!important;overflow:hidden!important;
+    text-overflow:ellipsis!important;
+  }
+  body.theme-classic #bar .classic-scoreline .ov,
+  body.theme-dark #bar .pill .sc .ov{
+    white-space:nowrap!important;overflow:visible!important;flex:none!important;
+    font-size:clamp(10px,.78vw,13px)!important;
+  }
+
   /* Bowler block: full name on first line, figures/details beneath. */
   #bar #bowl .prow.bowler-stack{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:3px!important;white-space:normal!important;line-height:1.05!important;}
   #bar #bowl .prow.bowler-stack .nm{display:block!important;width:100%!important;max-width:100%!important;font-size:clamp(12px,1.05vw,17px)!important;line-height:1.05!important;white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;}
@@ -4100,11 +4115,12 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     var bi=p.batInn||{};
     var score=(bi.total_run!=null?bi.total_run:0)+'-'+(bi.total_wicket!=null?bi.total_wicket:0);
     var ov=bi.overs_played!=null?bi.overs_played:'0';
+    var scoreTeam=(p.batT&&(p.batT.short_name||p.batT.name||p.batT.team_name))||"BAT";
     if (theme==="classic") {
       var batLabel=(p.batT&&(p.batT.short_name||p.batT.name))||"BAT";
       var bowlLabel=(p.bowT&&(p.bowT.short_name||p.bowT.name))||"BOWL";
       $("pill").innerHTML =
-        '<div class="sc classic-scorebox"><div class="classic-teamline"><span class="classic-bat-team">'+esc(batLabel)+'</span><b>VS</b><span class="classic-bowl-team">'+esc(bowlLabel)+'</span></div><div class="classic-scoreline"><span class="score">'+score+'</span><span class="ov">'+ov+' Over</span></div></div>';
+        '<div class="sc classic-scorebox"><div class="classic-teamline"><span class="classic-bat-team">'+esc(batLabel)+'</span><b>VS</b><span class="classic-bowl-team">'+esc(bowlLabel)+'</span></div><div class="classic-scoreline"><span class="teamtag">'+esc(scoreTeam)+'</span><span class="score">'+score+'</span><span class="ov">'+esc(ov)+' Over</span></div></div>';
     } else if (theme==="broadcast") {
       var broadcastTeam=(p.batT&&(p.batT.name||p.batT.short_name||p.batT.team_name))||"";
       $("pill").innerHTML =
@@ -4112,7 +4128,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
         '<span class="broadcast-sep">•</span><span class="ov">'+esc(ov)+' Over</span></div></div>';
     } else {
       $("pill").innerHTML =
-        '<div class="sc"><span class="score">'+score+'</span><span class="ov">'+esc(ov)+' ov</span></div>';
+        '<div class="sc"><span class="teamtag">'+esc(scoreTeam)+'</span><span class="score">'+score+'</span><span class="ov">'+esc(ov)+' Over</span></div>';
     }
 
     // tournament + division ABOVE the pill (toss result instead, pre-scoring)
