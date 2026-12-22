@@ -631,14 +631,7 @@
     color:#ff2929;-webkit-text-stroke-color:#ffe1d0;
     text-shadow:none;
   }
-  @keyframes fxT20Impact{
-    0%{opacity:0;transform:perspective(1200px) rotateX(72deg) rotateY(-55deg) rotateZ(-110deg) scale(.04);}
-    16%{opacity:1;transform:perspective(1200px) rotateX(24deg) rotateY(18deg) rotateZ(35deg) scale(1.12);}
-    27%{opacity:1;transform:perspective(1200px) rotateX(0) rotateY(0) rotateZ(0) scale(1);}
-    43%{opacity:1;transform:perspective(1200px) rotateX(0) rotateY(0) rotateZ(0) scale(1);}
-    94%{opacity:1;transform:perspective(1500px) rotateX(0) rotateY(0) rotateZ(560deg) scale(7);}
-    100%{opacity:0;transform:perspective(1500px) rotateX(0) rotateY(0) rotateZ(720deg) scale(8);}
-  }
+  
   #broadcastFX .fx-panel{
     width:min(82vw,1000px); box-sizing:border-box; padding:28px 42px;
     color:#fff; text-align:center; border-top:3px solid #f1c447;border-bottom:3px solid #f1c447;
@@ -4402,7 +4395,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       .sort(function(a,b){return ((a.innings[0].inning)||9)-((b.innings[0].inning)||9);});
   }
   function matchEndInn(team){return (team.innings||[])[0]||{};}
-  function matchEndSc(team){return (team.scorecard||[])[0]||{};}
+  
   function matchEndPlayerOfMatch(full,d){
     var ms=(d&&d.match_summary)||{};
     var v=ms.player_of_the_match||ms.player_of_match||ms.man_of_the_match||ms.mom||full.player_of_the_match||full.man_of_the_match||"";
