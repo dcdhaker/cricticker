@@ -3922,7 +3922,7 @@
     left:0!important;right:0!important;bottom:0!important;height:106px!important;
     padding:0!important;margin:0!important;border-radius:0!important;
     overflow:hidden!important;display:grid!important;
-    grid-template-columns:112px 250px minmax(330px,1.35fr) 210px minmax(300px,1fr) 112px!important;
+    grid-template-columns:112px 260px minmax(400px,1.2fr) 260px minmax(400px,1.2fr) 112px!important;
     gap:0!important;align-items:stretch!important;
     background:linear-gradient(90deg,#e90055 0%,#c90049 24%,#05060a 49%,#05060a 54%,#0754d8 78%,#0641b4 100%)!important;
     border-top:3px solid #ff2b76!important;border-bottom:3px solid #ff2b76!important;
@@ -3934,7 +3934,7 @@
   body.theme-pro #logoL{grid-column:1;grid-row:1;width:auto!important;background:linear-gradient(90deg,#f00058,#9d003c)!important;border-right:2px solid rgba(255,255,255,.45)}
   body.theme-pro #pill{grid-column:2;grid-row:1;align-self:stretch;display:flex;align-items:center;justify-content:center;min-width:0;padding:0 10px;background:linear-gradient(90deg,#c90049,#f00058)!important;border-right:2px solid rgba(255,255,255,.4)}
   body.theme-pro #bat{grid-column:3;grid-row:1;min-width:0;padding:0 18px!important;gap:5px!important;justify-content:center!important;background:linear-gradient(90deg,#d90050,#ed0055)!important}
-  body.theme-pro #ctop{grid-column:4;grid-row:1;align-self:stretch;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;padding:0 12px!important;min-width:0;background:#05060a!important;color:#fff!important;border-left:2px solid rgba(255,255,255,.5);border-right:2px solid rgba(255,255,255,.5);font-size:14px!important;font-weight:900!important;letter-spacing:1px!important;text-transform:uppercase!important}
+  body.theme-pro #ctop{grid-column:4;grid-row:1;align-self:stretch;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;padding:8px 18px!important;min-width:0;max-width:none!important;white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.25!important;background:#05060a!important;color:#fff!important;border-left:2px solid rgba(255,255,255,.5);border-right:2px solid rgba(255,255,255,.5);font-size:clamp(13px,.82vw,16px)!important;font-weight:900!important;letter-spacing:.6px!important;text-transform:uppercase!important}
   body.theme-pro #csub{display:none!important}
   body.theme-pro #bowl{grid-column:5;grid-row:1;min-width:0;padding:0 18px!important;gap:5px!important;justify-content:center!important;align-items:flex-start!important;text-align:left!important;background:linear-gradient(90deg,#0754d8,#0641b4)!important}
   body.theme-pro #logoR{grid-column:6;grid-row:1;width:auto!important;background:linear-gradient(90deg,#0641b4,#04358f)!important;border-left:2px solid rgba(255,255,255,.45)}
@@ -4236,9 +4236,12 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     var div = divisionOf(d, p.batT, p.bowT);
     var toss = notStarted ? tossLine(d) : "";
     if (theme==="pro"){
-      var proToss=String(d.toss_details||"").replace(/^toss:\\s*/i,"").trim();
-      var proTossMatch=proToss.match(/^(.*?)\\s+opt(?:ed)?\\s+to\\s+(?:field|bowl|bat)/i);
-      $("ctop").innerHTML=esc(proTossMatch ? "TOSS "+proTossMatch[1] : (proToss ? "TOSS "+proToss : "TOSS"));
+      // Show the toss only before live scoring begins. During play, use
+      // tournament/division information instead of leaving a stale toss label.
+      var proInfo = notStarted
+        ? (toss ? "TOSS • "+toss : "TOSS")
+        : (d.tournament_name||"") + (div!=null ? " • DIVISION "+div : "");
+      $("ctop").textContent = proInfo || "LIVE MATCH";
     } else {
       $("ctop").innerHTML = toss ? esc(toss)
         : esc(d.tournament_name||"") + (div!=null ? ' &nbsp;•&nbsp; Division '+div : '');
