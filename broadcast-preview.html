@@ -5214,7 +5214,10 @@ body.theme-broadcast #bar>#logoL,
 body.theme-broadcast #bar>#logoR{
   flex:0 0 7%!important;width:7%!important;max-width:7%!important;
 }
-body.theme-broadcast #bar>#bat,
+body.theme-broadcast #bar>#bat{
+  flex:0 0 calc(17% + 6px)!important;width:calc(17% + 6px)!important;max-width:calc(17% + 6px)!important;
+  min-width:0!important;
+}
 body.theme-broadcast #bar>#bowl{
   flex:0 0 17%!important;width:17%!important;max-width:17%!important;
   min-width:0!important;
@@ -5234,7 +5237,7 @@ body.theme-broadcast #bar>.center .pill{
 /* Broadcast score area: horizontal team-name tab at left, centered score above compact stats/timeline. */
 body.theme-broadcast #bar>.center{
   display:grid!important;
-  grid-template-columns:minmax(150px,40%) minmax(0,1fr)!important;
+  grid-template-columns:minmax(140px,calc(40% - 10px)) minmax(0,1fr)!important;
   grid-template-rows:minmax(0,68px) minmax(0,26px)!important;
   align-items:stretch!important;
   justify-items:stretch!important;
