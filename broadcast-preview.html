@@ -4746,12 +4746,15 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
   }
   function inningsFinished(d){
     var p=pick(d), bi=p.batInn||{}, ms=d.match_summary||{};
-    var max=Math.floor(getMaxOvers(d));
-    if (!isFinite(max)||max<1) max=20;
-    var ov=parseFloat(bi.overs_played||0)||0;
+    var max=getMaxOvers(d);
+    if (!isFinite(max)||max<=0) max=20;
+    var maxBalls=Math.round(max*6);
+    var balls=oversToBalls(bi.overs_played);
     var wk=parseInt(bi.total_wicket||0,10)||0;
     var event=String(d.match_event_type||"")+" "+String(ms.ticker_summary||ms.summary||"");
-    return p.cur===1 && (ov>=max || wk>=10 || /innings break|first innings complete|innings completed/i.test(event));
+    // Classic and Dark: trigger at the scheduled/revised innings ball limit,
+    // even when the feed does not send an explicit innings-break event.
+    return p.cur===1 && ((balls!==null && balls>=maxBalls) || wk>=10 || /innings break|first innings complete|innings completed/i.test(event));
   }
   function breakTeamCard(full, d){
     var p=pick(d), bt=battingTeamOf(full, 1);
