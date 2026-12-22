@@ -4120,7 +4120,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       var batLabel=(p.batT&&(p.batT.short_name||p.batT.name))||"BAT";
       var bowlLabel=(p.bowT&&(p.bowT.short_name||p.bowT.name))||"BOWL";
       $("pill").innerHTML =
-        '<div class="sc classic-scorebox"><div class="classic-teamline"><span class="classic-bat-team">'+esc(batLabel)+'</span><b>VS</b><span class="classic-bowl-team">'+esc(bowlLabel)+'</span></div><div class="classic-scoreline"><div class="score-main"><span class="score">'+score+'</span><span class="ov">'+esc(ov)+' Over</span></div><span class="teamtag">'+esc(scoreTeam)+'</span></div></div>';
+        '<div class="sc classic-scorebox"><div class="classic-scoreline"><div class="score-main"><span class="score">'+score+'</span><span class="ov">'+esc(ov)+' Over</span></div><span class="teamtag">'+esc(scoreTeam)+'</span></div></div>';
     } else if (theme==="broadcast") {
       var broadcastTeam=(p.batT&&(p.batT.name||p.batT.short_name||p.batT.team_name))||"";
       $("pill").innerHTML =
@@ -5319,8 +5319,8 @@ body.theme-broadcast #bar>.center>.csub{
   overflow:hidden!important;
 }
 
-  /* Classic + Dark score tab: score and Over stay on one line;
-     batting team sits directly underneath, all inside the same tab. */
+  /* Classic + Dark score tab: larger score slightly raised, Over stays beside it,
+     and the batting team name appears only once underneath. */
   body.theme-classic #bar .classic-scoreline,
   body.theme-dark #bar .pill .sc{
     display:flex!important;flex-direction:column!important;align-items:center!important;
@@ -5331,11 +5331,11 @@ body.theme-broadcast #bar>.center>.csub{
   body.theme-dark #bar .pill .sc .score-main{
     display:flex!important;flex-direction:row!important;align-items:baseline!important;
     justify-content:center!important;gap:8px!important;white-space:nowrap!important;
-    line-height:1!important;
+    line-height:1!important;transform:translateY(-3px)!important;
   }
   body.theme-classic #bar .classic-scoreline .score,
   body.theme-dark #bar .pill .sc .score{
-    font-size:clamp(27px,2.15vw,36px)!important;font-weight:1000!important;
+    font-size:clamp(30px,2.45vw,40px)!important;font-weight:1000!important;
     line-height:1!important;
   }
   body.theme-classic #bar .classic-scoreline .ov,
@@ -5349,13 +5349,13 @@ body.theme-broadcast #bar>.center>.csub{
     min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;
     white-space:nowrap!important;text-align:center!important;
     font-size:clamp(11px,.9vw,14px)!important;font-weight:950!important;
-    line-height:1.15!important;margin-top:3px!important;
+    line-height:1.15!important;margin-top:1px!important;
   }
   @media(max-width:700px){
     body.theme-classic #bar .classic-scoreline .score-main,
-    body.theme-dark #bar .pill .sc .score-main{gap:5px!important;}
+    body.theme-dark #bar .pill .sc .score-main{gap:5px!important;transform:translateY(-2px)!important;}
     body.theme-classic #bar .classic-scoreline .score,
-    body.theme-dark #bar .pill .sc .score{font-size:clamp(23px,5.3vw,29px)!important;}
+    body.theme-dark #bar .pill .sc .score{font-size:clamp(25px,5.8vw,32px)!important;}
     body.theme-classic #bar .classic-scoreline .ov,
     body.theme-dark #bar .pill .sc .ov{font-size:clamp(9px,2.5vw,12px)!important;}
     body.theme-classic #bar .classic-scoreline .teamtag,
