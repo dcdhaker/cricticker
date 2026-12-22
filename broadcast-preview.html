@@ -3908,105 +3908,6 @@
   }
 
 
-  /* ================= PRO THEME — 1920x1080 OBS / browser =================
-     Independent theme layer. Classic, Dark and Broadcast rules remain intact. */
-  body.theme-pro{
-    --barH:106px;--name:#fff;--sub:#d9e5f5;--strike:#ffe600;
-    --sc-bg:#080a10;--sc-text:#fff;--sc-ov:#fff;
-    --pill-a:#ed0055;--pill-b:#0755d9;--logo-bd:#ffe600;
-    --bar-bg:transparent;--bar-shadow:none;
-    background:transparent!important;
-    color:#fff!important;
-  }
-  body.theme-pro #bar{
-    left:0!important;right:0!important;bottom:0!important;height:106px!important;
-    padding:0!important;margin:0!important;border-radius:0!important;
-    overflow:hidden!important;display:grid!important;
-    grid-template-columns:112px 260px minmax(400px,1.2fr) 260px minmax(400px,1.2fr) 112px!important;
-    gap:0!important;align-items:stretch!important;
-    background:linear-gradient(90deg,#e90055 0%,#c90049 24%,#05060a 49%,#05060a 54%,#0754d8 78%,#0641b4 100%)!important;
-    border-top:3px solid #ff2b76!important;border-bottom:3px solid #ff2b76!important;
-    box-shadow:0 -5px 20px rgba(0,0,0,.6),0 0 12px rgba(255,0,90,.7)!important;
-    transform:translateY(160%);transition:transform .45s ease;
-  }
-  body.theme-pro #bar.show{transform:translateY(0)!important}
-  body.theme-pro #bar>.center{display:contents!important}
-  body.theme-pro #logoL{grid-column:1;grid-row:1;width:auto!important;background:linear-gradient(90deg,#f00058,#9d003c)!important;border-right:2px solid rgba(255,255,255,.45)}
-  body.theme-pro #pill{grid-column:2;grid-row:1;align-self:stretch;display:flex;align-items:center;justify-content:center;min-width:0;padding:0 10px;background:linear-gradient(90deg,#c90049,#f00058)!important;border-right:2px solid rgba(255,255,255,.4)}
-  body.theme-pro #bat{grid-column:3;grid-row:1;min-width:0;padding:0 18px!important;gap:5px!important;justify-content:center!important;background:linear-gradient(90deg,#d90050,#ed0055)!important}
-  body.theme-pro #ctop{grid-column:4;grid-row:1;align-self:stretch;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;padding:8px 18px!important;min-width:0;max-width:none!important;white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.25!important;background:#05060a!important;color:#fff!important;border-left:2px solid rgba(255,255,255,.5);border-right:2px solid rgba(255,255,255,.5);font-size:clamp(13px,.82vw,16px)!important;font-weight:900!important;letter-spacing:.6px!important;text-transform:uppercase!important}
-  body.theme-pro #csub{display:none!important}
-  body.theme-pro #bowl{grid-column:5;grid-row:1;min-width:0;padding:0 18px!important;gap:5px!important;justify-content:center!important;align-items:flex-start!important;text-align:left!important;background:linear-gradient(90deg,#0754d8,#0641b4)!important}
-  body.theme-pro #logoR{grid-column:6;grid-row:1;width:auto!important;background:linear-gradient(90deg,#0641b4,#04358f)!important;border-left:2px solid rgba(255,255,255,.45)}
-  body.theme-pro .logo img,body.theme-pro .logo .ini{width:74px!important;height:74px!important;border-radius:50%!important;border:2px solid #ffe600!important;background:#101a35!important;object-fit:contain!important}
-  body.theme-pro .prow{gap:8px!important;max-width:100%!important;line-height:1.05!important}
-  body.theme-pro .prow .nm{font-size:clamp(16px,1.15vw,22px)!important;color:#fff!important;font-weight:900!important}
-  body.theme-pro .prow .rb{font-size:clamp(17px,1.25vw,24px)!important;color:#fff!important;font-weight:1000!important}
-  body.theme-pro .prow .rb small{font-size:13px!important;color:#fff!important}
-  body.theme-pro .prow .strike{color:#ffe600!important}
-  body.theme-pro #bowl .prow.bowler-stack{align-items:flex-start!important;gap:4px!important}
-  body.theme-pro #bowl .prow.bowler-stack .nm{font-size:clamp(16px,1.15vw,22px)!important}
-  body.theme-pro #bowl .prow.bowler-stack .rb{font-size:clamp(16px,1.1vw,21px)!important}
-  body.theme-pro #pill .sc{width:100%!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
-  body.theme-pro #pill .score-main{display:flex!important;align-items:baseline!important;justify-content:center!important;gap:9px!important;white-space:nowrap!important}
-  body.theme-pro #pill .score{font-size:clamp(30px,2.2vw,43px)!important;line-height:1!important;font-weight:1000!important;color:#fff!important;letter-spacing:-1px!important}
-  body.theme-pro #pill .ov{font-size:clamp(13px,.9vw,17px)!important;color:#fff!important;font-weight:900!important;white-space:nowrap!important}
-  body.theme-pro #pill .teamtag{display:block!important;max-width:100%!important;font-size:clamp(12px,.85vw,16px)!important;color:#fff!important;font-weight:1000!important;letter-spacing:.6px!important;text-align:center!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
-  body.theme-pro #scorecard{inset:0!important;padding:4vh 3vw 125px!important;align-items:center!important;justify-content:center!important;background:transparent!important}
-  body.theme-pro #scorecard.splash{padding-bottom:125px!important}
-  body.theme-pro #scorecard .sc-card{
-    width:min(660px,48vw)!important;max-width:660px!important;max-height:78vh!important;overflow:hidden!important;
-    border:2px solid #e89a36!important;border-radius:0!important;
-    background:#050609!important;color:#fff!important;
-    box-shadow:0 0 0 1px rgba(255,255,255,.18),0 12px 35px rgba(0,0,0,.65)!important;
-    -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
-    font-family:Arial,Helvetica,sans-serif!important
-  }
-  body.theme-pro #scorecard .sc-head{
-    min-height:56px!important;padding:8px 22px!important;justify-content:center!important;position:relative!important;
-    background:#030407!important;color:#fff!important;border-bottom:3px solid #e90055!important;text-align:center!important
-  }
-  body.theme-pro #scorecard .sc-head .t{font-size:22px!important;font-weight:1000!important;letter-spacing:1px!important;text-transform:uppercase!important;text-align:center!important}
-  body.theme-pro #scorecard .sc-head .r{position:absolute!important;right:12px!important;font-size:10px!important;color:#ffe600!important}
-  body.theme-pro #scorecard .sc-note{padding:8px 12px!important;background:linear-gradient(90deg,#061b4c,#123b75,#061b4c)!important;color:#eaf4ff!important;font-size:13px!important;font-weight:900!important;letter-spacing:.6px!important}
-  body.theme-pro #scorecard .sc-result{padding:8px!important;background:linear-gradient(90deg,#ed0055,#9e003d)!important;color:#fff!important;font-size:17px!important}
-  body.theme-pro #scorecard .sc-inn{padding:7px 12px!important;background:#050609!important;border-bottom:2px solid #e89a36!important}
-  body.theme-pro #scorecard .sc-tm{gap:9px!important;margin:0 0 6px!important;padding:6px 8px!important;background:linear-gradient(90deg,#ed0055,#9f003d)!important}
-  body.theme-pro #scorecard .sc-inn:nth-of-type(even) .sc-tm{background:linear-gradient(90deg,#0754d8,#04358f)!important}
-  body.theme-pro #scorecard .sc-tm img,body.theme-pro #scorecard .sc-tm .ini{width:32px!important;height:32px!important;border-radius:50%!important;border:1px solid #ffe600!important}
-  body.theme-pro #scorecard .sc-tm .nm{color:#fff!important;font-size:16px!important;font-weight:1000!important}
-  body.theme-pro #scorecard .sc-tm .tot{color:#fff!important;font-size:19px!important}
-  body.theme-pro #scorecard .sc-cols{gap:12px!important}
-  body.theme-pro #scorecard .sc-h{color:#ffe600!important;font-size:10px!important;letter-spacing:1px!important}
-  body.theme-pro #scorecard .sc-line{padding:3px 5px!important;border-bottom:1px solid rgba(255,255,255,.16)!important;color:#fff!important;font-size:12px!important;background:#080a10!important}
-  body.theme-pro #scorecard .sc-line:nth-child(even){background:linear-gradient(90deg,rgba(230,0,80,.65),rgba(5,6,10,.96))!important}
-  body.theme-pro #scorecard .sc-line .v{color:#fff!important}
-  body.theme-pro #scorecard .sc-line .v small{color:#dce6f5!important}
-  body.theme-pro #scorecard .sc-th{padding:5px 6px!important;background:linear-gradient(90deg,#ed0055,#9f003d)!important;color:#fff!important;border:0!important;font-size:10px!important}
-  body.theme-pro #scorecard .sc-tr{padding:4px 6px!important;background:#050609!important;color:#fff!important;border-bottom:1px solid rgba(255,255,255,.17)!important;font-size:12px!important}
-  body.theme-pro #scorecard .sc-tr:nth-child(even){background:linear-gradient(90deg,rgba(235,0,82,.68),#08090d 75%)!important}
-  body.theme-pro #scorecard .sc-tr .pn small{color:#d8e4f4!important}
-  body.theme-pro #scorecard .sc-tr .pn small.no{color:#ffe600!important}
-  body.theme-pro #scorecard .sc-xtr{padding:6px 8px!important;color:#fff!important;border-top:1px solid #e89a36!important}
-  body.theme-pro #scorecard .sc-xtr .lbl{color:#ffe600!important}
-  body.theme-pro #scorecard .sc-ytb{color:#e8edf7!important}
-  body.theme-pro #scorecard .break-footer{background:linear-gradient(90deg,#ed0055,#050609 50%,#0754d8)!important;color:#fff!important;border-top:2px solid #e89a36!important;font-size:12px!important;font-weight:1000!important;letter-spacing:1px!important;text-align:center!important;padding:8px!important}
-  body.theme-pro #scorecard .me-card{width:min(660px,48vw)!important;max-width:660px!important}
-  body.theme-pro #scorecard .me-score-table{background:#050609!important;color:#fff!important}
-  body.theme-pro #scorecard .me-score-head{background:linear-gradient(90deg,#ed0055,#0754d8)!important;color:#fff!important}
-  body.theme-pro #scorecard .me-score-row,body.theme-pro #scorecard .me-score-row:nth-child(odd){background:#080a10!important;color:#fff!important;border-bottom:1px solid rgba(255,255,255,.18)!important}
-  body.theme-pro #scorecard .me-score-row strong{color:#ffe600!important}
-  body.theme-pro #scorecard .me-result{background:linear-gradient(90deg,#ed0055,#050609 50%,#0754d8)!important;color:#fff!important}
-  body.theme-pro #scorecard .me-mom{background:#071b42!important;color:#fff!important}
-  body.theme-pro #scorecard .me-performers>div,body.theme-pro #scorecard .me-stat-grid>div{background:#080a10!important;color:#fff!important;border:1px solid #e89a36!important}
-  body.theme-pro #scorecard .me-performers b,body.theme-pro #scorecard .me-stat-grid b{color:#ffe600!important}
-  body.theme-pro #scorecard .sc-worm{background:#050609!important;color:#fff!important}
-  body.theme-pro #broadcastFX{inset:0 0 108px 0!important}
-  body.theme-pro #broadcastFX .fx-title{font-family:Arial Black,Impact,sans-serif!important;font-size:clamp(140px,23vw,430px)!important;font-weight:1000!important;letter-spacing:2px!important;color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 5px 0 #b00040,0 0 22px #ff0060,0 0 55px #ff0060!important}
-  @media(max-width:1200px){
-    body.theme-pro #bar{grid-template-columns:90px 190px minmax(250px,1.2fr) 160px minmax(220px,1fr) 90px!important}
-    body.theme-pro .prow .nm{font-size:16px!important}body.theme-pro .prow .rb{font-size:17px!important}
-  }
 
 </style>
 </head>
@@ -4033,7 +3934,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
   var q       = new URLSearchParams(location.search);
   var matchId = q.get("id") || "25801383";
   var requestedTheme = (q.get("theme") || "classic").toLowerCase().replace(/[^a-z]/g,"");
-  var theme = /^(classic|dark|broadcast|pro)$/.test(requestedTheme) ? requestedTheme : "classic";
+  var theme = /^(classic|dark|broadcast)$/.test(requestedTheme) ? requestedTheme : "classic";
   var refresh = Math.max(5, parseInt(q.get("refresh"),10)||8)*1000;   // bad/empty ?refresh= falls back to 8s
   // Auto scorecard on wicket / end-of-over (?autocard=0 turns it off).
   var autoCard = q.get("autocard") !== "0";
@@ -4235,17 +4136,8 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     // tournament + division ABOVE the pill (toss result instead, pre-scoring)
     var div = divisionOf(d, p.batT, p.bowT);
     var toss = notStarted ? tossLine(d) : "";
-    if (theme==="pro"){
-      // Show the toss only before live scoring begins. During play, use
-      // tournament/division information instead of leaving a stale toss label.
-      var proInfo = notStarted
-        ? (toss ? "TOSS • "+toss : "TOSS")
-        : (d.tournament_name||"") + (div!=null ? " • DIVISION "+div : "");
-      $("ctop").textContent = proInfo || "LIVE MATCH";
-    } else {
-      $("ctop").innerHTML = toss ? esc(toss)
-        : esc(d.tournament_name||"") + (div!=null ? ' &nbsp;•&nbsp; Division '+div : '');
-    }
+    $("ctop").innerHTML = toss ? esc(toss)
+      : esc(d.tournament_name||"") + (div!=null ? ' &nbsp;•&nbsp; Division '+div : '');
 
     // sub-strip BELOW: pre-scoring > special event > 2nd-innings chase > label
     var ms=d.match_summary||{};
