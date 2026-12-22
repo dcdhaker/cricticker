@@ -4235,8 +4235,14 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     // tournament + division ABOVE the pill (toss result instead, pre-scoring)
     var div = divisionOf(d, p.batT, p.bowT);
     var toss = notStarted ? tossLine(d) : "";
-    $("ctop").innerHTML = toss ? esc(toss)
-      : esc(d.tournament_name||"") + (div!=null ? ' &nbsp;•&nbsp; Division '+div : '');
+    if (theme==="pro"){
+      var proToss=String(d.toss_details||"").replace(/^toss:\\s*/i,"").trim();
+      var proTossMatch=proToss.match(/^(.*?)\\s+opt(?:ed)?\\s+to\\s+(?:field|bowl|bat)/i);
+      $("ctop").innerHTML=esc(proTossMatch ? "TOSS "+proTossMatch[1] : (proToss ? "TOSS "+proToss : "TOSS"));
+    } else {
+      $("ctop").innerHTML = toss ? esc(toss)
+        : esc(d.tournament_name||"") + (div!=null ? ' &nbsp;•&nbsp; Division '+div : '');
+    }
 
     // sub-strip BELOW: pre-scoring > special event > 2nd-innings chase > label
     var ms=d.match_summary||{};
