@@ -5231,11 +5231,11 @@ body.theme-broadcast #bar>.center .pill{
 </style>
 
 <style id="broadcast-score-three-partitions-20261222">
-/* Broadcast score area: full-height team tab at left, centered score above stats/timeline. */
+/* Broadcast score area: horizontal team-name tab at left, centered score above compact stats/timeline. */
 body.theme-broadcast #bar>.center{
   display:grid!important;
   grid-template-columns:minmax(68px,18%) minmax(0,1fr)!important;
-  grid-template-rows:minmax(0,60px) minmax(0,34px)!important;
+  grid-template-rows:minmax(0,68px) minmax(0,26px)!important;
   align-items:stretch!important;
   justify-items:stretch!important;
   gap:0!important;
@@ -5245,21 +5245,24 @@ body.theme-broadcast #bar>.center{
 body.theme-broadcast #bar>.center>#pill{display:contents!important;}
 body.theme-broadcast #bar>.center .broadcast-teamtab{
   grid-column:1!important;grid-row:1/3!important;
-  display:flex!important;align-items:center!important;justify-content:center!important;
+  display:flex!important;flex-direction:row!important;
+  align-items:center!important;justify-content:center!important;
   box-sizing:border-box!important;width:100%!important;height:94px!important;
   min-height:94px!important;max-height:94px!important;
-  margin:0!important;padding:6px 4px!important;
-  writing-mode:vertical-rl!important;text-orientation:mixed!important;
-  transform:rotate(180deg)!important;
-  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+  margin:0!important;padding:6px 5px!important;
+  writing-mode:horizontal-tb!important;text-orientation:mixed!important;
+  transform:none!important;
+  white-space:normal!important;overflow:hidden!important;
+  overflow-wrap:anywhere!important;word-break:normal!important;
+  text-align:center!important;line-height:1.12!important;
   border-right:1px solid rgba(53,211,255,.55)!important;
   border-left:0!important;
 }
 body.theme-broadcast #bar>.center .broadcast-scorebox{
   grid-column:2!important;grid-row:1!important;
   display:flex!important;align-items:center!important;justify-content:center!important;
-  box-sizing:border-box!important;width:100%!important;height:60px!important;
-  min-height:60px!important;max-height:60px!important;
+  box-sizing:border-box!important;width:100%!important;height:68px!important;
+  min-height:68px!important;max-height:68px!important;
   margin:0!important;padding:0 8px!important;text-align:center!important;
 }
 body.theme-broadcast #bar>.center .broadcast-scoreline{
@@ -5269,8 +5272,9 @@ body.theme-broadcast #bar>.center .broadcast-scoreline{
 body.theme-broadcast #bar>.center>.csub{
   grid-column:2!important;grid-row:2!important;
   position:relative!important;inset:auto!important;
-  width:100%!important;height:34px!important;min-height:34px!important;max-height:34px!important;
+  width:100%!important;height:26px!important;min-height:26px!important;max-height:26px!important;
   box-sizing:border-box!important;margin:0!important;
+  padding:0 6px!important;
   display:flex!important;align-items:center!important;justify-content:flex-start!important;
   overflow:hidden!important;
 }
