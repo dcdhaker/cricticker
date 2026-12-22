@@ -5207,6 +5207,28 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     .then(function(){ tick(); setInterval(tick, refresh); });
 })();
 </script>
+
+<style id="broadcast-width-balance-20261222">
+/* Broadcast only: 17% batter/bowler panels; expanded, centered score panel. */
+body.theme-broadcast #bar>#logoL,
+body.theme-broadcast #bar>#logoR{
+  flex:0 0 7%!important;width:7%!important;max-width:7%!important;
+}
+body.theme-broadcast #bar>#bat,
+body.theme-broadcast #bar>#bowl{
+  flex:0 0 17%!important;width:17%!important;max-width:17%!important;
+  min-width:0!important;
+}
+body.theme-broadcast #bar>.center{
+  flex:0 0 52%!important;width:52%!important;max-width:52%!important;
+  min-width:0!important;
+  align-items:center!important;justify-content:center!important;text-align:center!important;
+}
+body.theme-broadcast #bar>.center .pill{
+  width:100%!important;max-width:100%!important;
+  justify-content:center!important;text-align:center!important;
+}
+</style>
 </body>
 </html>
 
