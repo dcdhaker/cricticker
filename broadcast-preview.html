@@ -5234,7 +5234,7 @@ body.theme-broadcast #bar>.center .pill{
 /* Broadcast score area: horizontal team-name tab at left, centered score above compact stats/timeline. */
 body.theme-broadcast #bar>.center{
   display:grid!important;
-  grid-template-columns:minmax(132px,36%) minmax(0,1fr)!important;
+  grid-template-columns:minmax(150px,40%) minmax(0,1fr)!important;
   grid-template-rows:minmax(0,68px) minmax(0,26px)!important;
   align-items:stretch!important;
   justify-items:stretch!important;
@@ -5249,12 +5249,12 @@ body.theme-broadcast #bar>.center .broadcast-teamtab{
   align-items:center!important;justify-content:center!important;
   box-sizing:border-box!important;width:100%!important;height:94px!important;
   min-height:94px!important;max-height:94px!important;
-  margin:0!important;padding:6px 5px!important;
+  min-width:0!important;margin:0!important;padding:6px 8px!important;
   writing-mode:horizontal-tb!important;text-orientation:mixed!important;
   transform:none!important;
-  white-space:normal!important;overflow:hidden!important;
-  overflow-wrap:anywhere!important;word-break:normal!important;
-  text-align:center!important;line-height:1.12!important;justify-content:center!important;align-items:center!important;
+  white-space:nowrap!important;overflow:hidden!important;
+  text-overflow:ellipsis!important;overflow-wrap:normal!important;word-break:keep-all!important;
+  text-align:center!important;line-height:1!important;font-size:clamp(10px,.9vw,15px)!important;
   border-right:2px solid rgba(53,211,255,.75)!important;
   border-left:0!important;
   align-self:stretch!important;
