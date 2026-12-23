@@ -6271,3 +6271,30 @@ body.theme-broadcast #scorecard.hide .sc-card{
   body.theme-broadcast #scorecard.hide .sc-card{animation:none!important;}
 }
 </style>
+
+
+<style id="broadcast-player-name-true-center-20261223">
+/* Correct older -5px/-14px offsets: center batter rows and bowler content in the 83px player tabs. */
+body.theme-broadcast #bar>#bat,
+body.theme-broadcast #bar>#bowl{
+  height:83px!important;min-height:83px!important;max-height:83px!important;
+  display:flex!important;flex-direction:column!important;
+  justify-content:center!important;align-items:stretch!important;
+  padding-top:0!important;padding-bottom:0!important;
+  transform:none!important;
+}
+body.theme-broadcast #bar>#bat .prow{
+  flex:1 1 0!important;min-height:0!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  margin:0!important;transform:none!important;
+}
+body.theme-broadcast #bar>#bat .prow .nm,
+body.theme-broadcast #bar>#bowl .prow .nm{
+  align-self:center!important;transform:none!important;
+}
+body.theme-broadcast #bar>#bowl .prow.bowler-stack{
+  flex:0 0 auto!important;align-self:stretch!important;
+  margin:0!important;transform:none!important;
+  justify-content:center!important;align-items:center!important;
+}
+</style>
