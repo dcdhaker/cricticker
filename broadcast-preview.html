@@ -5380,6 +5380,34 @@ body.theme-broadcast #bar>.center>.csub{
     body.theme-classic #bar .classic-scoreline .teamtag,
     body.theme-dark #bar .pill .sc .teamtag{font-size:clamp(10px,2.8vw,13px)!important;}
   }
+
+/* Broadcast-only refinements: widen score panel by 7px per side,
+   center the score content precisely, and fit the team tab to strip height. */
+body.theme-broadcast #bar>.center{
+  grid-template-columns:minmax(126px,calc(40% - 24px)) minmax(0,1fr)!important;
+  grid-template-rows:minmax(0,66px) minmax(0,26px)!important;
+}
+body.theme-broadcast #bar>.center .broadcast-scorebox{
+  width:100%!important;height:66px!important;min-height:66px!important;max-height:66px!important;
+  padding:0 0!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  text-align:center!important;box-sizing:border-box!important;
+}
+body.theme-broadcast #bar>.center .broadcast-scoreline{
+  width:100%!important;height:100%!important;margin:0!important;padding:0!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  text-align:center!important;gap:18px!important;transform:none!important;
+}
+body.theme-broadcast #bar>.center .broadcast-scoreline .score,
+body.theme-broadcast #bar>.center .broadcast-scoreline .ov{
+  line-height:1!important;display:inline-flex!important;align-items:center!important;
+}
+body.theme-broadcast #bar>.center .broadcast-teamtab{
+  width:100%!important;height:92px!important;min-height:92px!important;max-height:92px!important;
+  align-self:stretch!important;box-sizing:border-box!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  padding:0 8px!important;font-size:clamp(13px,1vw,17px)!important;
+  line-height:1.1!important;text-align:center!important;font-weight:950!important;
+}
 </style>
 </body>
 </html>
