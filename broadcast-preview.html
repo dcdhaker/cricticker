@@ -4201,9 +4201,10 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
         '<div class="sc classic-scorebox"><div class="classic-scoreline"><div class="score-main"><span class="score">'+score+'</span><span class="ov">'+esc(ov)+' Over</span></div><span class="teamtag">'+esc(scoreTeam)+'</span></div></div>';
     } else if (theme==="broadcast") {
       var broadcastTeam=(p.batT&&(p.batT.full_name||p.batT.team_name||p.batT.display_name||p.batT.long_name||p.batT.name||p.batT.short_name))||"";
+      var broadcastOppTeam=(p.bowT&&(p.bowT.full_name||p.bowT.team_name||p.bowT.display_name||p.bowT.long_name||p.bowT.name||p.bowT.short_name))||"";
       $("pill").innerHTML =
-        '<div class="broadcast-teamtab">'+esc(broadcastTeam)+'</div><div class="sc broadcast-scorebox"><div class="broadcast-scoreline"><span class="score">'+(bi.total_run!=null?bi.total_run:0)+'/'+(bi.total_wicket!=null?bi.total_wicket:0)+'</span>' +
-        '<span class="broadcast-sep">•</span><span class="ov">'+esc(ov)+' Over</span></div></div>';
+        '<div class="sc broadcast-scorebox"><span class="broadcast-side-team broadcast-side-team-left">'+esc(broadcastTeam)+'</span><div class="broadcast-scoreline"><span class="score">'+(bi.total_run!=null?bi.total_run:0)+'/'+(bi.total_wicket!=null?bi.total_wicket:0)+'</span>' +
+        '<span class="broadcast-sep">•</span><span class="ov">'+esc(ov)+' Over</span></div><span class="broadcast-side-team broadcast-side-team-right">'+esc(broadcastOppTeam)+'</span></div>';
     } else {
       // Dark theme: show only the batting team's name below the score.
       // Never render a Team A vs Team B heading in the live score panel.
@@ -5976,4 +5977,66 @@ body.theme-broadcast #bar>.center .broadcast-scoreline{
   white-space:nowrap!important;
   transform:none!important;
 }
+</style>
+
+
+<style id="broadcast-team-names-inside-score-frame-20261223">
+/* Broadcast only: remove the separate team tab; place both team names at the inner edges of the centered score frame. */
+body.theme-broadcast #bar>.center .broadcast-teamtab{display:none!important;}
+body.theme-broadcast #bar>.center .broadcast-scorebox{
+  grid-column:1 / -1!important;
+  grid-row:1!important;
+  justify-self:stretch!important;
+  align-self:center!important;
+  position:relative!important;
+  left:auto!important;
+  transform:none!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  height:46px!important;
+  min-height:46px!important;
+  max-height:46px!important;
+  margin:0!important;
+  padding:0 15px!important;
+  box-sizing:border-box!important;
+  border:3px solid #e8bd43!important;
+  border-radius:8px!important;
+}
+body.theme-broadcast #bar>.center .broadcast-scoreline{
+  position:absolute!important;
+  left:50%!important;
+  top:50%!important;
+  transform:translate(-50%,-50%)!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:max-content!important;
+  max-width:48%!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  white-space:nowrap!important;
+}
+body.theme-broadcast #bar>.center .broadcast-side-team{
+  position:absolute!important;
+  top:50%!important;
+  transform:translateY(-50%)!important;
+  display:block!important;
+  max-width:27%!important;
+  min-width:0!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+  color:#fff!important;
+  font-size:clamp(11px,.95vw,17px)!important;
+  line-height:1!important;
+  font-weight:900!important;
+  letter-spacing:.25px!important;
+}
+body.theme-broadcast #bar>.center .broadcast-side-team-left{left:15px!important;text-align:left!important;}
+body.theme-broadcast #bar>.center .broadcast-side-team-right{right:15px!important;text-align:right!important;}
 </style>
