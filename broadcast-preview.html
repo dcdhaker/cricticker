@@ -6174,3 +6174,25 @@ body.theme-broadcast #scorecard .sc-worm svg line{stroke:rgba(185,220,240,.22)!i
 /* Extend the Broadcast strip downward by 3px while retaining its top edge. */
 body.theme-broadcast #bar{bottom:2px!important;}
 </style>
+
+
+<style id="broadcast-timeline-round-size-and-strip-drop-20261223">
+/* Broadcast only: compact timeline circles; shrink long labels, never enlarge the circles. */
+body.theme-broadcast #bar .broadcast-timeline .ticker-balls{
+  height:100%!important;min-height:0!important;align-items:center!important;
+}
+body.theme-broadcast #bar .broadcast-timeline .ball,
+body.theme-broadcast #bar .broadcast-timeline .ball.ball-long{
+  flex:0 0 30px!important;width:30px!important;min-width:30px!important;max-width:30px!important;
+  height:30px!important;min-height:30px!important;max-height:30px!important;
+  padding:0!important;box-sizing:border-box!important;border-radius:50%!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  text-align:center!important;line-height:1!important;white-space:nowrap!important;
+  font-size:12px!important;
+}
+body.theme-broadcast #bar .broadcast-timeline .ball.ball-long{
+  font-size:clamp(6px,.42vw,9px)!important;letter-spacing:-.45px!important;
+}
+/* Move the complete Broadcast strip and all its tabs 2px downward together. */
+body.theme-broadcast #bar{bottom:0!important;}
+</style>
