@@ -5737,5 +5737,22 @@ body.theme-broadcast #bar>.center .broadcast-scorebox{
   position:relative!important;left:-15px!important;
 }
 </style>
+
+<style id="broadcast-score-team-width-final-20261223">
+/* Broadcast: expand score 15px to the left while keeping its right edge fixed. */
+body.theme-broadcast #bar>.center{
+  grid-template-columns:minmax(0,calc(32% - 15px)) minmax(0,calc(68% + 15px))!important;
+}
+body.theme-broadcast #bar>.center .broadcast-scorebox{
+  position:relative!important;left:0!important;
+}
+/* Keep every lower stats/timeline tab at its previous position and width. */
+body.theme-broadcast #bar>.center>.csub{
+  margin-left:15px!important;
+  width:calc(100% - 15px)!important;
+  max-width:calc(100% - 15px)!important;
+}
+</style>
+
 </body>
 </html>
