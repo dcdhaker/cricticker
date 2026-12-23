@@ -4427,8 +4427,8 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
         var chasePairs=[
           ['<span class="broadcast-metric chase-primary target">TARGET <b>'+chaseTarget+' RUNS</b></span>',
            '<span class="broadcast-metric chase-primary need">NEED <b>'+needRuns+' RUNS IN '+ballsLeft+' BALLS</b></span>'],
-          ['<span class="broadcast-metric chase-rate">REQUIRED RUN RATE <b>'+rrr.toFixed(2)+'</b></span>',
-           '<span class="broadcast-metric chase-rate">CURRENT RUN RATE <b>'+rr+'</b></span>']
+          ['<span class="broadcast-metric chase-rate rrr">REQUIRED RUN RATE <b>'+rrr.toFixed(2)+'</b></span>',
+           '<span class="broadcast-metric chase-rate crr">CURRENT RUN RATE <b>'+rr+'</b></span>']
         ];
         info=chasePairs[pairIndex];
         sub.classList.add('chase');
@@ -4452,7 +4452,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
         var totalFours=inningsFours;
         var totalSixes=inningsSixes;
         var firstPairs=[
-          ['<span class="broadcast-metric">CURRENT RUN RATE <b>'+rr+'</b></span>',
+          ['<span class="broadcast-metric crr">CURRENT RUN RATE <b>'+rr+'</b></span>',
            '<span class="broadcast-metric">PROJECTED SCORE <b>'+projected+'</b></span>'],
           ['<span class="broadcast-metric">LAST OVER <b>'+(completedOverTokens.length?lastOverRuns:'—')+'</b></span>',
            '<span class="broadcast-metric">PARTNERSHIP <b>'+partnership+' - '+balls+'</b></span>'],
@@ -6039,4 +6039,21 @@ body.theme-broadcast #bar>.center .broadcast-side-team{
 }
 body.theme-broadcast #bar>.center .broadcast-side-team-left{left:15px!important;text-align:left!important;}
 body.theme-broadcast #bar>.center .broadcast-side-team-right{right:15px!important;text-align:right!important;}
+</style>
+
+
+<style id="broadcast-crr-rrr-width-position-refine-20261223">
+/* Broadcast only: shift CRR 15px left and widen the CRR/RRR metric tabs by 5px each. */
+body.theme-broadcast #bar>.center>.csub .broadcast-metric.crr{
+  position:relative!important;
+  left:-15px!important;
+  flex:0 0 calc(50% + 5px)!important;
+  width:calc(50% + 5px)!important;
+  max-width:calc(50% + 5px)!important;
+}
+body.theme-broadcast #bar>.center>.csub .broadcast-metric.rrr{
+  flex:0 0 calc(50% + 5px)!important;
+  width:calc(50% + 5px)!important;
+  max-width:calc(50% + 5px)!important;
+}
 </style>
