@@ -6196,3 +6196,78 @@ body.theme-broadcast #bar .broadcast-timeline .ball.ball-long{
 /* Move the complete Broadcast strip and all its tabs 2px downward together. */
 body.theme-broadcast #bar{bottom:0!important;}
 </style>
+
+<style id="broadcast-player-tabs-center-and-table-effects-20261223">
+/* Broadcast only: both player panels share the full 83px strip height and centered text. */
+body.theme-broadcast #bar>#bat,
+body.theme-broadcast #bar>#bowl{
+  height:83px!important;min-height:83px!important;max-height:83px!important;
+  align-self:stretch!important;box-sizing:border-box!important;
+  display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;
+  text-align:center!important;overflow:hidden!important;
+  padding:0 6px!important;
+}
+body.theme-broadcast #bar>#bat .prow,
+body.theme-broadcast #bar>#bowl .prow{
+  width:100%!important;min-width:0!important;max-width:100%!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  text-align:center!important;gap:4px!important;margin:0!important;
+}
+body.theme-broadcast #bar>#bat .prow .nm,
+body.theme-broadcast #bar>#bowl .prow .nm{
+  display:block!important;flex:0 1 auto!important;min-width:0!important;max-width:100%!important;
+  font-size:clamp(14px,1.18vw,19px)!important;
+  font-weight:850!important;line-height:1.08!important;
+  text-align:center!important;white-space:nowrap!important;
+  overflow:hidden!important;text-overflow:ellipsis!important;
+  margin:0!important;padding:0!important;transform:none!important;
+}
+body.theme-broadcast #bar>#bat .prow .rb,
+body.theme-broadcast #bar>#bowl .prow .rb{
+  display:inline-flex!important;flex:0 0 auto!important;
+  align-items:center!important;justify-content:center!important;
+  font-size:clamp(12px,.95vw,15px)!important;
+  line-height:1.08!important;text-align:center!important;
+  white-space:nowrap!important;margin:0!important;transform:none!important;
+}
+body.theme-broadcast #bar>#bat .prow .rb small,
+body.theme-broadcast #bar>#bowl .prow .rb small{
+  font-size:clamp(9px,.72vw,11px)!important;
+}
+/* Bowler stack: keep name on top and figures below, both centered like batter rows. */
+body.theme-broadcast #bar>#bowl .prow.bowler-stack{
+  flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  gap:3px!important;
+}
+body.theme-broadcast #bar>#bowl .prow.bowler-stack .nm,
+body.theme-broadcast #bar>#bowl .prow.bowler-stack .rb{
+  width:100%!important;text-align:center!important;justify-content:center!important;
+}
+/* Apply the same entrance/exit motion to every Broadcast scorecard table, not only selected card types. */
+body.theme-broadcast #scorecard.show{
+  animation:tvCardIn 1.9s cubic-bezier(.18,.78,.22,1) both!important;
+  will-change:opacity,transform,filter!important;
+}
+body.theme-broadcast #scorecard.hide{
+  animation:tvCardOut 1.44s cubic-bezier(.4,0,.8,.2) both!important;
+  pointer-events:none!important;
+  will-change:opacity,transform,filter!important;
+}
+body.theme-broadcast #scorecard.show .sc-card{
+  animation:broadcastDetailsIn 1.64s cubic-bezier(.2,.75,.25,1) .18s both!important;
+}
+body.theme-broadcast #scorecard.show .sc-card > *:not(.sc-head){
+  animation:broadcastDetailsIn 1.64s cubic-bezier(.2,.75,.25,1) .30s both!important;
+}
+body.theme-broadcast #scorecard.hide .sc-card{
+  animation:tvCardOut 1.44s cubic-bezier(.4,0,.8,.2) both!important;
+}
+@media(prefers-reduced-motion:reduce){
+  body.theme-broadcast #scorecard.show,
+  body.theme-broadcast #scorecard.hide,
+  body.theme-broadcast #scorecard.show .sc-card,
+  body.theme-broadcast #scorecard.show .sc-card > *:not(.sc-head),
+  body.theme-broadcast #scorecard.hide .sc-card{animation:none!important;}
+}
+</style>
