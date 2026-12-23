@@ -4131,7 +4131,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
   function batRow(p, striker){
     if (!p || !p.name) return "";
     return '<div class="prow'+(striker?'':' dim')+'">'
-      + '<span class="strike-slot">'+(striker?'<span class="strike">▶</span>':'')+'</span>'
+      + '<span class="strike-slot">'+(striker?'<span class="strike">➤</span>':'')+'</span>'
       + '<span class="nm">'+fitName(p.name)+'</span>'
       + '<span class="rb">'+(p.runs||0)+'<small>('+(p.balls||0)+')</small></span></div>';
   }
@@ -6310,5 +6310,39 @@ body.theme-broadcast #bar>.players#bat .prow:nth-child(2) .nm{
 }
 body.theme-broadcast #bar>.players#bat .prow{
   transform:none!important;
+}
+</style>
+
+
+<style id="broadcast-striker-row-stable-and-arrow-20261223">
+/* Both batter rows occupy equal halves; the striker marker never changes row geometry. */
+body.theme-broadcast #bar>#bat{
+  display:flex!important;flex-direction:column!important;
+  justify-content:stretch!important;align-items:stretch!important;
+}
+body.theme-broadcast #bar>#bat .prow,
+body.theme-broadcast #bar>#bat .prow:nth-child(1),
+body.theme-broadcast #bar>#bat .prow:nth-child(2){
+  position:static!important;top:auto!important;left:auto!important;
+  flex:1 1 50%!important;height:50%!important;min-height:0!important;
+  margin:0!important;padding:0!important;
+  transform:none!important;translate:none!important;
+  display:flex!important;align-items:center!important;
+}
+body.theme-broadcast #bar>#bat .prow .strike-slot{
+  position:static!important;flex:0 0 22px!important;width:22px!important;
+  height:100%!important;display:flex!important;align-items:center!important;
+  justify-content:center!important;transform:none!important;
+}
+body.theme-broadcast #bar>#bat .prow .strike{
+  position:static!important;display:inline-flex!important;
+  align-items:center!important;justify-content:center!important;
+  width:16px!important;height:16px!important;font-size:14px!important;
+  line-height:1!important;color:#ffd45a!important;
+  transform:none!important;transition:none!important;
+}
+body.theme-broadcast #bar>#bat .prow .nm{
+  position:static!important;top:auto!important;transform:none!important;
+  align-self:center!important;margin:0!important;padding:0!important;
 }
 </style>
