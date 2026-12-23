@@ -1055,6 +1055,21 @@
   }
   body.theme-dark #bar .pill{transform:skewX(5deg);}
   body.theme-dark #bar .pill .sc{background:transparent!important;}
+  body.theme-dark #bar .pill .sc.dark-scorebox{
+    display:flex!important;flex-direction:column!important;align-items:center!important;
+    justify-content:center!important;gap:2px!important;white-space:nowrap!important;
+    min-width:0!important;padding:0!important;
+  }
+  body.theme-dark #bar .pill .sc.dark-scorebox .score-main{
+    display:flex!important;flex-direction:row!important;align-items:baseline!important;
+    justify-content:center!important;gap:8px!important;line-height:1!important;
+  }
+  body.theme-dark #bar .pill .sc.dark-scorebox .teamtag{
+    display:block!important;width:auto!important;max-width:95%!important;
+    overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;
+    text-align:center!important;font-size:clamp(11px,.9vw,14px)!important;
+    font-weight:950!important;line-height:1.15!important;margin-top:2px!important;
+  }
   body.theme-dark #bar .pill .sc .score{
     color:#fff!important;text-shadow:0 2px 8px #30000c;
     font-size:clamp(22px,1.7vw,30px)!important;
@@ -4129,8 +4144,10 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
         '<div class="broadcast-teamtab">'+esc(broadcastTeam)+'</div><div class="sc broadcast-scorebox"><div class="broadcast-scoreline"><span class="score">'+(bi.total_run!=null?bi.total_run:0)+'/'+(bi.total_wicket!=null?bi.total_wicket:0)+'</span>' +
         '<span class="broadcast-sep">•</span><span class="ov">'+esc(ov)+' Over</span></div></div>';
     } else {
+      // Dark theme: show only the batting team's name below the score.
+      // Never render a Team A vs Team B heading in the live score panel.
       $("pill").innerHTML =
-        '<div class="sc"><div class="score-main"><span class="score">'+score+'</span><span class="ov">'+esc(ov)+' Over</span></div><span class="teamtag">'+esc(scoreTeam)+'</span></div>';
+        '<div class="sc dark-scorebox"><div class="score-main"><span class="score">'+score+'</span><span class="ov">'+esc(ov)+' Over</span></div><span class="teamtag">'+esc(scoreTeam)+'</span></div>';
     }
 
     // tournament + division ABOVE the pill (toss result instead, pre-scoring)
