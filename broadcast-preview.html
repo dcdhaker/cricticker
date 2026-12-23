@@ -6298,3 +6298,17 @@ body.theme-broadcast #bar>#bowl .prow.bowler-stack{
   justify-content:center!important;align-items:center!important;
 }
 </style>
+
+
+<style id="broadcast-batter-strike-rotation-alignment-fix-20261223">
+/* Keep batter name position identical when the striker arrow switches rows. */
+body.theme-broadcast #bar>.players#bat .prow:nth-child(1) .nm,
+body.theme-broadcast #bar>.players#bat .prow:nth-child(2) .nm{
+  transform:none!important;
+  top:auto!important;position:static!important;
+  padding-top:0!important;
+}
+body.theme-broadcast #bar>.players#bat .prow{
+  transform:none!important;
+}
+</style>
