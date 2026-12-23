@@ -4244,8 +4244,14 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       var recentText=String(d.recent_over||"").split("|").pop().trim();
       recentTokens=recentText.split(/\s+/).filter(Boolean);
     }
+    function timelineBallClass(token){
+      var u=String(token).trim().toUpperCase();
+      var cls=/^W(?:KT|ICKET)?$/.test(u)?"wkt":(/^4(?:LB|B)?$/.test(u)?"four":(/^6(?:LB|B)?$/.test(u)?"six":(/^0$|^·$/.test(u)?"dot":"")));
+      if(u.length>2) cls+=(cls?" ":"")+"ball-long";
+      return cls;
+    }
     var timeline = recentTokens.map(function(t){
-      var u=String(t).toUpperCase(), cls=u.indexOf("W")>=0&&u.indexOf("WD")<0?"wkt":(u==="4"?"four":(u==="6"?"six":(u==="0"?"dot":"")));
+      var cls=timelineBallClass(t);
       return '<span class="ball '+cls+'">'+esc(t)+'</span>';
     }).join("");
     if (!timeline && Array.isArray(d.commentary)) {
@@ -4259,7 +4265,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
         var runs = (parseInt(b.run||0,10)||0) + (parseInt(b.extra_run||0,10)||0);
         if (/wicket|out/i.test(String(b.commentary||"")) || b.wicket) txt = "W";
         else if (!txt) txt = (runs===0 ? "·" : String(runs));
-        var cls = txt==="W" ? "wkt" : (txt==="4"?"four":(txt==="6"?"six":(txt==="0"||txt==="·"?"dot":"")));
+        var cls = timelineBallClass(txt);
         return '<span class="ball '+cls+'">'+esc(txt)+'</span>';
       }).join('');
     }
@@ -6055,5 +6061,48 @@ body.theme-broadcast #bar>.center>.csub .broadcast-metric.rrr{
   flex:0 0 calc(50% + 5px)!important;
   width:calc(50% + 5px)!important;
   max-width:calc(50% + 5px)!important;
+}
+</style>
+
+<style id="broadcast-timeline-round-balls-20261223">
+/* Broadcast timeline: six-ball rhythm, full-size non-shrinking round markers. */
+body.theme-broadcast #bar .broadcast-timeline .ticker-balls{
+  display:flex!important;flex:0 0 auto!important;flex-wrap:nowrap!important;
+  align-items:center!important;justify-content:flex-end!important;
+  gap:5px!important;width:max-content!important;min-width:max-content!important;
+  max-width:none!important;overflow:visible!important;
+}
+body.theme-broadcast #bar .broadcast-timeline .ball{
+  display:inline-flex!important;flex:0 0 30px!important;
+  width:30px!important;min-width:30px!important;max-width:30px!important;
+  height:30px!important;min-height:30px!important;max-height:30px!important;
+  padding:0!important;box-sizing:border-box!important;border-radius:50%!important;
+  align-items:center!important;justify-content:center!important;
+  text-align:center!important;line-height:1!important;white-space:nowrap!important;
+  font-size:12px!important;font-weight:950!important;
+}
+body.theme-broadcast #bar .broadcast-timeline .ball.ball-long{
+  flex-basis:42px!important;width:42px!important;min-width:42px!important;
+  max-width:42px!important;height:42px!important;min-height:42px!important;
+  max-height:42px!important;font-size:11px!important;letter-spacing:-.25px!important;
+}
+body.theme-broadcast #bar .broadcast-timeline .ball.four{
+  background:linear-gradient(145deg,#2389e6,#12549a)!important;
+  color:#fff!important;border:1px solid #8bcaff!important;
+  box-shadow:0 0 7px #2389e688,inset 0 0 0 1px #ffffff30!important;
+}
+body.theme-broadcast #bar .broadcast-timeline .ball.six{
+  background:linear-gradient(145deg,#ffc94d,#a96508)!important;
+  color:#171006!important;border:1px solid #ffe49a!important;
+  box-shadow:0 0 9px #ffbd3d99,inset 0 0 0 1px #ffffff45!important;
+}
+body.theme-broadcast #bar .broadcast-timeline .ball.wkt{
+  background:linear-gradient(145deg,#ff5267,#971126)!important;
+  color:#fff!important;border:1px solid #ffb0b9!important;
+  box-shadow:0 0 9px #ff334f99,inset 0 0 0 1px #ffffff40!important;
+}
+body.theme-broadcast #bar .broadcast-timeline .ball.dot{
+  background:linear-gradient(145deg,#42566e,#1c2b40)!important;
+  color:#e4edf8!important;border:1px solid #71869f!important;
 }
 </style>
