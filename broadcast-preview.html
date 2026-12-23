@@ -4958,7 +4958,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     cardUntil=Date.now()+5000;
     openingPairTimer=setTimeout(function(){openingPairTimer=null;hideScorecardAnimated();},5000);
   }
-  var breakLoading=false, breakStartTimer=null, latestInn=null;
+  var breakLoading=false, breakStartTimer=null, latestInn=null, breakStartedAt=0;
   function openingBattersSelected(d){
     var pair=d&&d.batsmen||{};
     return !!(pair.sb&&String(pair.sb.name||"").trim()&&pair.nsb&&String(pair.nsb.name||"").trim());
@@ -4977,10 +4977,24 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     var previousInn=latestInn;
     latestInn=cur;
     if (cur>=2){
-      // Finish the innings-break sequence once both openers are selected.
-      // The opening-pair graphic is only for the actual 1st-to-2nd innings
-      // transition; never replay it on page load, refresh, or stale feed data.
+      // The feed can jump directly from innings one to innings two between polls.
+      // Preserve a visible break on that transition instead of returning early.
+      if (previousInn===1 && !breakMode && !breakLoading){
+        breakLoading=true;
+        getJson("sc/"+encodeURIComponent(matchId)).then(function(full){
+          breakLoading=false;
+          if (!full || breakMode) return;
+          breakMode=true; breakStartedAt=Date.now(); document.body.classList.add("innings-break");
+          breakPhase=0; breakData=d; breakFull=full;
+          $("broadcastFX").classList.remove("show");
+          document.body.classList.remove("fx-active");
+          showBreakPhase(d);
+        }).catch(function(){breakLoading=false;});
+      }
+      // Keep the break sequence visible briefly even if the second-innings
+      // openers arrive in the same feed response as current_inning=2.
       if (openingBattersSelected(d)){
+        if (breakMode && Date.now()-breakStartedAt<30000){ breakData=d; return; }
         stopInningsBreak();
         if (previousInn===1) showOpeningPair(d);
         return;
