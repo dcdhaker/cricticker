@@ -5846,5 +5846,34 @@ body.theme-broadcast #bar>#logoR{
 }
 </style>
 
+
+
+<style id="broadcast-bowler-background-bleed-fix-20261223">
+/* Broadcast only: paint the entire bowler grid cell, including any inner height gap. */
+body.theme-broadcast #bar{
+  background-color:#102744!important;
+  background-image:linear-gradient(180deg,#112b4c 0%,#10223d 100%)!important;
+}
+body.theme-broadcast #bar>#bowl{
+  position:relative!important;
+  height:100%!important;min-height:0!important;max-height:none!important;
+  align-self:stretch!important;
+  background:transparent!important;
+  overflow:hidden!important;
+  isolation:isolate!important;
+}
+body.theme-broadcast #bar>#bowl::before{
+  content:""!important;
+  position:absolute!important;inset:0!important;
+  display:block!important;
+  background:linear-gradient(180deg,#112b4c 0%,#10223d 100%)!important;
+  z-index:-1!important;
+  pointer-events:none!important;
+}
+body.theme-broadcast #bar>#bowl .prow{
+  position:relative!important;z-index:1!important;
+}
+</style>
+
 </body>
 </html>
