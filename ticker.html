@@ -965,6 +965,22 @@
   }
   body.theme-dark #bar .pill{transform:skewX(5deg);}
   body.theme-dark #bar .pill .sc{background:transparent!important;}
+  /* Dark score panel: large score on top, only the batting team's name below. */
+  body.theme-dark #bar .pill .sc.dark-scorebox{
+    display:flex!important;flex-direction:column!important;align-items:center!important;
+    justify-content:center!important;gap:2px!important;white-space:nowrap!important;
+    min-width:0!important;padding:0!important;
+  }
+  body.theme-dark #bar .pill .sc.dark-scorebox .score-main{
+    display:flex!important;flex-direction:row!important;align-items:baseline!important;
+    justify-content:center!important;gap:8px!important;line-height:1!important;
+  }
+  body.theme-dark #bar .pill .sc.dark-scorebox .teamtag{
+    display:block!important;max-width:95%!important;overflow:hidden!important;
+    text-overflow:ellipsis!important;white-space:nowrap!important;text-align:center!important;
+    color:#f3b9c1!important;font-size:clamp(11px,.9vw,14px)!important;
+    font-weight:950!important;line-height:1.15!important;margin-top:1px!important;
+  }
   body.theme-dark #bar .pill .sc .score{
     color:#fff!important;text-shadow:0 2px 8px #30000c;
     font-size:clamp(22px,1.7vw,30px)!important;
@@ -2563,8 +2579,9 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       $("pill").innerHTML =
         '<div class="sc classic-scorebox"><div class="classic-teamline"><span class="classic-bat-team">'+esc(batLabel)+'</span><b>VS</b><span class="classic-bowl-team">'+esc(bowlLabel)+'</span></div><div class="classic-scoreline"><span class="score">'+score+'</span><span class="ov">'+ov+' OV</span></div></div>';
     } else {
+      var darkTeam=(p.batT&&(p.batT.short_name||p.batT.name||p.batT.team_name))||"BAT";
       $("pill").innerHTML =
-        '<div class="sc"><span class="score">'+score+'</span><span class="ov">'+ov+' ov</span></div>';
+        '<div class="sc dark-scorebox"><div class="score-main"><span class="score">'+score+'</span><span class="ov">'+ov+' ov</span></div><span class="teamtag">'+esc(darkTeam)+'</span></div>';
     }
 
     // tournament + division ABOVE the pill (toss result instead, pre-scoring)
