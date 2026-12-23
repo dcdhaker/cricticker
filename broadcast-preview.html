@@ -5069,10 +5069,9 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     if (u==="4") return "four";
     return null;
   }
-  // Fires FOUR / SIX / WICKET only for the delivery that really was one.
-  // Old logic looked at the run jump between polls, so 2+2 showed "FOUR".
-  // Now the newest delivery(ies) must be a 4/6 AND the score must have risen by
-  // at least that much (guards against a recent_over strip that lags the total).
+  // Fire FOUR / SIX only when the newly completed delivery itself is marked 4/6.
+  // Never infer a boundary from the score jump alone: two ordinary 2-run shots
+  // can add four runs, but must not trigger the FOUR animation.
   function detectBoundary(d){
     var p=pick(d), bi=p.batInn||{};
     var runs=parseInt(bi.total_run||0,10)||0;
@@ -5083,17 +5082,16 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     }
     var delta=runs-lastEventRuns, newBalls=balls-lastEventBalls, kind=null;
     if (wk>lastEventWickets) kind="wicket";
-    else if (delta>0){
+    else if (delta>0 && newBalls>0){
       var toks=ballTokens(d), rank={four:1,six:2};
       if (toks.length){
-        toks.slice(-Math.max(1,newBalls)).forEach(function(t){
+        toks.slice(-newBalls).forEach(function(t){
           var k=tokenKind(t);
           if ((k==="four"&&delta>=4)||(k==="six"&&delta>=6)){
             if (!kind || rank[k]>rank[kind]) kind=k;
           }
         });
-      } else if (delta>=6) kind="six";      // feed has no ball strip: old behaviour
-      else if (delta>=4) kind="four";
+      }
     }
     lastEventRuns=runs;lastEventWickets=wk;lastEventBalls=balls;
     if (kind && !breakMode) fxBall(kind);
