@@ -5937,25 +5937,43 @@ body.theme-broadcast #bar>.center .broadcast-scorebox{
 
 
 
-<style id="broadcast-score-border-text-spacing-20261223">
-/* Fit the gold frame to the score-through-Over text, with exactly 15px breathing room on both sides. */
+
+<style id="broadcast-score-centered-text-border-20261223">
+/* Center the complete score-and-over text group in the full Broadcast center strip; frame only that text with 15px side spacing. */
 body.theme-broadcast #bar>.center .broadcast-scorebox{
+  grid-column:1 / -1!important;
+  grid-row:1!important;
+  justify-self:center!important;
+  align-self:center!important;
   position:relative!important;
-  left:0!important;
+  left:auto!important;
   transform:none!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
   width:max-content!important;
   min-width:0!important;
-  max-width:none!important;
-  justify-self:center!important;
+  max-width:100%!important;
+  height:46px!important;
+  min-height:46px!important;
+  max-height:46px!important;
+  margin:0!important;
+  padding:0 15px!important;
   box-sizing:border-box!important;
-  padding-left:15px!important;
-  padding-right:15px!important;
+  border:3px solid #e8bd43!important;
+  border-radius:8px!important;
 }
 body.theme-broadcast #bar>.center .broadcast-scoreline{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
   width:max-content!important;
   min-width:0!important;
-  max-width:none!important;
+  max-width:100%!important;
+  height:auto!important;
   margin:0!important;
+  padding:0!important;
   white-space:nowrap!important;
+  transform:none!important;
 }
 </style>
