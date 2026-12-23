@@ -4958,7 +4958,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     cardUntil=Date.now()+5000;
     openingPairTimer=setTimeout(function(){openingPairTimer=null;hideScorecardAnimated();},5000);
   }
-  var breakLoading=false, breakStartTimer=null, latestInn=null, breakStartedAt=0;
+  var breakLoading=false, breakStartTimer=null, latestInn=null, breakStartedAt=0, breakTransitionPending=false;
   function openingBattersSelected(d){
     var pair=d&&d.batsmen||{};
     return !!(pair.sb&&String(pair.sb.name||"").trim()&&pair.nsb&&String(pair.nsb.name||"").trim());
@@ -4977,13 +4977,16 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     var previousInn=latestInn;
     latestInn=cur;
     if (cur>=2){
-      // The feed can jump directly from innings one to innings two between polls.
-      // Preserve a visible break on that transition instead of returning early.
-      if (previousInn===1 && !breakMode && !breakLoading){
+      // Latch the first-to-second innings transition so a failed scorecard
+      // request is retried on later polls instead of being lost forever.
+      if (previousInn===1) breakTransitionPending=true;
+      if (breakTransitionPending && !breakMode && !breakLoading){
         breakLoading=true;
         getJson("sc/"+encodeURIComponent(matchId)).then(function(full){
           breakLoading=false;
-          if (!full || breakMode) return;
+          if (!full || breakMode) return; // keep pending=true; next poll retries
+          breakTransitionPending=false;
+          if(breakStartTimer){clearTimeout(breakStartTimer);breakStartTimer=null;}
           breakMode=true; breakStartedAt=Date.now(); document.body.classList.add("innings-break");
           breakPhase=0; breakData=d; breakFull=full;
           $("broadcastFX").classList.remove("show");
@@ -4991,10 +4994,11 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
           showBreakPhase(d);
         }).catch(function(){breakLoading=false;});
       }
-      // Keep the break sequence visible briefly even if the second-innings
-      // openers arrive in the same feed response as current_inning=2.
+      // Do not let the selected openers cancel a transition while its
+      // scorecard is still loading or waiting for a retry.
       if (openingBattersSelected(d)){
         if (breakMode && Date.now()-breakStartedAt<30000){ breakData=d; return; }
+        if (breakTransitionPending || breakLoading){ if(breakMode) breakData=d; return; }
         stopInningsBreak();
         if (previousInn===1) showOpeningPair(d);
         return;
