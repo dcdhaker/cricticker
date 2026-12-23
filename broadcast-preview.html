@@ -5566,3 +5566,39 @@ body.theme-broadcast #bar>.center>.csub .broadcast-timeline .ticker-balls{
 </body>
 </html>
 
+
+
+<style id="broadcast-strip-plus-four-teamtab-20261223">
+/* Broadcast only: extend the strip 4px downward; team-name tab follows its full height. */
+body.theme-broadcast #bar{
+  height:80px!important;min-height:80px!important;max-height:80px!important;
+}
+body.theme-broadcast #bar>.logo,
+body.theme-broadcast #bar>.players,
+body.theme-broadcast #bar>.center,
+body.theme-broadcast #bar>.csub{
+  height:80px!important;min-height:80px!important;max-height:80px!important;
+  box-sizing:border-box!important;
+}
+body.theme-broadcast #bar>.center{
+  grid-template-rows:46px 34px!important;
+  height:80px!important;align-content:stretch!important;
+}
+body.theme-broadcast #bar>.center .broadcast-teamtab{
+  height:80px!important;min-height:80px!important;max-height:80px!important;
+  align-self:stretch!important;box-sizing:border-box!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  text-align:center!important;vertical-align:middle!important;
+  font-size:clamp(16px,1.25vw,22px)!important;
+  font-weight:950!important;line-height:1.12!important;
+  padding:0 4px!important;margin:0!important;
+  color:var(--name)!important;background:transparent!important;
+  border:0!important;outline:0!important;box-shadow:none!important;border-radius:0!important;
+}
+body.theme-broadcast #bar>.center .broadcast-scorebox{
+  height:46px!important;min-height:46px!important;max-height:46px!important;
+}
+body.theme-broadcast #bar>.center>.csub{
+  height:34px!important;min-height:34px!important;max-height:34px!important;
+}
+</style>
