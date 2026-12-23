@@ -4962,8 +4962,8 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       +'</div><div class="opening-pair-foot">'+esc(teamName)+' • SECOND INNINGS</div></div>';
     el.classList.remove("hide"); el.classList.add("show","splash");
     replayCardEntrance(el);
-    cardUntil=Date.now()+5000;
-    openingPairTimer=setTimeout(function(){openingPairTimer=null;hideScorecardAnimated();},5000);
+    cardUntil=Date.now()+7000;
+    openingPairTimer=setTimeout(function(){openingPairTimer=null;hideScorecardAnimated();},7000);
   }
   var breakLoading=false, breakStartTimer=null, latestInn=null, breakStartedAt=0, breakTransitionPending=false;
   function openingBattersSelected(d){
@@ -5270,7 +5270,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       // End-of-over sequence: recap every over, two-team innings snapshot
       // on alternate overs, full batting/bowling details every third over,
       // and worm graph from over six at every third over.
-      var overSummaryMs=5000, milestoneCardMs=7000;
+      var overSummaryMs=7000, milestoneCardMs=7000;
       var co=overAtTrigger;
       var showBothTeams=(co>0 && co%2===0);
       var showBatBowl=(co>0 && co%3===0);
