@@ -873,8 +873,12 @@
      This prevents the camera/background from moving or fading with the table. */
   #scorecard.show,#scorecard.hide{animation:none!important}
   /* Animate the card itself; keep its layout transform free for fitCard() scaling. */
-  #scorecard.show .sc-card{animation:tvCardIn .68s cubic-bezier(.2,.75,.25,1) both;will-change:opacity,translate,scale,filter}
-  #scorecard.hide .sc-card{animation:tvCardOut .48s cubic-bezier(.4,0,.8,.2) both;pointer-events:none;will-change:opacity,translate,scale,filter}
+  #scorecard.show .sc-card.break-innings-card,
+  #scorecard.show .sc-card.break-chase-card,
+  #scorecard.show .sc-card.break-extra-card{animation:tvCardIn .68s cubic-bezier(.2,.75,.25,1) both;will-change:opacity,translate,scale,filter}
+  #scorecard.hide .sc-card.break-innings-card,
+  #scorecard.hide .sc-card.break-chase-card,
+  #scorecard.hide .sc-card.break-extra-card{animation:tvCardOut .48s cubic-bezier(.4,0,.8,.2) both;pointer-events:none;will-change:opacity,translate,scale,filter}
   #scorecard .sc-card{transform-origin:50% 55%}
   @keyframes tvCardIn{
     0%{opacity:0;translate:0 30px;scale:.975;filter:blur(4px)}
@@ -885,7 +889,7 @@
     0%{opacity:1;translate:0 0;scale:1;filter:blur(0)}
     100%{opacity:0;translate:0 -16px;scale:.99;filter:blur(2px)}
   }
-  @media(prefers-reduced-motion:reduce){#scorecard.show .sc-card,#scorecard.hide .sc-card{animation:none!important}}
+  @media(prefers-reduced-motion:reduce){#scorecard.show .sc-card.break-innings-card,#scorecard.hide .sc-card.break-innings-card,#scorecard.show .sc-card.break-chase-card,#scorecard.hide .sc-card.break-chase-card,#scorecard.show .sc-card.break-extra-card,#scorecard.hide .sc-card.break-extra-card{animation:none!important}}
   .player-feature{width:min(850px,90vw);margin:auto;padding:30px 42px;border-radius:20px;
     color:#fff;text-align:center;background:linear-gradient(125deg,#07182b,#172b4c 55%,#07121f);
     border:2px solid #e8b92d;box-shadow:0 18px 55px #0005;position:relative;overflow:hidden}
@@ -3106,7 +3110,9 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     var p=pick(d), bt=battingTeamOf(full, 1);
     if (!bt){ showMsg("First innings details are not available yet"); return; }
     renderFullCard(full, "FIRST INNINGS • TEAM DETAILS", 1);
-    var el=$("scorecard"); el.classList.add("show","splash");
+    var el=$("scorecard"), card=el.querySelector(".sc-card");
+    if(card) card.classList.add("break-innings-card");
+    el.classList.add("show","splash");
     fitCard();
   }
   function breakChaseCard(full, d){
