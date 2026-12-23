@@ -5787,5 +5787,22 @@ body.theme-broadcast #bar>.center>.csub{
 }
 </style>
 
+
+<style id="broadcast-teamtab-divider-inset-20261223">
+/* Move the vertical separator 5px inward into the team tab for a cleaner gap before the score. */
+body.theme-broadcast #bar>.center .broadcast-teamtab{
+  position:relative!important;
+  border-right:0!important;
+}
+body.theme-broadcast #bar>.center .broadcast-teamtab::after{
+  content:""!important;
+  position:absolute!important;
+  top:0!important;bottom:0!important;right:5px!important;
+  width:1px!important;
+  background:rgba(232,189,67,.65)!important;
+  pointer-events:none!important;
+}
+</style>
+
 </body>
 </html>
