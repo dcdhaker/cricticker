@@ -5173,15 +5173,8 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
   }
   function waitForSelectedBatter(dismissedName, suggestedName, existingNames, done, started){
     var elapsed=Date.now()-started;
-    if (elapsed>10000) {
-      // Never leave the wicket sequence without a Next Batter panel.
-      // If the scorer has not selected the incoming player yet, show the
-      // announced name or a clear NEW BATTER placeholder instead.
-      getJson(encodeURIComponent(matchId)).then(function(latest){
-        done(latest||{}, {name:suggestedName||"New batter"});
-      });
-      return;
-    }
+    // Do not display or invent an incoming-player profile until the scorer
+    // has actually selected that batter in the live feed. Keep polling meanwhile.
     // Poll the live match feed: the scorer's selected batter appears here
     // before the scorecard batting table is necessarily refreshed.
     getJson(encodeURIComponent(matchId)).then(function(latest){
@@ -5191,14 +5184,14 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       var chosen=pair.find(function(x){
         var nm=normPlayer(x.name||"");
         return nm && nm!==normPlayer(dismissedName||"") &&
-          (want ? nm===want : existingNames.indexOf(nm)<0);
+          existingNames.indexOf(nm)<0;
       });
       if(!chosen){
         var bt=battingTeamOf(latest,latest.current_inning||1), rows=bt&&bt.e.sc.batting||[];
         chosen=rows.find(function(x){
           var nm=normPlayer(x.name||""), how=String(x.how_to_out_short_name||x.how_to_out||"");
           return nm && nm!==normPlayer(dismissedName||"") && !how &&
-            (want ? nm===want : existingNames.indexOf(nm)<0);
+            existingNames.indexOf(nm)<0;
         });
       }
       if (chosen){ done(latest,chosen); return; }
@@ -5872,6 +5865,30 @@ body.theme-broadcast #bar>#bowl::before{
 }
 body.theme-broadcast #bar>#bowl .prow{
   position:relative!important;z-index:1!important;
+}
+</style>
+
+
+<style id="broadcast-user-refinements-20261223">
+/* No vertical separator after the team label. */
+body.theme-broadcast #bar>.center .broadcast-teamtab{
+  border-right:0!important;
+}
+body.theme-broadcast #bar>.center .broadcast-teamtab::after{
+  content:none!important;display:none!important;
+}
+/* Shift the score frame 15px left without changing the lower stats/timeline row. */
+body.theme-broadcast #bar>.center .broadcast-scorebox{
+  transform:translateX(-15px)!important;
+}
+/* Make only CRR/RRR/other stat labels easier to read; leave timeline untouched. */
+body.theme-broadcast #bar>.center>.csub .broadcast-metric{
+  font-size:clamp(9px,.75vw,12px)!important;
+  line-height:1.25!important;
+  overflow:visible!important;
+}
+body.theme-broadcast #bar>.center>.csub .broadcast-metric b{
+  line-height:1.25!important;
 }
 </style>
 
