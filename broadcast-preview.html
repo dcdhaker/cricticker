@@ -3924,6 +3924,55 @@
 
 
 
+
+/* Broadcast-only final alignment: one continuous surface from batters to bowler. */
+body.theme-broadcast #bar{
+  height:80px!important;min-height:80px!important;max-height:80px!important;
+}
+body.theme-broadcast #bar>.players#bat,
+body.theme-broadcast #bar>.center,
+body.theme-broadcast #bar>.players#bowl{
+  background:linear-gradient(110deg,#112b4c,#10223d)!important;
+  height:80px!important;min-height:80px!important;max-height:80px!important;
+  box-sizing:border-box!important;
+}
+body.theme-broadcast #bar>.center{
+  grid-template-rows:46px 34px!important;
+  align-content:stretch!important;overflow:hidden!important;
+}
+body.theme-broadcast #bar>.center .broadcast-teamtab,
+body.theme-broadcast #bar>.center .broadcast-scorebox,
+body.theme-broadcast #bar>.center>.csub{background:transparent!important;}
+body.theme-broadcast #bar>.center .broadcast-teamtab{
+  height:80px!important;min-height:80px!important;max-height:80px!important;
+  color:#f0c33c!important;border:0!important;outline:0!important;
+  box-shadow:none!important;border-radius:0!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+}
+body.theme-broadcast #bar>.center .broadcast-scorebox{
+  height:46px!important;min-height:46px!important;max-height:46px!important;
+  border:0!important;outline:0!important;box-shadow:none!important;border-radius:0!important;
+  padding:0 8px!important;overflow:hidden!important;
+}
+body.theme-broadcast #bar>.center .broadcast-scoreline{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:max-content!important;max-width:calc(100% - 16px)!important;
+  height:calc(100% - 10px)!important;min-height:0!important;
+  margin:0 auto!important;padding:0 16px!important;
+  box-sizing:border-box!important;flex:0 1 auto!important;
+  border:1.5px solid #dcb12f!important;border-radius:8px!important;
+  background:transparent!important;overflow:visible!important;
+  line-height:1!important;white-space:nowrap!important;
+}
+body.theme-broadcast #bar>.center .broadcast-scoreline .score,
+body.theme-broadcast #bar>.center .broadcast-scoreline .ov{
+  display:inline-flex!important;align-items:center!important;
+  line-height:1!important;white-space:nowrap!important;
+}
+body.theme-broadcast #bar>.center>.csub{
+  height:34px!important;min-height:34px!important;max-height:34px!important;
+  border:0!important;outline:0!important;box-shadow:none!important;border-radius:0!important;
+}
 </style>
 </head>
 <body>
@@ -5565,62 +5614,3 @@ body.theme-broadcast #bar>.center>.csub .broadcast-timeline .ticker-balls{
 
 </body>
 </html>
-
-
-
-<style id="broadcast-strip-plus-four-teamtab-20261223">
-/* Broadcast only: extend the strip 4px downward; team-name tab follows its full height. */
-body.theme-broadcast #bar{
-  height:80px!important;min-height:80px!important;max-height:80px!important;
-}
-body.theme-broadcast #bar>.logo,
-body.theme-broadcast #bar>.players,
-body.theme-broadcast #bar>.center,
-body.theme-broadcast #bar>.csub{
-  height:80px!important;min-height:80px!important;max-height:80px!important;
-  box-sizing:border-box!important;
-}
-body.theme-broadcast #bar>.center{
-  grid-template-rows:46px 34px!important;
-  height:80px!important;align-content:stretch!important;
-}
-body.theme-broadcast #bar>.center .broadcast-teamtab{
-  height:80px!important;min-height:80px!important;max-height:80px!important;
-  align-self:stretch!important;box-sizing:border-box!important;
-  display:flex!important;align-items:center!important;justify-content:center!important;
-  text-align:center!important;vertical-align:middle!important;
-  font-size:clamp(16px,1.25vw,22px)!important;
-  font-weight:950!important;line-height:1.12!important;
-  padding:0 4px!important;margin:0!important;
-  color:var(--name)!important;background:transparent!important;
-  border:0!important;outline:0!important;box-shadow:none!important;border-radius:0!important;
-}
-body.theme-broadcast #bar>.center .broadcast-scorebox{
-  height:46px!important;min-height:46px!important;max-height:46px!important;
-}
-body.theme-broadcast #bar>.center>.csub{
-  height:34px!important;min-height:34px!important;max-height:34px!important;
-}
-</style>
-
-
-<style id="broadcast-match-team-score-bg-20261223">
-/* Broadcast only: matching team/score surfaces; accent outline wraps score text only. */
-body.theme-broadcast #bar>.center .broadcast-teamtab,
-body.theme-broadcast #bar>.center .broadcast-scorebox{
-  background:linear-gradient(110deg,#112b4c,#10223d)!important;
-}
-body.theme-broadcast #bar>.center .broadcast-teamtab{
-  color:#f0c33c!important;
-}
-body.theme-broadcast #bar>.center .broadcast-scorebox{
-  border:0!important;outline:0!important;box-shadow:none!important;border-radius:0!important;
-}
-body.theme-broadcast #bar>.center .broadcast-scoreline{
-  width:auto!important;max-width:calc(100% - 12px)!important;
-  height:calc(100% - 10px)!important;
-  padding:0 16px!important;box-sizing:border-box!important;
-  border:2px solid #dcb12f!important;border-radius:9px!important;
-  background:transparent!important;
-}
-</style>
