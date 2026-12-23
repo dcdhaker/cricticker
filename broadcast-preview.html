@@ -4742,7 +4742,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
   }
 
   // ---- worm graph: cumulative runs per over, wickets from fall_of_wicket ----
-  var WORM_COLORS=["#d63b6e","#0f8d81"];
+  var WORM_COLORS=["#19bfff","#ffbf3f"];
   // FOW/ball labels: X.1..X.5 then (X+1).0 all belong to over X+1's group
   function overOfLabel(o){ return (o%1===0)? o : Math.floor(o)+1; }
   function wormSeries(full, cm){
@@ -4778,12 +4778,14 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
   function renderWorm(full, cm, banner){
     var series=wormSeries(full, cm);
     if (!series.length){ return false; }
-    var maxX=Math.max.apply(null, series.map(function(s){ return s.maxOver; }).concat([1]));
+    // Keep the x-axis fixed to the scheduled innings length; data lines stop at the current over.
+    var scheduledOvers=getMaxOvers(full);
+    var maxX=Math.max(scheduledOvers,Math.max.apply(null, series.map(function(s){ return s.maxOver; }).concat([1])));
     var maxY=Math.max.apply(null, series.map(function(s){ return s.total; }).concat([10]));
     var steps=[5,10,20,25,50,100], yStep=steps[steps.length-1];
     for (var i=0;i<steps.length;i++){ if (maxY/steps[i]<=5){ yStep=steps[i]; break; } }
     var yTop=Math.ceil(maxY/yStep)*yStep || yStep;
-    var W=1000,H=380,L=52,R=18,T=14,B=38;
+    var W=1200,H=420,L=58,R=24,T=22,B=46;
     var X=function(o){ return L+(W-L-R)*o/maxX; };
     var Y=function(r){ return T+(H-T-B)*(1-r/yTop); };
     var g='';
@@ -4803,7 +4805,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     var legend='';
     series.forEach(function(s,idx){
       var c=WORM_COLORS[idx%WORM_COLORS.length];
-      g+='<polyline fill="none" stroke="'+c+'" stroke-width="3.5" stroke-linejoin="round" '
+      g+='<polyline fill="none" stroke="'+c+'" stroke-width="4.5" stroke-linejoin="round" '
         +'stroke-linecap="round" points="'
         +s.pts.map(function(p){ return X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1); }).join(' ')+'"/>';
       s.wkts.forEach(function(p){
@@ -6131,4 +6133,28 @@ body.theme-broadcast #bar>#logoL,
 body.theme-broadcast #bar>#logoR{
   height:80px!important;min-height:80px!important;max-height:80px!important;
 }
+</style>
+
+<style id="broadcast-strip-timeline-table-worm-refine-20261223">
+/* Broadcast only: more vertical room and fixed circular timeline markers. */
+body.theme-broadcast #bar{height:83px!important;min-height:83px!important;max-height:83px!important;grid-template-rows:83px!important;align-items:stretch!important;}
+body.theme-broadcast #bar>.center,body.theme-broadcast #bar>#bowl,body.theme-broadcast #bar>#logoL,body.theme-broadcast #bar>#logoR{height:83px!important;min-height:83px!important;max-height:83px!important;}
+body.theme-broadcast #bar .broadcast-timeline,body.theme-broadcast #bar .broadcast-timeline .ticker-balls{height:100%!important;min-height:0!important;display:flex!important;align-items:center!important;}
+body.theme-broadcast #bar .broadcast-timeline .ticker-balls{gap:5px!important;overflow:visible!important;}
+body.theme-broadcast #bar .broadcast-timeline .ball,body.theme-broadcast #bar .broadcast-timeline .ball.ball-long{
+ flex:0 0 42px!important;width:42px!important;min-width:42px!important;max-width:42px!important;height:42px!important;min-height:42px!important;max-height:42px!important;padding:0!important;box-sizing:border-box!important;border-radius:50%!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;white-space:nowrap!important;line-height:1!important;font-size:12px!important;font-weight:950!important;
+}
+body.theme-broadcast #bar .broadcast-timeline .ball.ball-long{font-size:clamp(7px,.52vw,10px)!important;letter-spacing:-.35px!important;}
+
+/* High-contrast foregrounds and opaque surfaces for all Broadcast table types. */
+body.theme-broadcast #scorecard .sc-card,body.theme-broadcast #scorecard .sc-inn,body.theme-broadcast #scorecard .sc-sec,body.theme-broadcast #scorecard .sc-worm,body.theme-broadcast #scorecard .me-score-table,body.theme-broadcast #scorecard .me-performers,body.theme-broadcast #scorecard .me-stat-grid{color:#f2fbff!important;opacity:1!important;}
+body.theme-broadcast #scorecard .sc-head,body.theme-broadcast #scorecard .sc-head *,body.theme-broadcast #scorecard .sc-note,body.theme-broadcast #scorecard .sc-result,body.theme-broadcast #scorecard .break-footer,body.theme-broadcast #scorecard .break-chase-main,body.theme-broadcast #scorecard .break-chase-main *{color:#f5fbff!important;}
+body.theme-broadcast #scorecard .sc-th,body.theme-broadcast #scorecard .sc-th *,body.theme-broadcast #scorecard .sc-tr,body.theme-broadcast #scorecard .sc-tr *,body.theme-broadcast #scorecard .sc-xtr,body.theme-broadcast #scorecard .sc-xtr *,body.theme-broadcast #scorecard .sc-ytb,body.theme-broadcast #scorecard .sc-ytb *,body.theme-broadcast #scorecard .sc-line,body.theme-broadcast #scorecard .sc-line *,body.theme-broadcast #scorecard .sc-tm,body.theme-broadcast #scorecard .sc-tm *,body.theme-broadcast #scorecard .me-score-head,body.theme-broadcast #scorecard .me-score-row,body.theme-broadcast #scorecard .me-score-row *,body.theme-broadcast #scorecard .me-performers>div,body.theme-broadcast #scorecard .me-performers>div *,body.theme-broadcast #scorecard .me-stat-grid>div,body.theme-broadcast #scorecard .me-stat-grid>div *{color:#f2fbff!important;}
+body.theme-broadcast #scorecard .sc-th,body.theme-broadcast #scorecard .me-score-head{background:#123957!important;}
+body.theme-broadcast #scorecard .sc-tr,body.theme-broadcast #scorecard .sc-tr:nth-of-type(even),body.theme-broadcast #scorecard .me-score-row,body.theme-broadcast #scorecard .me-performers>div,body.theme-broadcast #scorecard .me-stat-grid>div{background:#0b2031!important;border-color:#31536b!important;}
+body.theme-broadcast #scorecard .sc-xtr,body.theme-broadcast #scorecard .sc-ytb{background:#15344a!important;}
+body.theme-broadcast #scorecard .sc-sec,body.theme-broadcast #scorecard .sc-inn,body.theme-broadcast #scorecard .sc-worm{background:#071827!important;}
+body.theme-broadcast #scorecard .sc-worm .lg span{color:#f2fbff!important;}
+body.theme-broadcast #scorecard .sc-worm svg{display:block!important;width:100%!important;height:auto!important;overflow:visible!important;background:#071827!important;}
+body.theme-broadcast #scorecard .sc-worm .lg i{width:13px!important;height:13px!important;border:2px solid #d8f5ff!important;}
 </style>
