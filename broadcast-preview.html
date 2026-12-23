@@ -5766,5 +5766,26 @@ body.theme-broadcast #bar>.center .broadcast-scorebox{
 }
 </style>
 
+
+<style id="broadcast-team-27-score-expand-5pct-20261223">
+/* Broadcast only: set team tab to 27% of center; extend score frame 5% back toward team while keeping its right edge fixed. */
+body.theme-broadcast #bar>.center{
+  grid-template-columns:minmax(0,27%) minmax(0,73%)!important;
+}
+body.theme-broadcast #bar>.center .broadcast-scorebox{
+  position:relative!important;
+  left:-5%!important;
+  width:105%!important;
+  max-width:none!important;
+  box-sizing:border-box!important;
+}
+/* Leave the lower stats/timeline row at its existing inset and height. */
+body.theme-broadcast #bar>.center>.csub{
+  margin-left:15px!important;
+  width:calc(100% - 15px)!important;
+  max-width:calc(100% - 15px)!important;
+}
+</style>
+
 </body>
 </html>
