@@ -3359,7 +3359,11 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     Promise.all([getJson("sc/"+encodeURIComponent(matchId)),needsWormData?getJson("cm/"+encodeURIComponent(matchId)):Promise.resolve(null)]).then(function(res){
       var full=res[0],cm=res[1]; if(!full)return;
       var delayBase=isWicket?2000:0;
-      var at=function(ms,fn){phaseTimers.push(setTimeout(function(){if(Date.now()<cardUntil)fn();},Math.max(0,start+delayBase+ms-Date.now())));};
+      // Classic/Dark timing starts only after scorecard data is ready.
+      // This prevents slow API responses from consuming the table display window.
+      // Broadcast timing remains anchored to the original trigger time.
+      var phaseBase=(theme==="broadcast"?start:Date.now());
+      var at=function(ms,fn){phaseTimers.push(setTimeout(function(){if(Date.now()<cardUntil)fn();},Math.max(0,phaseBase+delayBase+ms-Date.now())));};
       if(isWicket){
         var bt=battingTeamOf(full,cur), rows=bt&&bt.e.sc.batting||[];
         var livePair=[d.batsmen&&d.batsmen.sb,d.batsmen&&d.batsmen.nsb].filter(function(x){return x&&x.name;});
@@ -3398,7 +3402,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       var showWorm=(co>0 && co%5===0 && !!cm && wormSeries(full,cm).length>0);
       var nextAt=overSummaryMs;
       var totalMs=overSummaryMs+(showBatBowl?milestoneCardMs:0)+(showWorm?milestoneCardMs:0);
-      cardUntil=start+totalMs;
+      cardUntil=phaseBase+delayBase+totalMs;
       at(0,function(){renderOverSummary(d,reason,cur);});
       if(showBatBowl){
         at(nextAt,function(){renderFullCard(full,reason,cur);});
