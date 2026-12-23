@@ -4810,7 +4810,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
         +s.pts.map(function(p){ return X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1); }).join(' ')+'"/>';
       s.wkts.forEach(function(p){
         g+='<circle cx="'+X(p[0]).toFixed(1)+'" cy="'+Y(p[1]).toFixed(1)
-          +'" r="5" fill="#fff" stroke="'+c+'" stroke-width="2.5"/>';
+          +'" r="6" fill="#061827" stroke="'+c+'" stroke-width="3.5"/>';
       });
       legend+='<span><i style="background:'+c+'"></i>'+esc(s.name)+'</span>';
     });
@@ -6168,4 +6168,9 @@ body.theme-broadcast #scorecard .sc-card .sc-tm .tot,
 body.theme-broadcast #scorecard .sc-card .sc-xtr .lbl{color:#ffd45a!important;}
 body.theme-broadcast #scorecard .sc-worm svg text{fill:#dceefa!important;}
 body.theme-broadcast #scorecard .sc-worm svg line{stroke:rgba(185,220,240,.22)!important;}
+</style>
+
+<style id="broadcast-strip-bottom-extension-3px-20261223">
+/* Extend the Broadcast strip downward by 3px while retaining its top edge. */
+body.theme-broadcast #bar{bottom:2px!important;}
 </style>
