@@ -872,17 +872,18 @@
   /* Keep the full-screen scorecard layer fixed; animate only the table panel.
      This prevents the camera/background from moving or fading with the table. */
   #scorecard.show,#scorecard.hide{animation:none!important}
-  #scorecard.show .sc-card{animation:tvCardIn .58s cubic-bezier(.18,.78,.22,1) both;will-change:opacity,transform,filter}
-  #scorecard.hide .sc-card{animation:tvCardOut .42s cubic-bezier(.4,0,.8,.2) both;pointer-events:none;will-change:opacity,transform,filter}
+  /* Animate the card itself; keep its layout transform free for fitCard() scaling. */
+  #scorecard.show .sc-card{animation:tvCardIn .68s cubic-bezier(.2,.75,.25,1) both;will-change:opacity,translate,scale,filter}
+  #scorecard.hide .sc-card{animation:tvCardOut .48s cubic-bezier(.4,0,.8,.2) both;pointer-events:none;will-change:opacity,translate,scale,filter}
   #scorecard .sc-card{transform-origin:50% 55%}
   @keyframes tvCardIn{
-    0%{opacity:0;transform:translate3d(0,34px,0) scale(.965);filter:blur(7px)}
-    72%{opacity:1;transform:translate3d(0,-3px,0) scale(1.008);filter:blur(0)}
-    100%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
+    0%{opacity:0;translate:0 30px;scale:.975;filter:blur(4px)}
+    76%{opacity:1;translate:0 -2px;scale:1.006;filter:blur(0)}
+    100%{opacity:1;translate:0 0;scale:1;filter:blur(0)}
   }
   @keyframes tvCardOut{
-    0%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
-    100%{opacity:0;transform:translate3d(0,-22px,0) scale(.985);filter:blur(5px)}
+    0%{opacity:1;translate:0 0;scale:1;filter:blur(0)}
+    100%{opacity:0;translate:0 -16px;scale:.99;filter:blur(2px)}
   }
   @media(prefers-reduced-motion:reduce){#scorecard.show .sc-card,#scorecard.hide .sc-card{animation:none!important}}
   .player-feature{width:min(850px,90vw);margin:auto;padding:30px 42px;border-radius:20px;
@@ -1300,11 +1301,11 @@
 
   /* V22: make every scorecard/table surface opaque and clearly separated. */
   #scorecard .sc-card{
-    background:#f7f8fb !important; opacity:1 !important;
+    background:#f7f8fb !important; 
     -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
   }
   #scorecard .sc-inn, #scorecard .sc-sec, #scorecard .sc-worm{
-    background:#f7f8fb !important; opacity:1 !important;
+    background:#f7f8fb !important; 
   }
   #scorecard .sc-th{background:#e3e8f0 !important;color:#263247 !important;padding:7px 6px !important;}
   #scorecard .sc-tr{background:#fff !important;color:#151b26 !important;padding:6px !important;border-bottom:1px solid #d5dbe5 !important;}
@@ -1312,10 +1313,10 @@
   #scorecard .sc-xtr{background:#e4eaf2 !important;color:#182233 !important;padding:7px 8px !important;margin-top:3px !important;}
   #scorecard .sc-ytb{background:#e9eef5 !important;color:#38465a !important;padding:6px 8px !important;}
   #scorecard .break-chase-grid, #scorecard .break-extra-grid, #scorecard .break-performers-grid{
-    background:#171c27 !important; opacity:1 !important;
+    background:#171c27 !important; 
   }
   #scorecard .break-chase-grid>div, #scorecard .break-extra-grid>div, #scorecard .break-performer{
-    background:#252d3b !important; opacity:1 !important;
+    background:#252d3b !important; 
   }
   body.theme-dark #scorecard .sc-card, body.theme-dark #scorecard .sc-inn,
   body.theme-dark #scorecard .sc-sec, body.theme-dark #scorecard .sc-worm{
@@ -1390,7 +1391,7 @@
 
 
   /* V25: high-contrast table surfaces for both themes, especially dark red/black. */
-  #scorecard .sc-card{opacity:1!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
+  #scorecard .sc-card{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
   #scorecard .sc-inn,#scorecard .sc-sec,#scorecard .sc-worm{border:1px solid #c7ced8!important;border-radius:8px!important;margin:8px!important;overflow:hidden!important;}
   #scorecard .sc-th{background:#e3e8f0!important;color:#263247!important;border-bottom:1px solid #aeb8c7!important;}
   #scorecard .sc-tr{background:#fff!important;color:#151b26!important;border-bottom:1px solid #cbd2dc!important;}
@@ -3274,7 +3275,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
         void el.offsetWidth;
         el.classList.add("show");
         scorecardSwapTimer=null;
-      },420);
+      },500);
     }else{
       el.classList.remove("show");
       void el.offsetWidth;
@@ -3292,7 +3293,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     scorecardHideTimer=setTimeout(function(){
       if(el.classList.contains("hide")) el.classList.remove("show","splash","hide");
       scorecardHideTimer=null;
-    },430);
+    },510);
   }
   function renderWicketProfiles(full, d, banner, phase, selectedPlayer){
     var p=pick(d), bt=battingTeamOf(full, p.cur);
