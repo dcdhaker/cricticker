@@ -3925,53 +3925,29 @@
 
 
 
-/* Broadcast-only final alignment: one continuous surface from batters to bowler. */
+
+/* Broadcast requested vertical refinements: 4px shorter, stats raised, team label raised. */
 body.theme-broadcast #bar{
-  height:80px!important;min-height:80px!important;max-height:80px!important;
+  height:76px!important;min-height:76px!important;max-height:76px!important;
 }
 body.theme-broadcast #bar>.players#bat,
 body.theme-broadcast #bar>.center,
 body.theme-broadcast #bar>.players#bowl{
-  background:linear-gradient(110deg,#112b4c,#10223d)!important;
-  height:80px!important;min-height:80px!important;max-height:80px!important;
-  box-sizing:border-box!important;
+  height:76px!important;min-height:76px!important;max-height:76px!important;
 }
 body.theme-broadcast #bar>.center{
-  grid-template-rows:46px 34px!important;
-  align-content:stretch!important;overflow:hidden!important;
+  grid-template-rows:46px 30px!important;
+  height:76px!important;
 }
-body.theme-broadcast #bar>.center .broadcast-teamtab,
-body.theme-broadcast #bar>.center .broadcast-scorebox,
-body.theme-broadcast #bar>.center>.csub{background:transparent!important;}
 body.theme-broadcast #bar>.center .broadcast-teamtab{
-  height:80px!important;min-height:80px!important;max-height:80px!important;
-  color:#f0c33c!important;border:0!important;outline:0!important;
-  box-shadow:none!important;border-radius:0!important;
-  display:flex!important;align-items:center!important;justify-content:center!important;
-}
-body.theme-broadcast #bar>.center .broadcast-scorebox{
-  height:46px!important;min-height:46px!important;max-height:46px!important;
-  border:0!important;outline:0!important;box-shadow:none!important;border-radius:0!important;
-  padding:0 8px!important;overflow:hidden!important;
-}
-body.theme-broadcast #bar>.center .broadcast-scoreline{
-  display:flex!important;align-items:center!important;justify-content:center!important;
-  width:max-content!important;max-width:calc(100% - 16px)!important;
-  height:calc(100% - 10px)!important;min-height:0!important;
-  margin:0 auto!important;padding:0 16px!important;
-  box-sizing:border-box!important;flex:0 1 auto!important;
-  border:1.5px solid #dcb12f!important;border-radius:8px!important;
-  background:transparent!important;overflow:visible!important;
-  line-height:1!important;white-space:nowrap!important;
-}
-body.theme-broadcast #bar>.center .broadcast-scoreline .score,
-body.theme-broadcast #bar>.center .broadcast-scoreline .ov{
-  display:inline-flex!important;align-items:center!important;
-  line-height:1!important;white-space:nowrap!important;
+  height:76px!important;min-height:76px!important;max-height:76px!important;
+  position:relative!important;top:-7px!important;
+  font-size:clamp(17px,1.35vw,23px)!important;
+  font-weight:1000!important;
 }
 body.theme-broadcast #bar>.center>.csub{
-  height:34px!important;min-height:34px!important;max-height:34px!important;
-  border:0!important;outline:0!important;box-shadow:none!important;border-radius:0!important;
+  height:30px!important;min-height:30px!important;max-height:30px!important;
+  position:relative!important;top:-3px!important;
 }
 </style>
 </head>
