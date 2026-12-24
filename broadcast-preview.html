@@ -1351,6 +1351,11 @@
   body.innings-break #scorecard .break-performer>b{color:#fff !important;}
   body.innings-break #scorecard .break-performer{background:#28131d !important;}
   body.innings-break #scorecard .break-footer{background:#7d1631 !important;color:#fff !important;}
+  body.theme-broadcast.innings-break #scorecard .break-chase-main{gap:28px!important;}
+  body.theme-broadcast.innings-break #scorecard .break-chase-team{font-size:clamp(30px,3vw,42px)!important;font-weight:1000!important;}
+  body.theme-broadcast.innings-break #scorecard .break-target-inline{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;min-width:150px!important;font-size:clamp(44px,5vw,68px)!important;line-height:1!important;}
+  body.theme-broadcast.innings-break #scorecard .break-target-inline small{font-size:13px!important;font-weight:900!important;letter-spacing:1.5px!important;color:#fff!important;}
+  body.theme-broadcast.innings-break #scorecard .break-target-inline strong{font-size:inherit!important;color:#ffd34d!important;}
 
 
 
@@ -4856,7 +4861,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
 
 
   // Transparent FOUR / SIX / W graphics and repeating innings-break sequence.
-  var fxTimer=null, fxHideTimer=null, breakMode=false, breakTimer=null, breakPhase=0, breakFull=null, breakData=null;
+  var fxTimer=null, fxHideTimer=null, breakMode=false, breakTimer=null, breakPhase=0, breakFull=null, breakData=null, breakCycleCompleted=false;
   var lastEventRuns=null, lastEventWickets=null, lastEventInn=null, lastEventBalls=0;
   function fxShow(kind, html, duration){
     var el=$("broadcastFX");
@@ -4919,7 +4924,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     var html='<div class="sc-card break-chase-card">'
       +'<div class="sc-head"><span class="t">'+esc(full.tournament_name||"")+'</span><span class="r">INNINGS BREAK • CHASE PREVIEW</span></div>'
       +'<div class="sc-note">CHASE TARGET</div>'
-      +'<div class="break-chase-main">'+logoTag+'<div class="break-chase-team">'+esc(teamName)+'<small>NEEDS TO CHASE</small></div><div class="break-target">'+esc(target)+'</div></div>'
+      +'<div class="break-chase-main">'+logoTag+'<div class="break-chase-team">'+esc(teamName)+'<small>NEEDS TO CHASE</small></div><div class="break-target break-target-inline"><small>TARGET</small><strong>'+esc(target)+'</strong></div></div>'
       +'<div class="break-chase-grid"><div><small>DEFENDING TEAM</small><b>'+esc(defName)+'</b></div>'
       +'<div><small>FIRST INNINGS SCORE</small><b>'+esc(score)+' ('+esc(firstInn.overs_played||0)+' ov)</b></div>'
       +'<div><small>OVERS AVAILABLE</small><b>'+max+'</b></div><div><small>REQUIRED RUN RATE</small><b>'+rr+'</b></div></div>'
@@ -4955,12 +4960,15 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
   }
   function showBreakPhase(d){
     if (!breakFull) return;
-    var duration=15000; // each break table remains visible for fifteen seconds
+    // Broadcast: three Team Details/Chase pairs (10s each), then
+    // Innings Break Info and Top Performers (8s each).
+    var duration=theme==="broadcast"?10000:15000;
     if (breakPhase===0 || breakPhase===2 || breakPhase===4) breakTeamCard(breakFull, breakData||d);
     else if (breakPhase===1 || breakPhase===3 || breakPhase===5) breakChaseCard(breakFull, breakData||d);
-    else if (breakPhase===6){ breakInfoCard(breakFull, breakData||d); duration=13000; }
-    else { breakPerformersCard(breakFull); duration=13000; }
+    else if (breakPhase===6){ breakInfoCard(breakFull, breakData||d); duration=theme==="broadcast"?8000:13000; }
+    else { breakPerformersCard(breakFull); duration=theme==="broadcast"?8000:13000; }
     breakPhase=(breakPhase+1)%8;
+    if(theme==="broadcast" && breakPhase===0) breakCycleCompleted=true;
     if (breakTimer) clearTimeout(breakTimer);
     breakTimer=setTimeout(function(){ if (breakMode) showBreakPhase(breakData||d); },duration);
   }
@@ -5026,7 +5034,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
           breakTransitionPending=false;
           if(breakStartTimer){clearTimeout(breakStartTimer);breakStartTimer=null;}
           breakMode=true; breakStartedAt=Date.now(); document.body.classList.add("innings-break");
-          breakPhase=0; breakData=d; breakFull=full;
+          breakPhase=0; breakCycleCompleted=false; breakData=d; breakFull=full;
           $("broadcastFX").classList.remove("show");
           document.body.classList.remove("fx-active");
           showBreakPhase(d);
@@ -5035,7 +5043,10 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       // Do not let the selected openers cancel a transition while its
       // scorecard is still loading or waiting for a retry.
       if (openingBattersSelected(d)){
-        if (breakMode && Date.now()-breakStartedAt<30000){ breakData=d; return; }
+        // Broadcast always completes one full eight-table cycle before leaving
+        // the break, even when both opening batters arrive in the first feed poll.
+        if (breakMode && theme==="broadcast" && !breakCycleCompleted){ breakData=d; return; }
+        if (breakMode && theme!=="broadcast" && Date.now()-breakStartedAt<30000){ breakData=d; return; }
         if (breakTransitionPending || breakLoading){ if(breakMode) breakData=d; return; }
         stopInningsBreak();
         if (previousInn===1) showOpeningPair(d);
@@ -5055,7 +5066,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
         breakStartTimer=setTimeout(function(){
           breakStartTimer=null;
           if((latestInn>=2 && openingBattersSelected(d)) || breakMode)return;
-          breakMode=true; document.body.classList.add("innings-break"); breakPhase=0; breakData=d;
+          breakMode=true; document.body.classList.add("innings-break"); breakPhase=0; breakCycleCompleted=false; breakData=d;
           $("broadcastFX").classList.remove("show");
           document.body.classList.remove("fx-active");
           breakFull=full; showBreakPhase(d);
