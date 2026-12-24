@@ -4270,7 +4270,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     function timelineBallClass(token){
       var u=String(token).trim().toUpperCase();
       var cls=/^W(?:KT|ICKET)?$/.test(u)?"wkt":(/^4(?:LB|B)?$/.test(u)?"four":(/^6(?:LB|B)?$/.test(u)?"six":(/^0$|^·$/.test(u)?"dot":"")));
-      if(u.length>2) cls+=(cls?" ":"")+"ball-long";
+      if(u.length>3) cls+=(cls?" ":"")+"ball-long";
       return cls;
     }
     var timeline = recentTokens.map(function(t){
