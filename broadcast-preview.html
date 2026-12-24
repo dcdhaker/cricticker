@@ -6367,3 +6367,38 @@ body.theme-broadcast #bar>#bat .prow .nm{
   align-self:center!important;margin:0!important;padding:0!important;
 }
 </style>
+
+<style id="broadcast-timeline-circle-fit-final-20261224">
+/* Broadcast only: use the lower strip space for larger, fully readable timeline circles. */
+body.theme-broadcast #bar>.center{
+  grid-template-rows:41px 42px!important;
+  overflow:visible!important;
+}
+body.theme-broadcast #bar>.center>.csub{
+  height:42px!important;min-height:42px!important;max-height:42px!important;
+  overflow:visible!important;
+  display:flex!important;align-items:center!important;
+}
+body.theme-broadcast #bar>.center>.csub>.broadcast-timeline{
+  height:42px!important;min-height:42px!important;max-height:42px!important;
+  overflow:visible!important;align-items:center!important;
+}
+body.theme-broadcast #bar>.center>.csub .broadcast-timeline .ticker-balls{
+  height:42px!important;min-height:42px!important;max-height:42px!important;
+  overflow:visible!important;align-items:center!important;
+}
+body.theme-broadcast #bar .broadcast-timeline .ball,
+body.theme-broadcast #bar .broadcast-timeline .ball.ball-long{
+  display:inline-flex!important;flex:0 0 40px!important;
+  width:40px!important;min-width:40px!important;max-width:40px!important;
+  height:40px!important;min-height:40px!important;max-height:40px!important;
+  box-sizing:border-box!important;padding:0 2px!important;
+  border-radius:50%!important;align-items:center!important;justify-content:center!important;
+  text-align:center!important;line-height:1!important;white-space:nowrap!important;
+  font-size:13px!important;font-weight:950!important;letter-spacing:-.15px!important;
+}
+body.theme-broadcast #bar .broadcast-timeline .ball.ball-long{
+  font-size:clamp(9px,.58vw,11px)!important;
+  letter-spacing:-.4px!important;
+}
+</style>
