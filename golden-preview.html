@@ -4189,10 +4189,10 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
   var matchId = q.get("id") || "25801383";
   // Broadcast keeps each batter in a stable visual row; strike status is tracked separately.
   var broadcastBattingSlots = [null,null];
-  var requestedTheme = (q.get("theme") || "golden").toLowerCase().replace(/[^a-z]/g,"");
-  // Golden is an isolated visual skin; reuse the Broadcast data/render engine only inside this file.
-  var goldenMode = requestedTheme === "golden";
-  var theme = goldenMode ? "broadcast" : (/^(classic|dark|broadcast)$/.test(requestedTheme) ? requestedTheme : "broadcast");
+  // This page is Golden-only; ignore any theme query parameter.
+  var requestedTheme = "golden";
+  var goldenMode = true;
+  var theme = "broadcast";
   var refresh = Math.max(5, parseInt(q.get("refresh"),10)||8)*1000;   // bad/empty ?refresh= falls back to 8s
   // Auto scorecard on wicket / end-of-over (?autocard=0 turns it off).
   var autoCard = q.get("autocard") !== "0";
