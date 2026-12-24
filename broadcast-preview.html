@@ -6458,3 +6458,48 @@ body.theme-broadcast #bar{
   box-sizing:border-box!important;
 }
 </style>
+
+
+<style id="broadcast-batter-alignment-timeline-clear-sky-border-20261224">
+/* Batter rows: identical name start position; move names 7px and figures 5px toward the striker icon. */
+body.theme-broadcast #bar>#bat .prow,
+body.theme-broadcast #bar>#bat .prow:nth-child(1),
+body.theme-broadcast #bar>#bat .prow:nth-child(2){
+  justify-content:flex-start!important;
+}
+body.theme-broadcast #bar>#bat .prow .strike-slot{
+  flex:0 0 15px!important;width:15px!important;min-width:15px!important;
+}
+body.theme-broadcast #bar>#bat .prow .nm{
+  flex:0 1 auto!important;
+  margin-left:0!important;
+  text-align:left!important;
+}
+body.theme-broadcast #bar>#bat .prow .rb{
+  margin-left:-5px!important;
+}
+/* Give the lower row enough real height for the complete timeline circles. */
+body.theme-broadcast #bar>.center{
+  grid-template-rows:49px 36px!important;
+  height:85px!important;min-height:85px!important;max-height:85px!important;
+  overflow:visible!important;
+}
+body.theme-broadcast #bar>.center>.csub{
+  height:36px!important;min-height:36px!important;max-height:36px!important;
+  overflow:visible!important;align-self:stretch!important;
+}
+body.theme-broadcast #bar>.center>.csub .broadcast-timeline,
+body.theme-broadcast #bar>.center>.csub .broadcast-timeline .ticker-balls{
+  height:36px!important;min-height:36px!important;max-height:36px!important;
+  overflow:visible!important;align-items:center!important;
+}
+body.theme-broadcast #bar>.center>.csub .broadcast-timeline .ball{
+  transform:none!important;
+}
+/* One consistent sky-blue outline on every edge of the Broadcast strip. */
+body.theme-broadcast #bar{
+  border:1px solid #21dcff!important;
+  border-top:3px solid #21dcff!important;
+  box-sizing:border-box!important;
+}
+</style>
