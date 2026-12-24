@@ -52,6 +52,7 @@ html body #broadcastFX.wicket{animation:shake .45s .5s 2}
 <body style="background:transparent">
 <script>
 (function(){
+  var themeCss=document.querySelector("style").textContent;
   fetch("ticker.html",{cache:"no-store"}).then(function(r){
     if(!r.ok) throw new Error("ticker.html load nahi hua: "+r.status);
     return r.text();
@@ -60,7 +61,7 @@ html body #broadcastFX.wicket{animation:shake .45s .5s 2}
     var to='var theme = /^(classic|dark|broadcast|sunset)$/.test(requestedTheme) ? requestedTheme : "classic";';
     if(!html.includes(from)) throw new Error("Ticker theme allowlist match nahi hui");
     html=html.replace(from,to);
-    html=html.replace("</head>",'<style>body.theme-sunset{--ball-four:#ff8a3d;--ball-six:#b44cf0;--ball-wkt:#e5173f;--strike:#ffb36b}</style></head>');
+    html=html.replace("</head>",'<style>'+themeCss+'</style></head>');
     document.open();document.write(html);document.close();
     document.body.classList.add("theme-sunset");
   }).catch(function(e){document.body.textContent=e.message;document.body.style.cssText="color:#f66;background:#111;padding:20px"});
