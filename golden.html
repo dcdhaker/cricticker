@@ -4468,7 +4468,8 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
   var isLocal = /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname);
   var apiBase = q.get("api") || (isLocal ? "/api/" : DEFAULT_API);
   if (apiBase.slice(-1) !== "/") apiBase += "/";
-  document.body.classList.add("theme-"+theme);
+  // Golden is a standalone theme: do not inherit Broadcast theme selectors.
+  if (!goldenMode) document.body.classList.add("theme-"+theme);
   if (goldenMode) document.body.classList.add("theme-golden");
 
   // ?provider=streamlabs|prism -> compact type + abbreviate long names
