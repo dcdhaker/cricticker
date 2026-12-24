@@ -2864,16 +2864,10 @@
   body.theme-broadcast #bar .broadcast-metric{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;}
   body.theme-broadcast #bar .broadcast-metric b{color:#f5c94b;font-weight:950;}
   body.theme-broadcast #bar .broadcast-metric.target b{color:#ffe18a;font-size:1.12em;}
-  /* Keep the full chase rate labels and values on one horizontal line. */
-  body.theme-broadcast #bar .broadcast-metric.chase-rate{flex-direction:row!important;flex-wrap:nowrap!important;justify-content:center!important;gap:3px!important;white-space:nowrap!important;font-size:clamp(6px,.68vw,10px)!important;}
-  /* Keep rotating Target/Need and RRR/CRR labels aligned from the left edge. */
-  body.theme-broadcast #bar .broadcast-metric.chase-primary,
-  body.theme-broadcast #bar .broadcast-metric.chase-rate{
+  /* Keep the rotating Target/Need labels aligned from the left edge. */
+  body.theme-broadcast #bar .broadcast-metric.chase-primary{
     justify-content:flex-start!important;text-align:left!important;
   }
-  body.theme-broadcast #bar .broadcast-metric.chase-rate{position:static!important;left:auto!important;}
-  body.theme-broadcast #bar .broadcast-metric.chase-rate b{display:inline!important;flex:0 0 auto!important;max-width:none!important;white-space:nowrap!important;}
-  @media(max-width:700px){body.theme-broadcast #bar .broadcast-metric.chase-rate{font-size:5.5px!important;gap:2px!important;letter-spacing:-.15px!important;}}
   body.theme-broadcast #bar .broadcast-divider{height:15px;width:1px;flex:0 0 1px;background:#52677d;}
   body.theme-broadcast #bar .broadcast-timeline{display:inline-flex;align-items:center;gap:7px;min-width:0;white-space:nowrap;}
   body.theme-broadcast #bar .broadcast-timeline>b{font-size:.86em;color:#9fb2c7;letter-spacing:.5px;}
@@ -6410,16 +6404,7 @@ body.theme-broadcast #bar>#bat .prow .nm{
 body.theme-broadcast #bar>#bat .prow .rb{
   font-size:calc(clamp(12px,.95vw,15px) + 3px)!important;
 }
-/* Shift CRR left by another 5px; add 3px to each metric tab's width. */
-body.theme-broadcast #bar>.center>.csub .broadcast-metric.crr{
-  left:-20px!important;
-  flex:0 0 calc(50% + 8px)!important;
-  width:calc(50% + 8px)!important;max-width:calc(50% + 8px)!important;
-}
-body.theme-broadcast #bar>.center>.csub .broadcast-metric.rrr{
-  flex:0 0 calc(50% + 8px)!important;
-  width:calc(50% + 8px)!important;max-width:calc(50% + 8px)!important;
-}
+
 /* Continue the existing gold top-edge treatment along the bottom and right edges. */
 body.theme-broadcast #bar{
   border-right:1px solid #e4b72c!important;
@@ -6544,8 +6529,7 @@ body.theme-broadcast #bar>.center>.csub .broadcast-timeline .ticker-balls .ball{
 
 
 <style id="broadcast-timeline-right-anchor-newest-on-right-20261224">
-/* Anchor a short timeline at the RRR-side right edge. As new balls arrive,
-   keep the newest ball at the right edge and let earlier balls extend left. */
+/* Keep the newest delivery at the right edge as earlier balls extend left. */
 body.theme-broadcast #bar>.center>.csub .broadcast-timeline .ticker-balls{
   justify-content:flex-end!important;
   direction:ltr!important;
