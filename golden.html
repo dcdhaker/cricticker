@@ -4313,6 +4313,126 @@ body.theme-golden #bar .balls{display:inline-flex!important;align-items:center!i
 
 </style>
 
+
+<style id="golden-video-strip-redesign-20261224">
+/* Golden: independent video-reference strip; no Broadcast geometry or palette. */
+body.theme-golden #bar{
+  position:fixed!important;left:90px!important;right:auto!important;top:655px!important;bottom:auto!important;
+  width:1740px!important;height:150px!important;min-height:150px!important;max-height:150px!important;
+  display:grid!important;grid-template-columns:100px 390px 760px 390px 100px!important;
+  grid-template-rows:150px!important;align-items:stretch!important;gap:0!important;
+  box-sizing:border-box!important;overflow:hidden!important;border:2px solid #d9ad43!important;
+  border-radius:3px!important;background:linear-gradient(180deg,#17191d 0%,#07090c 100%)!important;
+  box-shadow:0 7px 22px #000b, inset 0 1px 0 #ffe7a0!important;color:#fff!important;
+}
+body.theme-golden #bar>.logo{
+  width:100px!important;min-width:100px!important;max-width:100px!important;height:150px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;position:relative!important;
+  flex:none!important;background:linear-gradient(145deg,#24272c,#080a0d)!important;
+  border:0!important;clip-path:none!important;
+}
+body.theme-golden #bar>.logo:first-child{grid-column:1!important;grid-row:1!important}
+body.theme-golden #bar>.logo:last-child{grid-column:5!important;grid-row:1!important}
+body.theme-golden #bar>.logo:before,body.theme-golden #bar>.logo:after{display:none!important}
+body.theme-golden #bar>.logo img,body.theme-golden #bar>.logo .ini{
+  width:82px!important;height:82px!important;max-width:82px!important;max-height:82px!important;
+  border-radius:50%!important;border:3px solid #e9c45c!important;box-shadow:0 0 0 3px #604817,0 3px 12px #000!important;
+}
+body.theme-golden #bar>#bat,body.theme-golden #bar>#bowl{
+  height:150px!important;min-height:150px!important;max-height:150px!important;width:auto!important;
+  max-width:none!important;min-width:0!important;box-sizing:border-box!important;
+  display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:stretch!important;
+  gap:0!important;padding:12px 20px!important;overflow:hidden!important;
+  background:linear-gradient(180deg,#202329,#101216)!important;
+  border-left:1px solid #7c622c!important;border-right:1px solid #7c622c!important;
+}
+body.theme-golden #bar>#bat{grid-column:2!important;grid-row:1!important}
+body.theme-golden #bar>#bowl{grid-column:4!important;grid-row:1!important}
+body.theme-golden #bar>.players .prow{
+  flex:1 1 50%!important;height:50%!important;min-height:0!important;width:100%!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;
+  white-space:nowrap!important;transform:none!important;border-bottom:1px solid #ffffff18!important;
+}
+body.theme-golden #bar>.players .prow:last-child{border-bottom:0!important}
+body.theme-golden #bar>.players .prow .strike{color:#ffd45b!important;font-size:18px!important;margin:0!important}
+body.theme-golden #bar>.players .prow .nm{
+  color:#fff!important;font-size:20px!important;font-weight:800!important;line-height:1.1!important;
+  max-width:245px!important;text-align:center!important;overflow:hidden!important;text-overflow:ellipsis!important;
+}
+body.theme-golden #bar>.players .prow .rb{
+  color:#f4ce65!important;font-size:21px!important;font-weight:900!important;line-height:1!important;
+}
+body.theme-golden #bar>.players .prow .rb small{color:#c9cbd0!important;font-size:13px!important}
+body.theme-golden #bar>.center{
+  grid-column:3!important;grid-row:1!important;position:relative!important;
+  width:760px!important;min-width:760px!important;max-width:760px!important;height:150px!important;
+  min-height:150px!important;max-height:150px!important;box-sizing:border-box!important;
+  display:grid!important;grid-template-columns:1fr!important;grid-template-rows:105px 45px!important;
+  align-items:stretch!important;justify-content:stretch!important;padding:0!important;gap:0!important;
+  background:#0b0d10!important;
+}
+body.theme-golden #bar>.center>.ctop{display:none!important}
+body.theme-golden #bar>.center>.pill{
+  grid-column:1!important;grid-row:1!important;width:100%!important;height:105px!important;
+  min-height:105px!important;max-height:105px!important;margin:0!important;padding:0!important;
+  display:grid!important;grid-template-columns:32% 68%!important;grid-template-rows:105px!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;overflow:hidden!important;
+}
+body.theme-golden #bar>.center .golden-scorebox{
+  display:contents!important;
+}
+body.theme-golden #bar>.center .golden-team-tab{
+  grid-column:1!important;grid-row:1!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  padding:8px!important;box-sizing:border-box!important;overflow:hidden!important;
+  background:linear-gradient(145deg,#b88a27,#725015)!important;color:#fff!important;
+  border-right:2px solid #f0d17a!important;font-size:23px!important;font-weight:950!important;
+  letter-spacing:.8px!important;text-align:center!important;text-transform:uppercase!important;
+}
+body.theme-golden #bar>.center .golden-score-tab{
+  grid-column:2!important;grid-row:1!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  background:linear-gradient(180deg,#22262c,#101216)!important;border:3px solid #d8ad48!important;
+  box-sizing:border-box!important;margin:8px 12px!important;border-radius:3px!important;
+}
+body.theme-golden #bar>.center .golden-score-main{display:flex!important;align-items:center!important;justify-content:center!important;gap:22px!important}
+body.theme-golden #bar>.center .golden-score-main .score{
+  color:#ffdc79!important;font-size:54px!important;line-height:1!important;font-weight:950!important;
+  letter-spacing:1px!important;font-variant-numeric:tabular-nums!important;
+}
+body.theme-golden #bar>.center .golden-score-main .ov{color:#fff!important;font-size:24px!important;font-weight:800!important}
+body.theme-golden #bar>.center>.csub{
+  grid-column:1!important;grid-row:2!important;position:static!important;left:auto!important;right:auto!important;
+  width:100%!important;height:45px!important;min-height:45px!important;max-height:45px!important;
+  margin:0!important;padding:0 14px!important;box-sizing:border-box!important;
+  display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;
+  overflow:hidden!important;white-space:nowrap!important;border:0!important;border-top:2px solid #b48a35!important;
+  border-radius:0!important;background:#171a1f!important;color:#f7e5b6!important;
+  font-size:15px!important;font-weight:800!important;
+}
+body.theme-golden #bar>.center>.csub .broadcast-stats{display:flex!important;align-items:center!important;gap:18px!important;flex:0 0 auto!important}
+body.theme-golden #bar>.center>.csub .broadcast-metric{color:#f6e6bf!important;font-size:16px!important}
+body.theme-golden #bar>.center>.csub .broadcast-metric b{color:#ffd45b!important;font-size:18px!important}
+body.theme-golden #bar>.center>.csub .broadcast-divider{height:22px!important;border-left:1px solid #8c7138!important}
+body.theme-golden #bar>.center>.csub .broadcast-timeline{display:flex!important;align-items:center!important;gap:8px!important;min-width:0!important}
+body.theme-golden #bar>.center>.csub .ticker-balls{display:flex!important;align-items:center!important;gap:5px!important;flex-wrap:nowrap!important}
+body.theme-golden #bar>.center>.csub .ball{display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  flex:0 0 27px!important;width:27px!important;min-width:27px!important;height:27px!important;border-radius:50%!important;
+  background:#3a3e45!important;border:1px solid #9b9da1!important;color:#fff!important;font-size:12px!important}
+body.theme-golden #bar>.center>.csub .ball.four{background:#1767a7!important;border-color:#8bcaff!important}
+body.theme-golden #bar>.center>.csub .ball.six{background:#d69b22!important;border-color:#ffe49a!important;color:#171006!important}
+body.theme-golden #bar>.center>.csub .ball.wkt{background:#b51f31!important;border-color:#ff9ba8!important}
+body.theme-golden #bar.show{transform:none!important}
+@media(max-width:1100px){
+ body.theme-golden #bar{left:2vw!important;width:96vw!important;grid-template-columns:6% 22% 44% 22% 6%!important}
+ body.theme-golden #bar>.logo{width:auto!important;min-width:0!important}
+ body.theme-golden #bar>.center{width:100%!important;min-width:0!important;max-width:none!important}
+ body.theme-golden #bar>#bat,body.theme-golden #bar>#bowl{width:auto!important;padding:8px 5px!important}
+ body.theme-golden #bar>.players .prow .nm{font-size:clamp(11px,1.1vw,20px)!important}
+ body.theme-golden #bar>.players .prow .rb{font-size:clamp(12px,1.15vw,21px)!important}
+ body.theme-golden #bar>.center .golden-team-tab{font-size:clamp(10px,1.2vw,23px)!important}
+ body.theme-golden #bar>.center .golden-score-main .score{font-size:clamp(22px,2.8vw,54px)!important}
+}
+</style>
+
 </head>
 <body>
   <div id="bar">
@@ -4812,7 +4932,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
           ['<span class="broadcast-metric crr">CRR <b>'+rr+'</b></span>',
            '<span class="broadcast-metric">RRR <b>'+esc((d.match_summary||{}).rrr||"—")+'</b></span>']
         ];
-        info=firstPairs[pairIndex];
+        info=firstPairs[0];
       }
 
       var overTimeline=timeline || '<span class="ball dot">·</span>';
