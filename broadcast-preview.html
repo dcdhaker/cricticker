@@ -4306,7 +4306,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       tickerRotationAt=Date.now();
     } else if (Date.now()-tickerRotationAt >= 15000){
       var steps=Math.floor((Date.now()-tickerRotationAt)/15000);
-      tickerRotationIndex=(tickerRotationIndex+steps)%(p.cur>=2?4:3);
+      tickerRotationIndex=(tickerRotationIndex+steps)%(p.cur>=2?5:3);
       tickerRotationAt+=steps*15000;
     }
     // Build meaningful, non-duplicated live metrics. The last-over figure is
@@ -4433,14 +4433,16 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
         // figure paired with one supporting stat, then rotate through all four
         // combinations so no labels compete for the same lower-strip space.
         var chasePairs=[
-          ['<span class="broadcast-metric chase-primary target">TARGET <b>'+chaseTarget+' RUNS</b></span>',
-           '<span class="broadcast-metric chase-crr">CURRENT RUN RATE <b>'+rr+'</b></span>'],
-          ['<span class="broadcast-metric chase-primary target">TARGET <b>'+chaseTarget+' RUNS</b></span>',
-           '<span class="broadcast-metric chase-projected">PROJECTED SCORE <b>'+projected+'</b></span>'],
-          ['<span class="broadcast-metric chase-primary need">NEED <b>'+needRuns+' RUNS IN '+ballsLeft+' BALLS</b></span>',
-           '<span class="broadcast-metric chase-rrr">REQUIRED RUN RATE <b>'+rrr.toFixed(2)+'</b></span>'],
-          ['<span class="broadcast-metric chase-primary need">NEED <b>'+needRuns+' RUNS IN '+ballsLeft+' BALLS</b></span>',
-           '<span class="broadcast-metric chase-last-over">LAST OVER <b>'+chaseLastOverText+'</b></span>']
+          ['<span class="broadcast-metric chase-primary target">TARGET - <b>'+chaseTarget+' RUNS</b></span>',
+           '<span class="broadcast-metric chase-crr">CURRENT RUN RATE - <b>'+rr+'</b></span>'],
+          ['<span class="broadcast-metric chase-primary target">TARGET - <b>'+chaseTarget+' RUNS</b></span>',
+           '<span class="broadcast-metric chase-projected">PROJECTED SCORE - <b>'+projected+'</b></span>'],
+          ['<span class="broadcast-metric chase-primary need">NEED - <b>'+needRuns+' RUNS IN '+ballsLeft+' BALLS</b></span>',
+           '<span class="broadcast-metric chase-rrr">REQUIRED RUN RATE - <b>'+rrr.toFixed(2)+'</b></span>'],
+          ['<span class="broadcast-metric chase-primary need">NEED - <b>'+needRuns+' RUNS IN '+ballsLeft+' BALLS</b></span>',
+           '<span class="broadcast-metric chase-last-over">LAST OVER - <b>'+chaseLastOverText+'</b></span>'],
+          ['<span class="broadcast-metric">TOTAL BOUNDARIES - <b>'+(inningsFours+inningsSixes)+'</b></span>',
+           '<span class="broadcast-metric">4 - <b>'+inningsFours+'</b>, 6 - <b>'+inningsSixes+'</b></span>']
         ];
         info=chasePairs[pairIndex];
         sub.classList.add('chase');
@@ -4464,12 +4466,12 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
         var totalFours=inningsFours;
         var totalSixes=inningsSixes;
         var firstPairs=[
-          ['<span class="broadcast-metric crr">CURRENT RUN RATE <b>'+rr+'</b></span>',
-           '<span class="broadcast-metric">PROJECTED SCORE <b>'+projected+'</b></span>'],
-          ['<span class="broadcast-metric">LAST OVER <b>'+(completedOverTokens.length?lastOverRuns:'—')+'</b></span>',
-           '<span class="broadcast-metric">PARTNERSHIP <b>'+partnership+' - '+balls+'</b></span>'],
-          ['<span class="broadcast-metric">TOTAL BOUNDARIES <b>'+(totalFours+totalSixes)+'</b></span>',
-           '<span class="broadcast-metric">4 - '+totalFours+', 6 - '+totalSixes+'</span>']
+          ['<span class="broadcast-metric crr">CURRENT RUN RATE - <b>'+rr+'</b></span>',
+           '<span class="broadcast-metric">PROJECTED SCORE - <b>'+projected+'</b></span>'],
+          ['<span class="broadcast-metric">LAST OVER - <b>'+(completedOverTokens.length?lastOverRuns:'—')+'</b></span>',
+           '<span class="broadcast-metric">PARTNERSHIP - <b>'+partnership+' RUNS ('+balls+' BALLS)</b></span>'],
+          ['<span class="broadcast-metric">TOTAL BOUNDARIES - <b>'+(totalFours+totalSixes)+'</b></span>',
+           '<span class="broadcast-metric">4 - <b>'+totalFours+'</b>, 6 - <b>'+totalSixes+'</b></span>']
         ];
         info=firstPairs[pairIndex];
       }
@@ -5980,6 +5982,24 @@ body.theme-broadcast #bar>.center>.csub .broadcast-timeline .ticker-balls{
   display:flex!important;flex:1 1 auto!important;min-width:0!important;
   max-width:100%!important;overflow-x:auto!important;overflow-y:hidden!important;
   flex-wrap:nowrap!important;
+}
+</style>
+
+
+<style id="broadcast-stat-tabs-position-format-boundaries-20261224">
+/* First stat begins 15px after the batter panel edge; second begins 10px
+   after the first stat. Broadcast only. */
+body.theme-broadcast #bar>.center>.csub .broadcast-stats{
+  margin-left:15px!important;
+  gap:10px!important;
+  flex:0 0 auto!important;
+  width:max-content!important;
+  max-width:calc(100% - 15px)!important;
+}
+body.theme-broadcast #bar>.center>.csub .broadcast-stats .broadcast-metric{
+  margin:0!important;padding:0!important;flex:0 0 auto!important;
+  max-width:none!important;overflow:visible!important;
+  text-overflow:clip!important;white-space:nowrap!important;
 }
 </style>
 
