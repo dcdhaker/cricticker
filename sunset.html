@@ -137,9 +137,13 @@ html body.theme-sunset #broadcastFX.wicket{animation:sunsetShake .45s .5s 2}
  html body.theme-sunset #scorecard *,html body.theme-sunset #broadcastFX,html body.theme-sunset #broadcastFX *,html body.theme-sunset #broadcastFX *:after{animation:none!important}
 }
 
-/* Unified photographic background for all ticker tabs and the lower strip. */
-html body.theme-sunset{
-  --sunset-photo:url("https://t20leagueschedule.com/_next/static/media/stadium-hero.2c38ea8d.jpg");
+/* One photo only on the ticker strip itself — never on the full screen. */
+html body.theme-sunset #bar{
+  background-image:linear-gradient(rgba(3,12,28,.48),rgba(3,12,28,.62)),url("https://t20leagueschedule.com/_next/static/media/stadium-hero.2c38ea8d.jpg")!important;
+  background-position:center 54%!important;
+  background-size:cover!important;
+  background-repeat:no-repeat!important;
+  background-color:#06132b!important;
 }
 html body.theme-sunset #bar>#logoL,
 html body.theme-sunset #bar>#logoR,
@@ -154,21 +158,19 @@ html body.theme-sunset #bar .ticker-balls .ball,
 html body.theme-sunset #bar .ticker-balls .ball.four,
 html body.theme-sunset #bar .ticker-balls .ball.six,
 html body.theme-sunset #bar .ticker-balls .ball.wkt{
-  background-image:linear-gradient(rgba(3,12,28,.76),rgba(3,12,28,.86)),var(--sunset-photo)!important;
-  background-position:center 54%!important;
-  background-size:cover!important;
-  background-repeat:no-repeat!important;
-  background-color:transparent!important;
-}
-html body.theme-sunset #bar>.center .pill .sc{
   background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
 }
+html body.theme-sunset #bar>.center .pill .sc{background:transparent!important}
 html body.theme-sunset #bar>.center .pill .sc .score,
-html body.theme-sunset #bar>.center .pill .sc .ov{color:#fff!important;text-shadow:0 1px 4px #000!important}
-html body.theme-sunset #bar>.center .pill .ab{color:#fff!important;text-shadow:0 1px 4px #000!important}
+html body.theme-sunset #bar>.center .pill .sc .ov,
+html body.theme-sunset #bar>.center .pill .ab,
 html body.theme-sunset #bar>.csub,
-html body.theme-sunset #bar>.csub>span{color:#fff!important;text-shadow:0 1px 4px #000!important}
-html body.theme-sunset #bar .ticker-balls .ball{color:#fff!important;text-shadow:0 1px 3px #000!important}
+html body.theme-sunset #bar>.csub>span,
+html body.theme-sunset #bar .ticker-balls .ball{
+  color:#fff!important;text-shadow:0 1px 4px #000!important;
+}
 html body.theme-sunset #bar>#logoL,
 html body.theme-sunset #bar>#logoR{border-color:#ffffff30!important}
 html body.theme-sunset #bar>#bat,
