@@ -4270,7 +4270,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     function timelineBallClass(token){
       var u=String(token).trim().toUpperCase();
       var cls=/^W(?:KT|ICKET)?$/.test(u)?"wkt":(/^4(?:LB|B)?$/.test(u)?"four":(/^6(?:LB|B)?$/.test(u)?"six":(/^0$|^·$/.test(u)?"dot":"")));
-      if(u.length>3) cls+=(cls?" ":"")+"ball-long";
+      if(u.length>2) cls+=(cls?" ":"")+"ball-long";
       return cls;
     }
     var timeline = recentTokens.map(function(t){
@@ -6483,5 +6483,18 @@ body.theme-broadcast #bar{
   border:1px solid #21dcff!important;
   border-top:3px solid #21dcff!important;
   box-sizing:border-box!important;
+}
+</style>
+
+ 
+<style id="broadcast-timeline-centered-and-three-char-labels-20261224">
+/* Center the over within its fixed timeline slot instead of pinning it to the left. */
+body.theme-broadcast #bar>.center>.csub .broadcast-timeline .ticker-balls{
+  justify-content:center!important;
+}
+/* Three-character labels such as OWD also use the compact long-label type. */
+body.theme-broadcast #bar .broadcast-timeline .ball.ball-long{
+  font-size:clamp(8px,.55vw,11px)!important;
+  letter-spacing:-.45px!important;
 }
 </style>
