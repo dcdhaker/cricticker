@@ -4499,6 +4499,12 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
         (sub.classList.contains('chase') ? '<span class="need-line">'+secondary+'</span><span class="rrr-line">RRR '+esc(chaseSnapshot.rrr)+'</span>' : secondary) + '</span>' +
         '<span class="ticker-timeline"><b>TIMELINE</b><span class="ticker-balls">'+(timeline || '<i class="no-balls">Waiting for ball data</i>')+'</span></span>';
     }
+
+    // Keep every delivery in the timeline; show the newest circles at the right edge
+    // while allowing the full row to be explored horizontally.
+    var timelineViewport = sub.querySelector('.broadcast-timeline .ticker-balls');
+    if (timelineViewport) timelineViewport.scrollLeft = timelineViewport.scrollWidth;
+
     bar.classList.add("show");
     hasRendered=true;
   }
@@ -6591,5 +6597,41 @@ body.theme-broadcast #bar>#bat .prow .rb{
 body.theme-broadcast #bar>#bat .prow .rb small{
   font-size:inherit!important;
   line-height:inherit!important;
+}
+</style>
+
+
+<style id="broadcast-timeline-full-width-scroll-to-rrr-edge-20261224">
+/* Use all remaining lower-strip width for the timeline, up to the RRR tab's right edge.
+   Keep every 33px delivery circle; overflow scrolls horizontally instead of hiding balls. */
+body.theme-broadcast #bar>.center>.csub .broadcast-timeline{
+  display:flex!important;
+  flex:1 1 auto!important;
+  width:0!important;
+  min-width:0!important;
+  max-width:none!important;
+  overflow:hidden!important;
+  margin-left:0!important;
+}
+body.theme-broadcast #bar>.center>.csub .broadcast-timeline .ticker-balls{
+  display:flex!important;
+  flex:1 1 auto!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+  overflow-x:auto!important;
+  overflow-y:visible!important;
+  justify-content:flex-start!important;
+  flex-wrap:nowrap!important;
+  gap:5px!important;
+  scrollbar-width:none!important;
+  -ms-overflow-style:none!important;
+}
+body.theme-broadcast #bar>.center>.csub .broadcast-timeline .ticker-balls::-webkit-scrollbar{
+  display:none!important;
+}
+body.theme-broadcast #bar>.center>.csub .broadcast-timeline .ticker-balls .ball{
+  flex:0 0 33px!important;
 }
 </style>
