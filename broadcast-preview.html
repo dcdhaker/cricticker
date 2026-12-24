@@ -4387,7 +4387,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       if(!isFinite(maxOvers)||maxOvers<=0)maxOvers=20;
       var projected=Math.round((parseFloat(rr)||0)*maxOvers);
       var info=[];
-      var pairIndex=tickerRotationIndex%(p.cur>=2?2:3);
+      var pairIndex=tickerRotationIndex%(p.cur>=2?5:3);
       if(p.cur>=2){
         // Find the actual first-innings total from the team batting first.
         // Do not assume innings[0] is always the first innings in feed order.
@@ -4430,7 +4430,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
         },0);
         var chaseLastOverText=chaseCompletedOverTokens.length?chaseLastOverRuns+' RUNS':'—';
         // Show exactly two metrics at a time. Keep each primary chase
-        // figure paired with one supporting stat, then rotate through all four
+        // figure paired with one supporting stat, then rotate through all five
         // combinations so no labels compete for the same lower-strip space.
         var chasePairs=[
           ['<span class="broadcast-metric chase-primary target">TARGET - <b>'+chaseTarget+' RUNS</b></span>',
@@ -6003,8 +6003,6 @@ body.theme-broadcast #bar>.center>.csub .broadcast-stats .broadcast-metric{
 }
 </style>
 
-</body>
-</html>
 
 
 <style id="broadcast-score-border-right-reduce-10px-20261223">
@@ -6606,3 +6604,6 @@ body.theme-broadcast #bar>.center>.csub .broadcast-timeline .ticker-balls{
   direction:ltr!important;
 }
 </style>
+
+</body>
+</html>
