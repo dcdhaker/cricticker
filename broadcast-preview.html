@@ -4008,7 +4008,6 @@ body.theme-broadcast #bar>#bowl .prow{
 var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
 
   var q       = new URLSearchParams(location.search);
-  if ((q.get("theme")||"").toLowerCase()==="golden") { location.replace("golden.html"+location.search); return; }
   var matchId = q.get("id") || "25801383";
   // Broadcast keeps each batter in a stable visual row; strike status is tracked separately.
   var broadcastBattingSlots = [null,null];
