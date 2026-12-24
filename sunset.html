@@ -53,6 +53,8 @@ html body #broadcastFX.wicket{animation:shake .45s .5s 2}
 <script>
 (function(){
   var themeCss=document.querySelector("style").textContent;
+  var params=new URLSearchParams(location.search);params.set("theme","sunset");
+  history.replaceState(null,"",location.pathname+"?"+params.toString()+location.hash);
   fetch("ticker.html",{cache:"no-store"}).then(function(r){
     if(!r.ok) throw new Error("ticker.html load nahi hua: "+r.status);
     return r.text();
