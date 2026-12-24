@@ -3991,6 +3991,16 @@ body.theme-broadcast #bar>#bowl .prow{
   position:relative!important;top:2px!important;
 }
 </style>
+
+<style id="broadcast-hide-second-innings-rate-tabs-20261224">
+/* Hide both chase run-rate labels in Broadcast only. */
+body.theme-broadcast #bar .broadcast-metric.chase-rate,
+body.theme-broadcast #bar .broadcast-metric.chase-rate.rrr,
+body.theme-broadcast #bar .broadcast-metric.chase-rate.crr{
+  display:none!important;
+  visibility:hidden!important;
+}
+</style>
 </head>
 <body>
   <div id="bar">
@@ -6007,12 +6017,6 @@ body.theme-broadcast #bar>.center>.csub .broadcast-stats .broadcast-metric.chase
 </style>
 
 
-<style id="broadcast-hide-second-innings-rate-tabs-20261224">
-/* Remove the second-innings Required Run Rate and Current Run Rate tabs from Broadcast. */
-body.theme-broadcast #bar .broadcast-metric.chase-rate{
-  display:none!important;
-}
-</style>
 
 </body>
 </html>
