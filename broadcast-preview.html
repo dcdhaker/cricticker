@@ -5945,6 +5945,44 @@ body.theme-broadcast #bar>.center .broadcast-scorebox{
   box-sizing:border-box!important;
 }
 </style>
+
+<style id="broadcast-two-metrics-no-overlap-final-20261224">
+/* Final Broadcast-only layout: exactly two stat tabs, with the timeline using
+   only the space left over. Metrics stay in normal flex flow and never overlap. */
+body.theme-broadcast #bar>.center>.csub{
+  display:flex!important;flex-wrap:nowrap!important;align-items:center!important;
+  justify-content:flex-start!important;gap:clamp(6px,.55vw,10px)!important;
+  min-width:0!important;overflow:hidden!important;
+}
+body.theme-broadcast #bar>.center>.csub .broadcast-stats{
+  display:inline-flex!important;flex:0 0 auto!important;
+  width:auto!important;min-width:0!important;max-width:65%!important;
+  justify-content:flex-start!important;align-items:center!important;
+  gap:clamp(6px,.55vw,10px)!important;overflow:hidden!important;
+  white-space:nowrap!important;transform:none!important;
+}
+body.theme-broadcast #bar>.center>.csub .broadcast-stats .broadcast-metric{
+  display:inline-flex!important;position:static!important;
+  flex:0 0 auto!important;width:auto!important;min-width:0!important;
+  max-width:none!important;margin:0!important;padding:0!important;
+  white-space:nowrap!important;overflow:visible!important;
+  transform:none!important;
+}
+body.theme-broadcast #bar>.center>.csub .broadcast-stats .broadcast-divider{
+  display:none!important;
+}
+body.theme-broadcast #bar>.center>.csub .broadcast-timeline{
+  display:flex!important;flex:1 1 0!important;width:0!important;
+  min-width:0!important;max-width:none!important;overflow:hidden!important;
+  margin:0!important;
+}
+body.theme-broadcast #bar>.center>.csub .broadcast-timeline .ticker-balls{
+  display:flex!important;flex:1 1 auto!important;min-width:0!important;
+  max-width:100%!important;overflow-x:auto!important;overflow-y:hidden!important;
+  flex-wrap:nowrap!important;
+}
+</style>
+
 </body>
 </html>
 
