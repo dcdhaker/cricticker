@@ -2999,9 +2999,17 @@
 
   /* Broadcast live stats: compact sequence with flexible room for the ball timeline. */
   body.theme-broadcast #bar .broadcast-stats{
-    display:inline-flex!important;align-items:center!important;justify-content:center!important;
-    flex:0 1 auto!important;min-width:0!important;max-width:100%!important;
+    display:inline-flex!important;align-items:center!important;justify-content:flex-start!important;
+    flex:0 1 auto!important;width:auto!important;min-width:0!important;max-width:100%!important;
     gap:clamp(3px,.35vw,7px)!important;white-space:nowrap!important;overflow:hidden!important;
+  }
+  body.theme-broadcast #bar .broadcast-stats .broadcast-metric{
+    display:inline-flex!important;align-items:center!important;justify-content:flex-start!important;
+    flex:0 1 auto!important;min-width:0!important;max-width:50%!important;
+    white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+  }
+  body.theme-broadcast #bar .broadcast-stats .broadcast-divider{
+    display:none!important;
   }
   body.theme-broadcast #bar .broadcast-metric{
     display:inline-flex!important;align-items:center!important;gap:3px!important;
@@ -4298,7 +4306,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       tickerRotationAt=Date.now();
     } else if (Date.now()-tickerRotationAt >= 15000){
       var steps=Math.floor((Date.now()-tickerRotationAt)/15000);
-      tickerRotationIndex=(tickerRotationIndex+steps)%(p.cur>=2?2:3);
+      tickerRotationIndex=(tickerRotationIndex+steps)%(p.cur>=2?4:3);
       tickerRotationAt+=steps*15000;
     }
     // Build meaningful, non-duplicated live metrics. The last-over figure is
@@ -4421,12 +4429,17 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
           return sum;
         },0);
         var chaseLastOverText=chaseCompletedOverTokens.length?chaseLastOverRuns+' RUNS':'—';
+        // Show exactly two metrics at a time. Keep each primary chase
+        // figure paired with one supporting stat, then rotate through all four
+        // combinations so no labels compete for the same lower-strip space.
         var chasePairs=[
           ['<span class="broadcast-metric chase-primary target">TARGET <b>'+chaseTarget+' RUNS</b></span>',
-           '<span class="broadcast-metric chase-crr">CURRENT RUN RATE <b>'+rr+'</b></span>',
+           '<span class="broadcast-metric chase-crr">CURRENT RUN RATE <b>'+rr+'</b></span>'],
+          ['<span class="broadcast-metric chase-primary target">TARGET <b>'+chaseTarget+' RUNS</b></span>',
            '<span class="broadcast-metric chase-projected">PROJECTED SCORE <b>'+projected+'</b></span>'],
           ['<span class="broadcast-metric chase-primary need">NEED <b>'+needRuns+' RUNS IN '+ballsLeft+' BALLS</b></span>',
-           '<span class="broadcast-metric chase-rrr">REQUIRED RUN RATE <b>'+rrr.toFixed(2)+'</b></span>',
+           '<span class="broadcast-metric chase-rrr">REQUIRED RUN RATE <b>'+rrr.toFixed(2)+'</b></span>'],
+          ['<span class="broadcast-metric chase-primary need">NEED <b>'+needRuns+' RUNS IN '+ballsLeft+' BALLS</b></span>',
            '<span class="broadcast-metric chase-last-over">LAST OVER <b>'+chaseLastOverText+'</b></span>']
         ];
         info=chasePairs[pairIndex];
