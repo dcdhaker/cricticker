@@ -5926,9 +5926,10 @@ body.theme-broadcast #bar>.center .broadcast-scorebox{
 }
 /* Make only CRR/RRR/other stat labels easier to read; leave timeline untouched. */
 body.theme-broadcast #bar>.center>.csub .broadcast-metric{
-  font-size:clamp(9px,.75vw,12px)!important;
+  font-size:calc(clamp(9px,.75vw,12px) + 2px)!important;
   line-height:1.25!important;
   overflow:visible!important;
+  align-items:center!important;
 }
 body.theme-broadcast #bar>.center>.csub .broadcast-metric b{
   line-height:1.25!important;
@@ -5960,7 +5961,8 @@ body.theme-broadcast #bar>.center>.csub .broadcast-stats{
   flex:0 0 auto!important;flex-direction:row!important;
   width:max-content!important;min-width:max-content!important;max-width:none!important;
   justify-content:flex-start!important;align-items:center!important;
-  margin:0!important;padding:0!important;gap:10px!important;
+  align-self:center!important;height:auto!important;min-height:0!important;
+  margin:0!important;padding:0!important;gap:7%!important;
   overflow:visible!important;white-space:nowrap!important;transform:none!important;
 }
 body.theme-broadcast #bar>.center>.csub .broadcast-stats .broadcast-metric{
@@ -6526,6 +6528,11 @@ body.theme-broadcast #bar>.center>.csub .broadcast-timeline{
   align-self:flex-end!important;
   box-sizing:border-box!important;
   display:flex!important;align-items:center!important;
+}
+body.theme-broadcast #bar>.center>.csub .broadcast-stats{
+  align-self:center!important;
+  height:auto!important;min-height:0!important;
+  justify-content:flex-start!important;
 }
 body.theme-broadcast #bar>.center>.csub .broadcast-timeline .ticker-balls{
   height:100%!important;align-items:center!important;
