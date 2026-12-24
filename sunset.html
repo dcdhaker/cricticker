@@ -137,10 +137,10 @@ html body.theme-sunset #broadcastFX.wicket{animation:sunsetShake .45s .5s 2}
  html body.theme-sunset #scorecard *,html body.theme-sunset #broadcastFX,html body.theme-sunset #broadcastFX *,html body.theme-sunset #broadcastFX *:after{animation:none!important}
 }
 
-/* One photo only on the ticker strip itself — never on the full screen. */
+/* New stadium photograph on the strip only; remove every vertical separator. */
 html body.theme-sunset #bar{
-  background-image:linear-gradient(rgba(3,12,28,.48),rgba(3,12,28,.62)),url("https://t20leagueschedule.com/_next/static/media/stadium-hero.2c38ea8d.jpg")!important;
-  background-position:center 54%!important;
+  background-image:linear-gradient(90deg,rgba(2,10,25,.68),rgba(2,10,25,.38) 48%,rgba(2,10,25,.68)),url("https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=2400&q=85")!important;
+  background-position:center 52%!important;
   background-size:cover!important;
   background-repeat:no-repeat!important;
   background-color:#06132b!important;
@@ -161,6 +161,14 @@ html body.theme-sunset #bar .ticker-balls .ball.wkt{
   background:transparent!important;
   background-color:transparent!important;
   background-image:none!important;
+  border-left:0!important;
+  border-right:0!important;
+}
+html body.theme-sunset #bar *,
+html body.theme-sunset #bar *:before,
+html body.theme-sunset #bar *:after{
+  border-left:0!important;
+  border-right:0!important;
 }
 html body.theme-sunset #bar>.center .pill .sc{background:transparent!important}
 html body.theme-sunset #bar>.center .pill .sc .score,
@@ -171,12 +179,6 @@ html body.theme-sunset #bar>.csub>span,
 html body.theme-sunset #bar .ticker-balls .ball{
   color:#fff!important;text-shadow:0 1px 4px #000!important;
 }
-html body.theme-sunset #bar>#logoL,
-html body.theme-sunset #bar>#logoR{border-color:#ffffff30!important}
-html body.theme-sunset #bar>#bat,
-html body.theme-sunset #bar>#bowl,
-html body.theme-sunset #bar>.center,
-html body.theme-sunset #bar>.csub{border-color:#ffffff28!important}
 
 </style>
 </head>
