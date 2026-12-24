@@ -3756,14 +3756,12 @@
     white-space:nowrap!important;
   }
   /* Keep Target/Need and both rate labels flush to the left edge, with one font size. */
-  body.theme-broadcast #bar .broadcast-metric.chase-primary,
-  body.theme-broadcast #bar .broadcast-metric.chase-rate{
+  body.theme-broadcast #bar .broadcast-metric.chase-primary{
     justify-content:flex-start!important;align-items:flex-start!important;
     text-align:left!important;padding-left:0!important;margin-left:0!important;
     font-size:clamp(7px,.62vw,9px)!important;
   }
-  body.theme-broadcast #bar .broadcast-metric.chase-primary b,
-  body.theme-broadcast #bar .broadcast-metric.chase-rate b{
+  body.theme-broadcast #bar .broadcast-metric.chase-primary b{
     font-size:1em!important;
   }
   /* Give the centre stats/timeline lane more width to stop ball overlap. */
@@ -3775,24 +3773,6 @@
   }
 
 
-  /* Broadcast chase-rate labels: let the full Required/Current Run Rate pair fit
-     without forcing the timeline over it or clipping the label text. */
-  body.theme-broadcast #bar>.csub{
-    gap:clamp(4px,.55vw,9px)!important;
-  }
-  body.theme-broadcast #bar .broadcast-stats{
-    width:auto!important;max-width:64%!important;min-width:0!important;
-    flex:0 1 auto!important;overflow:visible!important;
-    transform:translateX(-4px)!important;
-  }
-  body.theme-broadcast #bar .broadcast-stats .broadcast-metric.chase-rate{
-    flex:0 1 auto!important;min-width:0!important;max-width:100%!important;
-    font-size:clamp(6px,.58vw,9px)!important;letter-spacing:-.12px!important;
-    gap:2px!important;white-space:nowrap!important;
-  }
-  body.theme-broadcast #bar .broadcast-timeline{
-    flex:1 1 0!important;min-width:0!important;max-width:none!important;
-  }
   /* Broadcast: align rotating Current Run Rate / Projected Score and other
      paired stats to the same left edge as Target / Need Runs. */
   body.theme-broadcast #bar .broadcast-stats{
@@ -3851,31 +3831,6 @@
   body.theme-dark.match-end::before{
     background-image:linear-gradient(180deg,rgba(2,7,18,.42),rgba(2,7,18,.76)),url("https://commons.wikimedia.org/wiki/Special:FilePath/Rajiv_Gandhi_International_Cricket_Stadium.jpg?width=1920");
     background-color:#050b15;
-  }
-
-  /* Final Broadcast chase-rate fit: reserve intrinsic width for both complete labels;
-     timeline yields space instead of squeezing or clipping the words. */
-  body.theme-broadcast #bar>.csub{
-    display:flex!important;flex-direction:row!important;align-items:center!important;
-    gap:6px!important;overflow:hidden!important;
-  }
-  body.theme-broadcast #bar>.csub .broadcast-stats{
-    display:inline-flex!important;flex:0 0 max-content!important;
-    width:max-content!important;max-width:none!important;min-width:max-content!important;
-    gap:7px!important;overflow:visible!important;transform:translateX(-4px)!important;
-  }
-  body.theme-broadcast #bar>.csub .broadcast-stats .broadcast-metric.chase-rate{
-    display:inline-flex!important;flex:0 0 auto!important;width:max-content!important;
-    max-width:none!important;min-width:max-content!important;
-    font-size:8px!important;letter-spacing:-.15px!important;gap:2px!important;
-    white-space:nowrap!important;overflow:visible!important;
-  }
-  body.theme-broadcast #bar>.csub .broadcast-stats .broadcast-metric.chase-rate b{
-    flex:0 0 auto!important;white-space:nowrap!important;
-  }
-  body.theme-broadcast #bar>.csub .broadcast-timeline{
-    flex:1 1 0!important;width:auto!important;min-width:0!important;
-    max-width:none!important;overflow:hidden!important;
   }
 
   /* Broadcast lower strip: size each rotating stat tab to its full label,
@@ -3989,16 +3944,6 @@ body.theme-broadcast #bar>#bat .prow{
 }
 body.theme-broadcast #bar>#bowl .prow{
   position:relative!important;top:2px!important;
-}
-</style>
-
-<style id="broadcast-hide-second-innings-rate-tabs-20261224">
-/* Hide both chase run-rate labels in Broadcast only. */
-body.theme-broadcast #bar .broadcast-metric.chase-rate,
-body.theme-broadcast #bar .broadcast-metric.chase-rate.rrr,
-body.theme-broadcast #bar .broadcast-metric.chase-rate.crr{
-  display:none!important;
-  visibility:hidden!important;
 }
 </style>
 </head>
@@ -4468,11 +4413,27 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
         if(ballsLeft===null) ballsLeft=Math.max(0,totalBalls-legalBalls);
         var rrr=ballsLeft>0?(needRuns*6/ballsLeft):0;
         if(ms.rrr!=null && ms.rrr!=="") rrr=parseFloat(ms.rrr)||rrr;
+        var chaseOverParts=String(d.recent_over||'').split('|').map(function(x){return x.trim();}).filter(Boolean);
+        var chaseBallsInCurrentOver=oversToBalls(ov)%6;
+        var chaseCompletedOverTokens=[];
+        if(chaseOverParts.length){
+          var chaseCompletedSegment=(chaseBallsInCurrentOver>0 && chaseOverParts.length>1)?chaseOverParts[chaseOverParts.length-2]:chaseOverParts[chaseOverParts.length-1];
+          if(chaseCompletedSegment && (completedOvers>0 || chaseBallsInCurrentOver>0)) chaseCompletedOverTokens=chaseCompletedSegment.split(/\s+/).filter(Boolean);
+        }
+        var chaseLastOverRuns=chaseCompletedOverTokens.reduce(function(sum,t){
+          var u=String(t).toUpperCase(),m=u.match(/^(\d+)/);
+          if(m) return sum+(parseInt(m[1],10)||0);
+          if(u==='WD'||u==='NB'||u==='WIDE'||u==='NOBALL') return sum+1;
+          return sum;
+        },0);
+        var chaseLastOverText=chaseCompletedOverTokens.length?chaseLastOverRuns+' RUNS':'—';
         var chasePairs=[
           ['<span class="broadcast-metric chase-primary target">TARGET <b>'+chaseTarget+' RUNS</b></span>',
-           '<span class="broadcast-metric chase-primary need">NEED <b>'+needRuns+' RUNS IN '+ballsLeft+' BALLS</b></span>'],
-          ['<span class="broadcast-metric chase-rate rrr">REQUIRED RUN RATE <b>'+rrr.toFixed(2)+'</b></span>',
-           '<span class="broadcast-metric chase-rate crr">CURRENT RUN RATE <b>'+rr+'</b></span>']
+           '<span class="broadcast-metric chase-crr">CURRENT RUN RATE <b>'+rr+'</b></span>',
+           '<span class="broadcast-metric chase-projected">PROJECTED SCORE <b>'+projected+'</b></span>'],
+          ['<span class="broadcast-metric chase-primary need">NEED <b>'+needRuns+' RUNS IN '+ballsLeft+' BALLS</b></span>',
+           '<span class="broadcast-metric chase-rrr">REQUIRED RUN RATE <b>'+rrr.toFixed(2)+'</b></span>',
+           '<span class="broadcast-metric chase-last-over">LAST OVER <b>'+chaseLastOverText+'</b></span>']
         ];
         info=chasePairs[pairIndex];
         sub.classList.add('chase');
@@ -5977,47 +5938,6 @@ body.theme-broadcast #bar>.center .broadcast-scorebox{
   box-sizing:border-box!important;
 }
 </style>
-
-
-
-<style id="broadcast-rate-tabs-start-after-batter-20261224">
-/* Start the lower run-rate tabs at the exact left edge of the center lane,
-   immediately after the left batsman panel ends. */
-body.theme-broadcast #bar>.center>.csub{
-  grid-column:1 / -1!important;
-  width:100%!important;
-  margin-left:0!important;
-  padding-left:0!important;
-  box-sizing:border-box!important;
-}
-body.theme-broadcast #bar>.center>.csub>.broadcast-stats{
-  margin-left:0!important;
-  transform:none!important;
-}
-</style>
-
-
-<style id="broadcast-second-innings-rate-tabs-align-after-batters-20261224">
-/* In the rotating second-innings rate state, start both rate labels immediately
-   after the batter panel rather than anchoring them against the far-right edge. */
-body.theme-broadcast #bar>.center>.csub .broadcast-stats:has(.broadcast-metric.chase-rate){
-  margin-left:0!important;
-  justify-content:flex-start!important;
-}
-body.theme-broadcast #bar>.center>.csub .broadcast-stats .broadcast-metric.chase-rate{
-  position:static!important;
-  left:auto!important;
-  margin-left:0!important;
-  flex:0 0 50%!important;
-  width:50%!important;
-  min-width:0!important;
-  max-width:50%!important;
-  box-sizing:border-box!important;
-}
-</style>
-
-
-
 </body>
 </html>
 
@@ -6136,24 +6056,6 @@ body.theme-broadcast #bar>.center .broadcast-side-team{
 body.theme-broadcast #bar>.center .broadcast-side-team-left{left:15px!important;text-align:left!important;}
 body.theme-broadcast #bar>.center .broadcast-side-team-right{right:15px!important;text-align:right!important;}
 </style>
-
-
-<style id="broadcast-crr-rrr-width-position-refine-20261223">
-/* Broadcast only: shift CRR 15px left and widen the CRR/RRR metric tabs by 5px each. */
-body.theme-broadcast #bar>.center>.csub .broadcast-metric.crr{
-  position:relative!important;
-  left:-15px!important;
-  flex:0 0 calc(50% + 5px)!important;
-  width:calc(50% + 5px)!important;
-  max-width:calc(50% + 5px)!important;
-}
-body.theme-broadcast #bar>.center>.csub .broadcast-metric.rrr{
-  flex:0 0 calc(50% + 5px)!important;
-  width:calc(50% + 5px)!important;
-  max-width:calc(50% + 5px)!important;
-}
-</style>
-
 <style id="broadcast-timeline-round-balls-20261223">
 /* Broadcast timeline: six-ball rhythm, full-size non-shrinking round markers. */
 body.theme-broadcast #bar .broadcast-timeline .ticker-balls{
@@ -6565,16 +6467,8 @@ body.theme-broadcast #bar .broadcast-timeline .ball.ball-long{
   letter-spacing:-.45px!important;
 }
 </style>
-
-
-<style id="broadcast-rate-timeline-tabs-refine-20261224">
-/* Current-run-rate panel: gain 4px toward the left so its label/value are not clipped. */
-body.theme-broadcast #bar>.center>.csub .broadcast-stats .broadcast-metric.chase-rate{
-  margin-left:-4px!important;
-  width:calc(100% + 4px)!important;
-  max-width:calc(100% + 4px)!important;
-}
-/* Extend the timeline tab itself 3px downward, keeping its contents vertically centered. */
+<style id="broadcast-timeline-height-alignment-20261224">
+/* Keep the lower delivery timeline vertically aligned with the stat row. */
 body.theme-broadcast #bar>.center>.csub .broadcast-timeline{
   height:calc(100% + 3px)!important;
   min-height:calc(100% + 3px)!important;
@@ -6582,61 +6476,14 @@ body.theme-broadcast #bar>.center>.csub .broadcast-timeline{
   display:flex!important;align-items:center!important;
 }
 body.theme-broadcast #bar>.center>.csub .broadcast-timeline .ticker-balls{
-  height:100%!important;min-height:100%!important;
-  align-items:center!important;
-}
-/* CRR and RRR tabs: 3px extra height, vertically centered content, and +5px text. */
-body.theme-broadcast #bar>.center>.csub .broadcast-metric.crr,
-body.theme-broadcast #bar>.center>.csub .broadcast-metric.rrr{
-  height:calc(100% + 3px)!important;
-  min-height:calc(100% + 3px)!important;
-  align-self:flex-end!important;
-  display:flex!important;align-items:center!important;
-  justify-content:center!important;
-  box-sizing:border-box!important;
-  font-size:calc(clamp(7px,.62vw,9px) + 5px)!important;
-  line-height:1!important;
-}
-body.theme-broadcast #bar>.center>.csub .broadcast-metric.crr *,
-body.theme-broadcast #bar>.center>.csub .broadcast-metric.rrr *{
-  font-size:inherit!important;line-height:1!important;
+  height:100%!important;min-height:100%!important;align-items:center!important;
 }
 </style>
-
-
-<style id="broadcast-rate-sequences-and-lower-tabs-final-20261224">
-/* Current Run Rate: add another 3px of usable width on the left for every rotating sequence state. */
-body.theme-broadcast #bar>.center>.csub .broadcast-stats{
-  width:calc(100% + 3px)!important;
-  max-width:calc(100% + 3px)!important;
-  overflow:visible!important;
-}
-body.theme-broadcast #bar>.center>.csub .broadcast-stats .broadcast-metric.chase-rate{
-  position:relative!important;left:-3px!important;
-  width:calc(100% + 3px)!important;
-  min-width:calc(100% + 3px)!important;
-  max-width:calc(100% + 3px)!important;
-  flex:0 0 calc(100% + 3px)!important;
-  overflow:visible!important;
-}
-/* All rotating CRR/RRR sequence states inherit the same larger font as the CRR tab. */
-body.theme-broadcast #bar>.center>.csub .broadcast-metric.chase-rate,
-body.theme-broadcast #bar>.center>.csub .broadcast-metric.chase-rate *,
-body.theme-broadcast #bar>.center>.csub .broadcast-metric.crr,
-body.theme-broadcast #bar>.center>.csub .broadcast-metric.crr *,
-body.theme-broadcast #bar>.center>.csub .broadcast-metric.rrr,
-body.theme-broadcast #bar>.center>.csub .broadcast-metric.rrr *{
-  font-size:calc(clamp(7px,.62vw,9px) + 5px)!important;
-  line-height:1!important;
-}
-/* Extend each of the three lower tabs 3px downward; keep text and balls centered vertically. */
-body.theme-broadcast #bar>.center>.csub{
-  align-items:stretch!important;
-}
+<style id="broadcast-lower-tabs-height-alignment-20261224">
+/* Keep stat tabs and the delivery timeline on the same lower-row height. */
+body.theme-broadcast #bar>.center>.csub{align-items:stretch!important;}
 body.theme-broadcast #bar>.center>.csub .broadcast-stats,
-body.theme-broadcast #bar>.center>.csub .broadcast-timeline,
-body.theme-broadcast #bar>.center>.csub .broadcast-metric.crr,
-body.theme-broadcast #bar>.center>.csub .broadcast-metric.rrr{
+body.theme-broadcast #bar>.center>.csub .broadcast-timeline{
   height:calc(100% + 3px)!important;
   min-height:calc(100% + 3px)!important;
   align-self:flex-end!important;
@@ -6647,8 +6494,6 @@ body.theme-broadcast #bar>.center>.csub .broadcast-timeline .ticker-balls{
   height:100%!important;align-items:center!important;
 }
 </style>
-
-
 <style id="broadcast-batter-runs-and-balls-size-20261224">
 /* Move both batter run figures 5px toward their names. */
 body.theme-broadcast #bar>#bat .prow .rb{
