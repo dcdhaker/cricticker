@@ -4809,12 +4809,8 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
         var totalFours=inningsFours;
         var totalSixes=inningsSixes;
         var firstPairs=[
-          ['<span class="broadcast-metric crr">CURRENT RUN RATE <b>'+rr+'</b></span>',
-           '<span class="broadcast-metric">PROJECTED SCORE <b>'+projected+'</b></span>'],
-          ['<span class="broadcast-metric">LAST OVER <b>'+(completedOverTokens.length?lastOverRuns:'—')+'</b></span>',
-           '<span class="broadcast-metric">PARTNERSHIP <b>'+partnership+' - '+balls+'</b></span>'],
-          ['<span class="broadcast-metric">TOTAL BOUNDARIES <b>'+(totalFours+totalSixes)+'</b></span>',
-           '<span class="broadcast-metric">4 - '+totalFours+', 6 - '+totalSixes+'</span>']
+          ['<span class="broadcast-metric crr">CRR <b>'+rr+'</b></span>',
+           '<span class="broadcast-metric">RRR <b>'+esc((d.match_summary||{}).rrr||"—")+'</b></span>']
         ];
         info=firstPairs[pairIndex];
       }
