@@ -4298,16 +4298,16 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     }
     if(partnership===null) partnership=0;
     if(balls===null) balls=0;
-    // Give every rotating ticker table 15 seconds, and restart at TARGET
+    // Give every rotating ticker table 10 seconds, and restart at TARGET
     // when the match moves into the chase innings.
     if(tickerRotationInning!==p.cur){
       tickerRotationInning=p.cur;
       tickerRotationIndex=0;
       tickerRotationAt=Date.now();
-    } else if (Date.now()-tickerRotationAt >= 15000){
-      var steps=Math.floor((Date.now()-tickerRotationAt)/15000);
-      tickerRotationIndex=(tickerRotationIndex+steps)%(p.cur>=2?5:3);
-      tickerRotationAt+=steps*15000;
+    } else if (Date.now()-tickerRotationAt >= 10000){
+      var steps=Math.floor((Date.now()-tickerRotationAt)/10000);
+      tickerRotationIndex=(tickerRotationIndex+steps)%(p.cur>=2?4:3);
+      tickerRotationAt+=steps*10000;
     }
     // Build meaningful, non-duplicated live metrics. The last-over figure is
     // taken from the most recent completed segment of recent_over (when present).
@@ -4385,9 +4385,8 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       var currentRuns=parseInt(bi.total_run||0,10)||0;
       var maxOvers=getMaxOvers(d);
       if(!isFinite(maxOvers)||maxOvers<=0)maxOvers=20;
-      var projected=Math.round((parseFloat(rr)||0)*maxOvers);
       var info=[];
-      var pairIndex=tickerRotationIndex%(p.cur>=2?5:3);
+      var pairIndex=tickerRotationIndex%(p.cur>=2?4:3);
       if(p.cur>=2){
         // Find the actual first-innings total from the team batting first.
         // Do not assume innings[0] is always the first innings in feed order.
@@ -4430,7 +4429,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
         },0);
         var chaseLastOverText=chaseCompletedOverTokens.length?chaseLastOverRuns+' RUNS':'—';
         // Show exactly two metrics at a time. Keep each primary chase
-        // figure paired with one supporting stat, then rotate through all five
+        // figure paired with one supporting stat, then rotate through all four
         // combinations so no labels compete for the same lower-strip space.
         var chasePairs=[
           ['<span class="broadcast-metric chase-primary target">TARGET - <b>'+chaseTarget+' RUNS</b></span>',
@@ -5952,22 +5951,24 @@ body.theme-broadcast #bar>.center .broadcast-scorebox{
 /* Final Broadcast-only layout: exactly two stat tabs, with the timeline using
    only the space left over. Metrics stay in normal flex flow and never overlap. */
 body.theme-broadcast #bar>.center>.csub{
-  display:flex!important;flex-wrap:nowrap!important;align-items:center!important;
-  justify-content:flex-start!important;gap:clamp(6px,.55vw,10px)!important;
+  display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+  align-items:center!important;justify-content:flex-start!important;gap:0!important;
+  padding:0!important;padding-right:0!important;box-sizing:border-box!important;
   min-width:0!important;overflow:hidden!important;
 }
 body.theme-broadcast #bar>.center>.csub .broadcast-stats{
-  display:inline-flex!important;flex:0 0 auto!important;
-  width:auto!important;min-width:0!important;max-width:65%!important;
+  display:flex!important;position:relative!important;left:-20%!important;
+  flex:0 0 auto!important;flex-direction:row!important;
+  width:max-content!important;min-width:max-content!important;max-width:none!important;
   justify-content:flex-start!important;align-items:center!important;
-  gap:clamp(6px,.55vw,10px)!important;overflow:hidden!important;
-  white-space:nowrap!important;transform:none!important;
+  margin:0!important;padding:0!important;gap:10px!important;
+  overflow:visible!important;white-space:nowrap!important;transform:none!important;
 }
 body.theme-broadcast #bar>.center>.csub .broadcast-stats .broadcast-metric{
   display:inline-flex!important;position:static!important;
-  flex:0 0 auto!important;width:auto!important;min-width:0!important;
+  flex:0 0 auto!important;width:max-content!important;min-width:0!important;
   max-width:none!important;margin:0!important;padding:0!important;
-  white-space:nowrap!important;overflow:visible!important;
+  white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;
   transform:none!important;
 }
 body.theme-broadcast #bar>.center>.csub .broadcast-stats .broadcast-divider{
@@ -5985,55 +5986,6 @@ body.theme-broadcast #bar>.center>.csub .broadcast-timeline .ticker-balls{
 }
 </style>
 
-
-<style id="broadcast-stat-tabs-position-format-boundaries-20261224">
-/* Broadcast only: #bat and .center are adjacent flex siblings.
-   Start the lower strip 15px inside the center edge (15px after #bat),
-   then keep the two metric tabs exactly 10px apart. */
-body.theme-broadcast #bar>.center>.csub{
-  display:flex!important;
-  flex-direction:row!important;
-  align-items:center!important;
-  justify-content:flex-start!important;
-  gap:0!important;
-  padding-left:15px!important;
-  padding-right:0!important;
-  box-sizing:border-box!important;
-}
-body.theme-broadcast #bar>.center>.csub>.broadcast-stats{
-  display:flex!important;
-  flex:0 0 auto!important;
-  flex-direction:row!important;
-  align-items:center!important;
-  justify-content:flex-start!important;
-  width:max-content!important;
-  max-width:none!important;
-  min-width:max-content!important;
-  margin:0!important;
-  padding:0!important;
-  gap:10px!important;
-  overflow:visible!important;
-  white-space:nowrap!important;
-}
-body.theme-broadcast #bar>.center>.csub>.broadcast-stats>.broadcast-metric{
-  display:inline-flex!important;
-  flex:0 0 auto!important;
-  width:max-content!important;
-  max-width:none!important;
-  min-width:0!important;
-  margin:0!important;
-  padding:0!important;
-  white-space:nowrap!important;
-  overflow:visible!important;
-  text-overflow:clip!important;
-}
-body.theme-broadcast #bar>.center>.csub>.broadcast-timeline{
-  flex:1 1 0!important;
-  min-width:0!important;
-  max-width:none!important;
-  margin-left:0!important;
-}
-</style>
 
 
 
