@@ -6535,3 +6535,48 @@ body.theme-broadcast #bar>.center>.csub .broadcast-metric.rrr *{
   font-size:inherit!important;line-height:1!important;
 }
 </style>
+
+
+<style id="broadcast-rate-sequences-and-lower-tabs-final-20261224">
+/* Current Run Rate: add another 3px of usable width on the left for every rotating sequence state. */
+body.theme-broadcast #bar>.center>.csub .broadcast-stats{
+  width:calc(100% + 3px)!important;
+  max-width:calc(100% + 3px)!important;
+  overflow:visible!important;
+}
+body.theme-broadcast #bar>.center>.csub .broadcast-stats .broadcast-metric.chase-rate{
+  position:relative!important;left:-3px!important;
+  width:calc(100% + 3px)!important;
+  min-width:calc(100% + 3px)!important;
+  max-width:calc(100% + 3px)!important;
+  flex:0 0 calc(100% + 3px)!important;
+  overflow:visible!important;
+}
+/* All rotating CRR/RRR sequence states inherit the same larger font as the CRR tab. */
+body.theme-broadcast #bar>.center>.csub .broadcast-metric.chase-rate,
+body.theme-broadcast #bar>.center>.csub .broadcast-metric.chase-rate *,
+body.theme-broadcast #bar>.center>.csub .broadcast-metric.crr,
+body.theme-broadcast #bar>.center>.csub .broadcast-metric.crr *,
+body.theme-broadcast #bar>.center>.csub .broadcast-metric.rrr,
+body.theme-broadcast #bar>.center>.csub .broadcast-metric.rrr *{
+  font-size:calc(clamp(7px,.62vw,9px) + 5px)!important;
+  line-height:1!important;
+}
+/* Extend each of the three lower tabs 3px downward; keep text and balls centered vertically. */
+body.theme-broadcast #bar>.center>.csub{
+  align-items:stretch!important;
+}
+body.theme-broadcast #bar>.center>.csub .broadcast-stats,
+body.theme-broadcast #bar>.center>.csub .broadcast-timeline,
+body.theme-broadcast #bar>.center>.csub .broadcast-metric.crr,
+body.theme-broadcast #bar>.center>.csub .broadcast-metric.rrr{
+  height:calc(100% + 3px)!important;
+  min-height:calc(100% + 3px)!important;
+  align-self:flex-end!important;
+  box-sizing:border-box!important;
+  display:flex!important;align-items:center!important;
+}
+body.theme-broadcast #bar>.center>.csub .broadcast-timeline .ticker-balls{
+  height:100%!important;align-items:center!important;
+}
+</style>
