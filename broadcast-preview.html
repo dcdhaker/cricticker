@@ -6420,3 +6420,41 @@ body.theme-broadcast #bar>.center>.csub{
   overflow:visible!important;
 }
 </style>
+
+
+<style id="broadcast-final-timeline-batters-metrics-border-20261224">
+/* Timeline: show one complete over (six balls); allow horizontal access to extra balls only when present. */
+body.theme-broadcast #bar>.center>.csub .broadcast-timeline .ticker-balls{
+  width:223px!important;min-width:223px!important;max-width:223px!important;
+  flex:0 0 223px!important;overflow-x:auto!important;overflow-y:visible!important;
+  justify-content:flex-start!important;scrollbar-width:none!important;
+  -ms-overflow-style:none!important;
+}
+body.theme-broadcast #bar>.center>.csub .broadcast-timeline .ticker-balls::-webkit-scrollbar{display:none!important;}
+body.theme-broadcast #bar>.center>.csub .broadcast-timeline .ball{
+  transform:translateY(3px)!important;
+}
+/* Batter names and their run figures: +3px, bowler panel remains unchanged. */
+body.theme-broadcast #bar>#bat .prow .nm{
+  font-size:calc(clamp(14px,1.18vw,19px) + 3px)!important;
+}
+body.theme-broadcast #bar>#bat .prow .rb{
+  font-size:calc(clamp(12px,.95vw,15px) + 3px)!important;
+}
+/* Shift CRR left by another 5px; add 3px to each metric tab's width. */
+body.theme-broadcast #bar>.center>.csub .broadcast-metric.crr{
+  left:-20px!important;
+  flex:0 0 calc(50% + 8px)!important;
+  width:calc(50% + 8px)!important;max-width:calc(50% + 8px)!important;
+}
+body.theme-broadcast #bar>.center>.csub .broadcast-metric.rrr{
+  flex:0 0 calc(50% + 8px)!important;
+  width:calc(50% + 8px)!important;max-width:calc(50% + 8px)!important;
+}
+/* Continue the existing gold top-edge treatment along the bottom and right edges. */
+body.theme-broadcast #bar{
+  border-right:1px solid #e4b72c!important;
+  border-bottom:1px solid #e4b72c!important;
+  box-sizing:border-box!important;
+}
+</style>
