@@ -6498,3 +6498,40 @@ body.theme-broadcast #bar .broadcast-timeline .ball.ball-long{
   letter-spacing:-.45px!important;
 }
 </style>
+
+
+<style id="broadcast-rate-timeline-tabs-refine-20261224">
+/* Current-run-rate panel: gain 4px toward the left so its label/value are not clipped. */
+body.theme-broadcast #bar>.center>.csub .broadcast-stats .broadcast-metric.chase-rate{
+  margin-left:-4px!important;
+  width:calc(100% + 4px)!important;
+  max-width:calc(100% + 4px)!important;
+}
+/* Extend the timeline tab itself 3px downward, keeping its contents vertically centered. */
+body.theme-broadcast #bar>.center>.csub .broadcast-timeline{
+  height:calc(100% + 3px)!important;
+  min-height:calc(100% + 3px)!important;
+  align-self:flex-end!important;
+  display:flex!important;align-items:center!important;
+}
+body.theme-broadcast #bar>.center>.csub .broadcast-timeline .ticker-balls{
+  height:100%!important;min-height:100%!important;
+  align-items:center!important;
+}
+/* CRR and RRR tabs: 3px extra height, vertically centered content, and +5px text. */
+body.theme-broadcast #bar>.center>.csub .broadcast-metric.crr,
+body.theme-broadcast #bar>.center>.csub .broadcast-metric.rrr{
+  height:calc(100% + 3px)!important;
+  min-height:calc(100% + 3px)!important;
+  align-self:flex-end!important;
+  display:flex!important;align-items:center!important;
+  justify-content:center!important;
+  box-sizing:border-box!important;
+  font-size:calc(clamp(7px,.62vw,9px) + 5px)!important;
+  line-height:1!important;
+}
+body.theme-broadcast #bar>.center>.csub .broadcast-metric.crr *,
+body.theme-broadcast #bar>.center>.csub .broadcast-metric.rrr *{
+  font-size:inherit!important;line-height:1!important;
+}
+</style>
