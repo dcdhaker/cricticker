@@ -4890,7 +4890,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     var event=String(d.match_event_type||"")+" "+String(ms.ticker_summary||ms.summary||"");
     // Classic and Dark: trigger at the scheduled/revised innings ball limit,
     // even when the feed does not send an explicit innings-break event.
-    return p.cur===1 && ((balls!==null && balls>=maxBalls) || wk>=10 || /innings break|first innings complete|innings completed/i.test(event));
+    return Number(p.cur)===1 && ((balls!==null && balls>=maxBalls) || wk>=10 || /innings break|first innings complete|innings completed/i.test(event));
   }
   function breakTeamCard(full, d){
     var p=pick(d), bt=battingTeamOf(full, 1);
