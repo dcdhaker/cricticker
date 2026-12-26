@@ -4041,6 +4041,7 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
   var tickerRotationIndex=0, tickerRotationAt=Date.now(), tickerRotationInning=null;
   var boundaryScorecardCache=null, boundaryScorecardAt=0, boundaryScorecardLoading=false;
   var chaseRefreshBucket=-1, chaseSnapshot=null;
+  var broadcastTimelineBowlerKey=null, broadcastTimelineWaitForBall=false;
   function abbr(name, short){
     if (short && short.trim()) return short.trim().toUpperCase();
     var w = (name||"").trim().split(/\s+/);
@@ -4235,11 +4236,26 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       if(u.length>2) cls+=(cls?" ":"")+"ball-long";
       return cls;
     }
+    // A newly selected bowler marks the start of a new over: clear the
+    // previous over's circles immediately, then wait for the first delivery.
+    var selectedBowler=(d.bowlers||{}).sb||{};
+    var selectedBowlerKey=String(selectedBowler.id||selectedBowler.player_id||selectedBowler.name||"");
+    if(selectedBowlerKey){
+      if(broadcastTimelineBowlerKey!==null && selectedBowlerKey!==broadcastTimelineBowlerKey){
+        broadcastTimelineWaitForBall=true;
+      }
+      broadcastTimelineBowlerKey=selectedBowlerKey;
+    }
+    var liveOverBalls=oversToBalls(ov);
+    if(broadcastTimelineWaitForBall && liveOverBalls!==null && liveOverBalls%6>0){
+      broadcastTimelineWaitForBall=false;
+    }
+    if(broadcastTimelineWaitForBall) recentTokens=[];
     var timeline = recentTokens.map(function(t){
       var cls=timelineBallClass(t);
       return '<span class="ball '+cls+'">'+esc(t)+'</span>';
     }).join("");
-    if (!timeline && Array.isArray(d.commentary)) {
+    if (!timeline && !broadcastTimelineWaitForBall && Array.isArray(d.commentary)) {
       timeline = d.commentary.slice(0,8).reverse().map(function(b){
         var raw = b.ball_text || b.ball_label || b.ball || b.over_ball || "";
         var txt = String(raw);
@@ -4269,35 +4285,26 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
       }
       return null;
     }
-    function readPairValue(keys){
-      var sources=[d.match_summary||{},p.batInn||{},liveBat];
-      for(var q=0;q<sources.length;q++){
-        var value=numVal(sources[q],keys); if(value!==null) return value;
-      }
-      return null;
+    // Calculate the current stand from innings totals minus the latest
+    // fall-of-wicket snapshot. This includes extras and resets immediately
+    // after every wicket; individual batter figures are not stand figures.
+    var partnershipFow=[];
+    var liveFow=p.batInn.fall_of_wicket||p.batInn.fall_of_wickets||p.batInn.fow||p.batInn.fallOfWickets;
+    if(Array.isArray(liveFow)) partnershipFow=liveFow;
+    if(boundaryScorecardCache){
+      var standCard=battingTeamOf(boundaryScorecardCache,p.cur);
+      var cachedFow=standCard&&standCard.e&&standCard.e.sc&&standCard.e.sc.fall_of_wicket;
+      if(cachedFow&&Array.isArray(cachedFow.data)&&cachedFow.data.length) partnershipFow=cachedFow.data;
     }
-    // Prefer the feed's actual stand figures. If unavailable, derive from the
-    // two active batters and subtract the score/balls at the previous wicket.
-    var partnership=readPairValue(['partnership_runs','current_partnership_runs','partnership','current_partnership']);
-    var balls=readPairValue(['partnership_balls','current_partnership_balls','partnership_ball']);
-    if(partnership===null && activePair.length){
-      partnership=activePair.reduce(function(n,x){return n+(numVal(x,['runs','run'])||0);},0);
-      var fow=p.batInn.fall_of_wickets||p.batInn.fow||p.batInn.fallOfWickets||[];
-      if(Array.isArray(fow)&&fow.length){
-        var lastFow=fow[fow.length-1], at=numVal(lastFow,['score','total_run','runs']);
-        if(at!==null) partnership=Math.max(0,partnership-at);
-      }
-    }
-    if(balls===null && activePair.length){
-      balls=activePair.reduce(function(n,x){return n+(numVal(x,['balls','ball'])||0);},0);
-      var fowB=p.batInn.fall_of_wickets||p.batInn.fow||p.batInn.fallOfWickets||[];
-      if(Array.isArray(fowB)&&fowB.length){
-        var lastFowB=fowB[fowB.length-1], atB=numVal(lastFowB,['balls','ball']);
-        if(atB!==null) balls=Math.max(0,balls-atB);
-      }
-    }
-    if(partnership===null) partnership=0;
-    if(balls===null) balls=0;
+    partnershipFow=partnershipFow.slice().sort(function(a,b){
+      return (parseFloat(a.over)||0)-(parseFloat(b.over)||0);
+    });
+    var lastStandWicket=partnershipFow.length?partnershipFow[partnershipFow.length-1]:null;
+    var partnership=Math.max(0,(parseInt(bi.total_run||0,10)||0)-
+      (lastStandWicket?(numVal(lastStandWicket,['run','score','total_run','runs'])||0):0));
+    var currentInningsBalls=oversToBalls(ov);
+    var balls=Math.max(0,(currentInningsBalls==null?0:currentInningsBalls)-
+      (lastStandWicket?(oversToBalls(lastStandWicket.over)||0):0));
     // Give every rotating ticker table 10 seconds, and restart at TARGET
     // when the match moves into the chase innings.
     if(tickerRotationInning!==p.cur){
@@ -4732,7 +4739,14 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     var bowlHead='<div class="sc-th"><span class="pn">Bowling</span><span class="sc-c w">O</span>'
       +'<span class="sc-c">M</span><span class="sc-c">R</span><span class="sc-c">W</span>'
       +'<span class="sc-c w">Eco</span></div>';
-    var bowlRows=(sc.bowling||[]).map(function(pl){
+    // The batting team's innings scorecard is the canonical source for
+    // opposition bowling. Some feeds attach those figures to the opponent's
+    // matching innings scorecard instead, so use it only as a fallback.
+    var opponent=full.team_a===bt.team?full.team_b:full.team_a;
+    var opponentEntry=opponent?innEntry(opponent,curInn):null;
+    var bowlingFigures=(sc.bowling&&sc.bowling.length)?sc.bowling:
+      (opponentEntry&&opponentEntry.sc&&opponentEntry.sc.bowling)||[];
+    var bowlRows=bowlingFigures.map(function(pl){
       return '<div class="sc-tr"><span class="pn">'+fitName(pl.name)+'</span>'
         +'<span class="sc-c w">'+(pl.overs!=null?pl.overs:0)+'</span><span class="sc-c">'+(pl.maidens||0)+'</span>'
         +'<span class="sc-c">'+(pl.runs||0)+'</span><span class="sc-c">'+(pl.wickets||0)+'</span>'
