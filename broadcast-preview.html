@@ -4599,11 +4599,35 @@ var DEFAULT_API = "https://crickticker.dcdronewalaz.workers.dev/";
     matchEndResult=(d.match_summary||{}).ticker_summary||(d.match_summary||{}).summary||"";
     getJson("sc/"+encodeURIComponent(matchId)).then(function(full){
       cardFetching=false;
-      // fetch failed: keep the live bar up and simply retry on the next tick
+      // If the scorecard endpoint is temporarily unavailable, retry on the next poll.
       if(!full)return;
       cardShown=true;
       matchEndFull=full;matchEndPhase=0;
-      if(matchEndStartTimer)clearTimeout(matchEndStartTimer);
+      if(matchEndStartTimer){clearTimeout(matchEndStartTimer);matchEndStartTimer=null;}
+      if(theme==="broadcast"){
+        if(matchEndTimer){clearTimeout(matchEndTimer);matchEndTimer=null;}
+        if(breakTimer){clearTimeout(breakTimer);breakTimer=null;}
+        if(breakStartTimer){clearTimeout(breakStartTimer);breakStartTimer=null;}
+        if(openingPairTimer){clearTimeout(openingPairTimer);openingPairTimer=null;}
+        if(scorecardSwapTimer){clearTimeout(scorecardSwapTimer);scorecardSwapTimer=null;}
+        if(scorecardHideTimer){clearTimeout(scorecardHideTimer);scorecardHideTimer=null;}
+        breakMode=false;
+        document.body.classList.remove("innings-break","fx-active");
+        document.body.classList.add("match-end");
+        bar.classList.remove("show");
+        $("broadcastFX").classList.remove("show");
+        $("scorecard").classList.remove("show","hide","splash");
+        matchEndResultCard(full,d);
+        $("scorecard").classList.add("show","splash");
+        matchEndTimer=setTimeout(function(){
+          var el=$("scorecard");
+          el.classList.remove("show","hide","splash");
+          el.innerHTML="";
+          el.style.display="none";
+          matchEndTimer=null;
+        },15000);
+        return;
+      }
       matchEndStartTimer=setTimeout(function(){
         matchEndStartTimer=null;
         document.body.classList.add("match-end");
@@ -6609,5 +6633,43 @@ body.theme-broadcast #bar>.center>.csub .broadcast-timeline .ticker-balls{
 }
 </style>
 
+
+<style id="broadcast-match-end-single-winner-20261226">
+/* Broadcast match end: one compact winner card, no stadium backdrop or live ticker. */
+body.theme-broadcast.match-end::before{content:none!important;display:none!important;background:none!important;}
+body.theme-broadcast.match-end #bar,
+body.theme-broadcast.match-end #broadcastFX{display:none!important;visibility:hidden!important;opacity:0!important;}
+body.theme-broadcast.match-end #scorecard{
+  position:fixed!important;inset:0!important;z-index:1001!important;
+  display:none;align-items:flex-end!important;justify-content:flex-end!important;
+  padding:28px!important;margin:0!important;
+  background:transparent!important;background-image:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+body.theme-broadcast.match-end #scorecard.show{display:flex!important;}
+body.theme-broadcast.match-end #scorecard .me-card{
+  width:min(560px,44vw)!important;max-width:560px!important;
+  margin:0!important;transform:none!important;
+  box-shadow:0 12px 34px rgba(0,0,0,.42)!important;
+}
+body.theme-broadcast.match-end #scorecard .me-card .sc-head,
+body.theme-broadcast.match-end #scorecard .me-card .me-mom,
+body.theme-broadcast.match-end #scorecard .me-card .break-footer{display:none!important;}
+body.theme-broadcast.match-end #scorecard .me-result{
+  min-height:116px!important;padding:22px 26px!important;
+  background:linear-gradient(115deg,#09243b,#123f60)!important;
+  border:1px solid rgba(255,212,90,.8)!important;border-radius:12px!important;
+}
+body.theme-broadcast.match-end #scorecard .me-logo{width:68px!important;height:68px!important;}
+body.theme-broadcast.match-end #scorecard .me-kicker{
+  display:block!important;text-align:right!important;
+  background:transparent!important;color:#ffd45a!important;
+  padding:0 14px 8px!important;font-size:12px!important;letter-spacing:1.5px!important;
+}
+body.theme-broadcast.match-end #scorecard .sc-card{
+  background:transparent!important;border:0!important;
+  border-top:0!important;border-radius:12px!important;overflow:hidden!important;
+}
+</style>
 </body>
 </html>
